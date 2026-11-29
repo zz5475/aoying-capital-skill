@@ -172,6 +172,7 @@ class ArchiveSearchTests(unittest.TestCase):
             ["--query", "test", "--context", "1"],
             ["--content-id", "123", "--block-index", "-1"],
             ["--platform", "x", "--content-id", "123"],
+            ["--platform", "x_supplement", "--content-id", "123"],
             ["--platform", "weibo", "--content-id", "123"],
             ["--platform", "interviews", "--content-id", "123"],
             ["--query", "test", "--cache-ttl", "-1"],
@@ -284,6 +285,7 @@ class ArchiveSearchTests(unittest.TestCase):
     def test_weibo_interviews_and_all_platform_search(self):
         fixtures = {
             "x": [{"date": "2026-11-13 02:29", "text": "周期 MA120", "tweetUrl": "https://x.com/thankUcrypto/status/1"}],
+            "x_supplement": [{"date": "2023-10-24 16:20", "text": "周期 充提 溢价", "tweetUrl": "https://x.com/thankUcrypto/status/2"}],
             "live": live_rows(),
             "weibo": [{"date": "2023-01-01 00:01", "text": "周期 与 补涨", "sourceUrl": "https://example.com/wb/1"}],
             "interviews": [{"date": "2025-10-13", "text": "周期 盈亏比", "url": "https://x.com/mia_okx/article/1"}],
@@ -292,12 +294,13 @@ class ArchiveSearchTests(unittest.TestCase):
             ["--platform", "all", "--query", "周期", "--limit", "10"],
             reader=lambda platform: (platform, fixtures[platform], f"fixture-{platform}", f"digest-{platform}"),
         )
-        self.assertEqual(len(all_res["datasets"]), 4)
+        self.assertEqual(len(all_res["datasets"]), 5)
         self.assertEqual(
             {row["platform"] for row in all_res["results"]},
-            {"x", "weibo", "interviews"},
+            {"x", "x_supplement", "weibo", "interviews"},
         )
         urls = {row["platform"]: row["source_url"] for row in all_res["results"]}
+        self.assertEqual(urls["x_supplement"], "https://x.com/thankUcrypto/status/2")
         self.assertEqual(urls["weibo"], "https://example.com/wb/1")
         self.assertEqual(urls["interviews"], "https://x.com/mia_okx/article/1")
 
@@ -338,7 +341,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len(identifiers), data["reading_scope"]["representative_evidence_records"])
         for path in SKILL.rglob("*.md"):
             for identifier in re.findall(
-                r"`((?:x|live|radio|interview)-[a-z0-9-]+)`",
+                r"`((?:x|live|radio|interview|weibo)-[a-z0-9-]+)`",
                 path.read_text(encoding="utf-8"),
             ):
                 self.assertIn(identifier, identifiers, str(path))

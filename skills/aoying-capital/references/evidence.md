@@ -6,13 +6,13 @@
 
 - **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`
 
-- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`
+- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`、`weibo-chart-outside-work`
 
 - **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`
 
-- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`
+- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`
 
-- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`
+- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`、`radio-compound-vs-rolling`
 
 - **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`、`x-position-bias-and-positioning`
 
@@ -129,6 +129,16 @@
 - `x-position-bias-and-positioning` [2026-03-31 · X] 持仓决定对宏观消息的偏见解读；另结合高位利好兑现与低位利空出尽分析消息与价格位置的关系。
 
 - `interview-okx-ev-and-capital` [2025-10-13 · 访谈] OKX复采强调盈亏比高于胜率（防一单吞掉九单利润）、不用影响生活的钱交易、水上交易与大回撤后震荡滚仓重建。
+
+- `weibo-chart-outside-work` [2024-07-15 · 微博] 提出“交易在图表内，用功在图表外”，强调无法用一句话说清为什么做、怎么做、何时离场的交易就没必要做。
+
+- `weibo-negative-basis-and-tiering` [2023-09-15 · 微博] 以CYBER期现严重负溢价为例说明主力压期货诱多反向收割，另结合机构视角说明大饼、主流与山寨的流动性分层出货差异。
+
+- `x-cross-exchange-transfer-friction` [2023-10-24 · X] Upbit MINA 高溢价案例：跨所套利与溢价判断须核对链上充值支持网络与主流所提币库存，通道受阻维持溢价而提币落地易砸盘。
+
+- `radio-compound-vs-rolling` [2025-07-18 · 电台] 区分“平仓后用新本金复利”与“单笔趋势内回调/突破滚仓”，指出后者胜率约20%至30%且心理承受要求高。
+
+- `radio-batch-vs-allin` [2025-07-18 · 电台] 按深度与节奏选择分批限价或一笔进场：主流大深度或突发第二波可一笔进，低深度小币分批挂单成交后再挂下一笔。
 
 ## x-event-cycle · 2025-12-07 09:10
 
@@ -1125,5 +1135,90 @@
   "summary": "OKX复采强调盈亏比高于胜率（防一单吞掉九单利润）、不用影响生活的钱交易、水上交易与大回撤后震荡滚仓重建。",
   "conditions": "媒体整理稿形式发布，复采中的16小时翻盘属极端波动个案，强调“经历不可复制”。",
   "verification": "第三方档案整理文稿全文阅读，媒体编辑整理"
+}
+```
+
+## weibo-chart-outside-work · 2024-07-15
+
+```json
+{
+  "id": "weibo-chart-outside-work",
+  "platform": "weibo",
+  "source_date": "2024-07-15",
+  "source_url": "https://www.xtradingtime.com/quotes/allincrypto/65-posts/",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/weibo/01_weibo_2022_2025_full_timeline.md",
+  "archive_key": "wb_c65_44",
+  "summary": "提出“交易在图表内，用功在图表外”，强调无法用一句话说清为什么做、怎么做、何时离场的交易就没必要做。",
+  "conditions": "微博经典长文归档，日期按归档近似日期标注；技术指标仅作观察辅助。",
+  "verification": "第三方微博归档全文阅读"
+}
+```
+
+## weibo-negative-basis-and-tiering · 2023-09-15
+
+```json
+{
+  "id": "weibo-negative-basis-and-tiering",
+  "platform": "weibo",
+  "source_date": "2023-09-15",
+  "source_url": "https://www.xtradingtime.com/quotes/allincrypto/65-posts/",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/weibo/01_weibo_2022_2025_full_timeline.md",
+  "archive_key": "wb_c65_17",
+  "summary": "以CYBER期现严重负溢价为例说明主力压期货诱多反向收割，另结合机构视角说明大饼、主流与山寨的流动性分层出货差异。",
+  "conditions": "结合 2022-05-15 wb_c65_02 分层流动性案例阅读，具体价差与持仓随品种变化。",
+  "verification": "第三方微博归档全文阅读"
+}
+```
+
+## x-cross-exchange-transfer-friction · 2023-10-24 16:20
+
+```json
+{
+  "id": "x-cross-exchange-transfer-friction",
+  "platform": "x",
+  "source_date": "2023-10-24 16:20",
+  "source_url": "https://x.com/thankUcrypto/status/1716731361309184043",
+  "archive_key": "1716731361309184043",
+  "summary": "Upbit MINA 高溢价案例：跨所套利与溢价判断须核对链上充值支持网络与主流所提币库存，通道受阻维持溢价而提币落地易砸盘。",
+  "conditions": "来自 X 线程补全归档，具体充值网络与充提状态随交易所实时调整。",
+  "verification": "第三方 X 补全归档全文阅读，原帖页面核验待补充"
+}
+```
+
+## radio-compound-vs-rolling · 2025-07-18
+
+```json
+{
+  "id": "radio-compound-vs-rolling",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md",
+  "time_start": "00:50:22",
+  "time_end": "00:56:04",
+  "time_precision": "所在章节的起止时间，具体句子的精确时间待核验",
+  "speaker": "熬鹰",
+  "summary": "区分“平仓后用新本金复利”与“单笔趋势内回调/突破滚仓”，指出后者胜率约20%至30%且心理承受要求高。",
+  "conditions": "主持人提问与嘉宾回答已区分；后期在部分小币实盘中也使用过浮盈加仓，需分情境核对。",
+  "verification": "第三方电台逐字稿全文阅读，未逐句核听原声"
+}
+```
+
+## radio-batch-vs-allin · 2025-07-18
+
+```json
+{
+  "id": "radio-batch-vs-allin",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md",
+  "time_start": "00:37:50",
+  "time_end": "00:43:44",
+  "time_precision": "所在章节的起止时间，具体句子的精确时间待核验",
+  "speaker": "熬鹰",
+  "summary": "按深度与节奏选择分批限价或一笔进场：主流大深度或突发第二波可一笔进，低深度小币分批挂单成交后再挂下一笔。",
+  "conditions": "后半部分亦讨论聪明钱榜单可能筛选出一次性重仓赌运气账户的局限。",
+  "verification": "第三方电台逐字稿全文阅读，未逐句核听原声"
 }
 ```

@@ -14,6 +14,7 @@ PLATFORM_LABELS = {
     "binance_radio": "电台",
     "binance_square": "广场",
     "official_interview": "访谈",
+    "weibo": "微博",
 }
 
 TOPIC_GROUPS = (
@@ -48,6 +49,7 @@ TOPIC_GROUPS = (
             "x-no-short-without-weakness",
             "x-ath-staggered-tp",
             "x-cycle-ma120-discipline",
+            "weibo-chart-outside-work",
         ),
     ),
     (
@@ -78,6 +80,9 @@ TOPIC_GROUPS = (
             "live-capacity-refusal",
             "x-capacity-and-influence",
             "x-long-short-ratio-squeeze",
+            "weibo-negative-basis-and-tiering",
+            "x-cross-exchange-transfer-friction",
+            "radio-batch-vs-allin",
         ),
     ),
     (
@@ -92,6 +97,7 @@ TOPIC_GROUPS = (
             "live-breakeven-net-loss",
             "binance-profile-posts",
             "interview-okx-ev-and-capital",
+            "radio-compound-vs-rolling",
         ),
     ),
     (
@@ -127,7 +133,7 @@ def validate_markdown_references(records):
         text = path.read_text(encoding="utf-8")
         unknown = [
             identifier
-            for identifier in re.findall(r"`((?:x|live|radio|interview)-[a-z0-9-]+)`", text)
+            for identifier in re.findall(r"`((?:x|live|radio|interview|weibo)-[a-z0-9-]+)`", text)
             if identifier not in record_ids
         ]
         if unknown:

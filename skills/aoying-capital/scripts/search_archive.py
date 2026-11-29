@@ -17,18 +17,21 @@ from urllib.request import Request, urlopen
 
 DATASETS = {
     "x": "data/platforms/01_x_twitter/x_tweets_curated_3420.jsonl",
+    "x_supplement": "data/platforms/01_x_twitter/x_tweets_supplement_recovered.jsonl",
     "live": "data/platforms/04_binance_square_lives/binance_lives_transcripts_3337_blocks.jsonl",
     "weibo": "data/platforms/02_weibo/weibo_exclusive_943.jsonl",
     "interviews": "data/platforms/03_interviews/interviews_4_units.jsonl",
 }
 DATE_FIELDS = {
     "x": "date",
+    "x_supplement": "date",
     "live": "date_cn",
     "weibo": "date",
     "interviews": "date",
 }
 URL_FIELDS = {
     "x": "tweetUrl",
+    "x_supplement": "tweetUrl",
     "live": "replay_page_url",
     "weibo": "sourceUrl",
     "interviews": "url",
@@ -153,7 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--platform",
-        choices=("x", "live", "both", "weibo", "interviews", "all"),
+        choices=("x", "x_supplement", "live", "both", "weibo", "interviews", "all"),
         default="live",
     )
     parser.add_argument("--query", nargs="+", default=[])
@@ -195,7 +198,7 @@ def main():
         parser.error("--block-index must be nonnegative.")
     if args.context and args.block_index is None:
         parser.error("--context requires --block-index.")
-    if args.content_id and args.platform in ("x", "weibo", "interviews"):
+    if args.content_id and args.platform in ("x", "x_supplement", "weibo", "interviews"):
         parser.error("--content-id applies to livestream data.")
     if args.limit < 1 or args.chars < 1 or args.context < 0:
         parser.error("--limit and --chars must be positive, and --context must be nonnegative.")
