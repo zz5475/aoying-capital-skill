@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date as source_date
 from hashlib import sha256
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -20,6 +21,31 @@ BASE_URLS = (
 )
 
 
+def validate_rows(rows, platform):
+    if not rows or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("Expected a nonempty JSONL dataset of objects.")
+    date_field = "date" if platform == "x" else "date_cn"
+    url_field = "tweetUrl" if platform == "x" else "replay_page_url"
+    text_fields = ("text", date_field, url_field)
+    if platform == "live":
+        text_fields += ("ts_start", "ts_end")
+    for index, row in enumerate(rows, 1):
+        if any(not isinstance(row.get(field), str) or not row[field].strip()
+               for field in text_fields):
+            raise ValueError(f"Row {index} has missing or invalid source fields.")
+        source_date.fromisoformat(row[date_field][:10])
+        source_url = urlsplit(row[url_field])
+        if source_url.scheme not in ("http", "https") or not source_url.hostname:
+            raise ValueError(f"Row {index} has an invalid source URL.")
+        if platform == "live":
+            identifier = row.get("contentId")
+            if type(identifier) not in (str, int) or not str(identifier).isdigit():
+                raise ValueError(f"Row {index} has an invalid livestream ID.")
+            block = row.get("block_index")
+            if type(block) is not int or block < 0:
+                raise ValueError(f"Row {index} has an invalid block index.")
+
+
 def read_dataset(platform):
     errors = []
     for base_url in BASE_URLS:
@@ -30,8 +56,7 @@ def read_dataset(platform):
                 payload = response.read()
             content = payload.decode("utf-8-sig")
             rows = [json.loads(line) for line in content.splitlines() if line.strip()]
-            if not rows or any(not isinstance(row, dict) for row in rows):
-                raise ValueError("Expected a nonempty JSONL dataset of objects.")
+            validate_rows(rows, platform)
             return platform, rows, url, sha256(payload).hexdigest()
         except (HTTPError, URLError, OSError, UnicodeError, ValueError) as error:
             errors.append(f"{url}: {error}")

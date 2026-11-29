@@ -105,7 +105,7 @@ class ArchiveSearchTests(unittest.TestCase):
         self.assertEqual(result["results"], [])
 
     def test_malformed_mirror_falls_back_with_content_digest(self):
-        payload = b'{"date":"2026-01-01","text":"event"}\n'
+        payload = b'{"date":"2026-01-01","text":"event","tweetUrl":"https://x.com/example/status/1"}\n'
         responses = [io.BytesIO(b"[]\n"), io.BytesIO(payload)]
         with patch.object(SEARCH, "urlopen", side_effect=responses) as opener:
             platform, rows, url, digest = SEARCH.read_dataset("x")
@@ -114,6 +114,52 @@ class ArchiveSearchTests(unittest.TestCase):
         self.assertIn("raw.githubusercontent.com", url)
         self.assertEqual(rows[0]["text"], "event")
         self.assertEqual(digest, hashlib.sha256(payload).hexdigest())
+
+    def test_error_object_and_invalid_source_fields_trigger_fallback(self):
+        valid = {"date": "2026-01-01", "text": "event", "tweetUrl": "https://x.com/example/status/1"}
+        invalid_rows = [
+            {"error": "temporary failure"},
+            {**valid, "date": "2026-02-30"},
+            {**valid, "text": ["event"]},
+            {**valid, "tweetUrl": "not-a-url"},
+        ]
+        payload = (json.dumps(valid) + "\n").encode()
+        for invalid in invalid_rows:
+            with self.subTest(row=invalid):
+                responses = [io.BytesIO((json.dumps(invalid) + "\n").encode()), io.BytesIO(payload)]
+                with patch.object(SEARCH, "urlopen", side_effect=responses) as opener:
+                    _, rows, url, _ = SEARCH.read_dataset("x")
+                self.assertEqual(opener.call_count, 2)
+                self.assertEqual(rows, [valid])
+                self.assertIn("raw.githubusercontent.com", url)
+
+    def test_livestream_schema_keeps_supported_ids_and_rejects_invalid_blocks(self):
+        valid = live_rows()[0]
+        SEARCH.validate_rows([valid], "live")
+        SEARCH.validate_rows([{**valid, "contentId": 123}], "live")
+        invalid_rows = [
+            {**valid, "contentId": "missing"},
+            {**valid, "contentId": True},
+            {**valid, "block_index": "0"},
+            {**valid, "block_index": -1},
+            {**valid, "ts_start": None},
+            {**valid, "date_cn": "2026-02-30"},
+        ]
+        for row in invalid_rows:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                SEARCH.validate_rows([row], "live")
+
+    def test_invalid_datasets_cannot_report_complete_search(self):
+        with patch.object(SEARCH, "urlopen", side_effect=lambda *args, **kwargs: io.BytesIO(b'{"error":"unavailable"}\n')):
+            with patch.object(sys, "argv", [str(SCRIPT), "--platform", "both", "--query", "event"]):
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    code = SEARCH.main()
+        result = json.loads(output.getvalue())
+        self.assertEqual(code, 1)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["datasets"], [])
+        self.assertEqual(len(result["errors"]), 2)
 
     def test_invalid_arguments_fail_before_network(self):
         cases = [
@@ -136,6 +182,30 @@ class ArchiveSearchTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
+    def test_heading_view_returns_complete_evidence_by_id_or_livestream(self):
+        path = SKILL / "references/evidence.md"
+        body = path.read_text(encoding="utf-8")
+        records = json.loads((SKILL / "references/evidence.json").read_text(encoding="utf-8"))["records"]
+        for record in records:
+            terms = [record["id"]]
+            if record.get("content_id"):
+                terms.append(record["content_id"])
+            for term in terms:
+                with self.subTest(term=term):
+                    heading = re.search(r"^## [^\n]*" + re.escape(term) + r"[^\n]*$", body, re.MULTILINE)
+                    self.assertIsNotNone(heading)
+                    page = body[heading.start():heading.start() + 5500]
+                    payload = page.split("```json\n", 1)[1].split("\n```", 1)[0]
+                    retrieved = json.loads(payload)
+                    self.assertIn(retrieved, records)
+                    self.assertIn("source_date", retrieved)
+                    self.assertTrue(retrieved["source_url"])
+                    self.assertTrue(retrieved["verification"])
+        spec = importlib.util.spec_from_file_location("build_evidence", SKILL / "scripts/build_evidence.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        self.assertEqual(body, builder.render_evidence({"records": records}))
+
     def test_skill_metadata_and_evidence(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("---\n"))
@@ -144,7 +214,7 @@ class PackageTests(unittest.TestCase):
         data = json.loads((SKILL / "references" / "evidence.json").read_text(encoding="utf-8"))
         identifiers = {row["id"] for row in data["records"]}
         self.assertEqual(len(identifiers), len(data["records"]))
-        self.assertEqual(len(identifiers), 43)
+        self.assertEqual(len(identifiers), data["reading_scope"]["representative_evidence_records"])
         for path in SKILL.rglob("*.md"):
             for identifier in re.findall(
                 r"`((?:x|live|radio)-[a-z0-9-]+)`",

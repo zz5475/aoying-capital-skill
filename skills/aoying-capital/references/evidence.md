@@ -1,0 +1,945 @@
+# 证据索引
+
+每个二级标题对应一条完整证据，包含证据编号、直播 ID 和来源日期。网页工具可用 find 定位标题，随后读取完整 JSON 条目。原始记录见 [evidence.json](evidence.json)。
+
+## 主题目录
+
+- `x-event-cycle` 事件开始和结束决定持仓周期，叙事与交易数据是判断依据。
+
+- `x-tsla-doge` 描述特斯拉先响应事件而 DOGE 滞后的跨市场交易机会。
+
+- `x-rightside-reversal` 原看空预期落空，观察到利空不跌与突破后平空转多。
+
+- `x-t0-correction` 强调根据新信息和走法及时纠错，并独立承担盈亏。
+
+- `x-low-volatility` 低波动且新叙事不足时缩小风险敞口、降低杠杆并出金。
+
+- `x-catchup-conditional` ETH 保持强势、题材轮动与候选币启动共同构成补涨理由。
+
+- `x-catchup-expiry` 补涨需要盘面与时效，落后币一轮反弹可能就是顶部。
+
+- `x-catchup-revision` 总结多次补涨失败后倾向有独立事件逻辑或最强标的。
+
+- `x-spot-futures-pricing` 现货和合约价差会影响均线价与挂单成交。
+
+- `x-risk-budget` 开单前思考止损方案，场外保留资金并警惕扛单上头。
+
+- `x-withdraw-and-drawdown` 自述高风险交易的快速盈利与大回撤，强调场外留存。
+
+- `x-capacity-and-influence` 资金规模、跟随者及项目方关注会改变小币交易的执行环境。
+
+- `live-direct-event` 选择更直接受事件影响的产品，并按周期解释跨市场相关性。
+
+- `live-event-timing` 事件逻辑下的入场时机包括时间节点与价格位置。
+
+- `live-dynamic-exit` 走法、关键均线或起涨结构变差时可能提前调整和退出。
+
+- `live-strongest` ETH 相对偏弱时提出直接交易更强的 BTC。
+
+- `live-sector-weakness` 行业整体走弱时重新评估强势标的能否维持独立强度。
+
+- `live-depth-and-instrument` 对事件有判断后，仍按盘前深度选择可执行产品。
+
+- `live-hedged-short` 讨论大量现货对应的空单套保，反对仅凭空仓推断挤空。
+
+- `live-leverage-reference` 以初始本金和增长后的账户分别解释同一头寸的杠杆。
+
+- `live-withdraw-stop` 讨论撤掉止损、因多次扛回而形成习惯的风险。
+
+- `live-wide-stop` 在当时小币空单上说明较宽止损并估计损失金额。
+
+- `live-confidence-claim` FIL 题材交易中出现确定上涨及无需固定止损的强烈表达。
+
+- `live-withdraw-profit` 建议跟单获利后将资金移出，并说明在途头寸影响转出。
+
+- `live-stop-without-reverse` 该段 ETH 交易止损后明确没有立即反手。
+
+- `live-funding-interpretation` 以特定币种解释资金费符号与多空人数的关系需要核对。
+
+- `live-execution-costs` 比较不同交易产品的开平仓费用，关注费用对交易结果的影响。
+
+- `binance-profile-posts` 官方主页显示本人交易与资金规模评论，以及多场直播入口。
+
+- `live-funding-premium-context` 讨论跨所报价、汇率和现货指数溢价与资金费的关系。
+
+- `live-supply-metric-check` 交叉比较流通市值与完全稀释估值，同时讨论解锁事件。
+
+- `live-session-pattern` 在几个交易日的观察基础上利用特定时段的相对弱势。
+
+- `live-stale-close-premium` 比较美股夜盘现价、旧收盘价、代币化现货及合约报价。
+
+- `live-giveback-urge` 描述大额浮盈回吐后想赚回账户前高的冲动，最后等待理由更清楚的机会。
+
+- `live-pyramiding-loss-review` 同段回顾盈利扩仓与ETH加仓提高杠杆后较大止损。
+
+- `live-breakeven-net-loss` 称一笔交易为保本止损，同时报告仍有净亏损。
+
+- `live-listing-conditions` 讨论交易所上币事件在不同筹码与市值条件下的表现差异。
+
+- `live-capacity-refusal` 认为自身头寸占总持仓比例较高而放弃交易，并评估起涨点附近的支撑。
+
+- `x-exchange-data-fields` 强调手续费、资金费、标记价、最新价和订单触发口径的基础知识。
+
+- `x-price-versus-supply` 指出低流通代币的价格跌幅与流通市值变化可能显著不同。
+
+- `x-new-token-conditions` NXPC案例同时包含估值供给风险、横盘行为和跌破后的退出条件。
+
+- `x-regime-and-cost-basis` 趋势与震荡期待不同利润空间，成本、杠杆和资金规模共同影响退出。
+
+- `radio-news-continuation` 新闻后是否存在第二波取决于行情和后续买盘承接，其他阶段追入可能被套。
+
+- `radio-judgment-components` 建议尽量将盘感拆为形态、指标和当时达到的具体买入条件。
+
+- `x-low-leverage-origin` 早期低杠杆表述结合反复爆仓、带单责任与拉长持仓周期的自述。
+
+- `x-low-leverage-trade-review` 回顾2024年多个题材交易，自述多数使用1至3倍、部分5倍，并警惕高杠杆归零。
+
+- `x-challenge-account-start` 挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。
+
+## x-event-cycle · 2025-12-07 09:10
+
+```json
+{
+  "id": "x-event-cycle",
+  "platform": "x",
+  "source_date": "2025-12-07 09:10",
+  "source_url": "https://x.com/thankUcrypto/status/1997594452794483016",
+  "archive_key": "1997594452794483016",
+  "summary": "事件开始和结束决定持仓周期，叙事与交易数据是判断依据。",
+  "conditions": "说明事件对哪种资产的影响及其有效期。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-tsla-doge · 2025-06-06 11:36
+
+```json
+{
+  "id": "x-tsla-doge",
+  "platform": "x",
+  "source_date": "2025-06-06 11:36",
+  "source_url": "https://x.com/thankUcrypto/status/1930952003041296846",
+  "archive_key": "1930952003041296846",
+  "summary": "描述特斯拉先响应事件而 DOGE 滞后的跨市场交易机会。",
+  "conditions": "当时的滞后为个案，需核对当前价格响应。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-rightside-reversal · 2026-09-18 18:59
+
+```json
+{
+  "id": "x-rightside-reversal",
+  "platform": "x",
+  "source_date": "2026-09-18 18:59",
+  "source_url": "https://x.com/thankUcrypto/status/2101023405491487102",
+  "archive_key": "2101023405491487102",
+  "summary": "原看空预期落空，观察到利空不跌与突破后平空转多。",
+  "conditions": "新方向依据来自价格反应与板块强度。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-t0-correction · 2026-08-02 13:12
+
+```json
+{
+  "id": "x-t0-correction",
+  "platform": "x",
+  "source_date": "2026-08-02 13:12",
+  "source_url": "https://x.com/thankUcrypto/status/2083903687810834822",
+  "archive_key": "2083903687810834822",
+  "summary": "强调根据新信息和走法及时纠错，并独立承担盈亏。",
+  "conditions": "强烈表述包含夸张价格判断，应用时转化为失效条件。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-low-volatility · 2026-10-01 03:45
+
+```json
+{
+  "id": "x-low-volatility",
+  "platform": "x",
+  "source_date": "2026-10-01 03:45",
+  "source_url": "https://x.com/thankUcrypto/status/2105504377717092804",
+  "archive_key": "2105504377717092804",
+  "summary": "低波动且新叙事不足时缩小风险敞口、降低杠杆并出金。",
+  "conditions": "对应该周行情判断，需要即时验证行情状态。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-catchup-conditional · 2025-05-14 20:51
+
+```json
+{
+  "id": "x-catchup-conditional",
+  "platform": "x",
+  "source_date": "2025-05-14 20:51",
+  "source_url": "https://x.com/thankUcrypto/status/1922756595328708853",
+  "archive_key": "1922756595328708853",
+  "summary": "ETH 保持强势、题材轮动与候选币启动共同构成补涨理由。",
+  "conditions": "作者明确把市场失去延续作为改变做法的条件。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-catchup-expiry · 2025-05-18 13:16
+
+```json
+{
+  "id": "x-catchup-expiry",
+  "platform": "x",
+  "source_date": "2025-05-18 13:16",
+  "source_url": "https://x.com/thankUcrypto/status/1924091794285076803",
+  "archive_key": "1924091794285076803",
+  "summary": "补涨需要盘面与时效，落后币一轮反弹可能就是顶部。",
+  "conditions": "龙头与非龙头的筹码和持续资金需求不同。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-catchup-revision · 2025-07-17 15:14
+
+```json
+{
+  "id": "x-catchup-revision",
+  "platform": "x",
+  "source_date": "2025-07-17 15:14",
+  "source_url": "https://x.com/thankUcrypto/status/1945864578501406966",
+  "archive_key": "1945864578501406966",
+  "summary": "总结多次补涨失败后倾向有独立事件逻辑或最强标的。",
+  "conditions": "保留其方法随经验变化的日期。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-spot-futures-pricing · 2025-05-21 10:51
+
+```json
+{
+  "id": "x-spot-futures-pricing",
+  "platform": "x",
+  "source_date": "2025-05-21 10:51",
+  "source_url": "https://x.com/thankUcrypto/status/1925142365888741742",
+  "archive_key": "1925142365888741742",
+  "summary": "现货和合约价差会影响均线价与挂单成交。",
+  "conditions": "落实到实际产品、价格口径和订单触发方式。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-risk-budget · 2025-04-14 17:14
+
+```json
+{
+  "id": "x-risk-budget",
+  "platform": "x",
+  "source_date": "2025-04-14 17:14",
+  "source_url": "https://x.com/thankUcrypto/status/1911830552174612674",
+  "archive_key": "1911830552174612674",
+  "summary": "开单前思考止损方案，场外保留资金并警惕扛单上头。",
+  "conditions": "历史自述与研究应用分别标注。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-withdraw-and-drawdown · 2025-10-12 06:51
+
+```json
+{
+  "id": "x-withdraw-and-drawdown",
+  "platform": "x",
+  "source_date": "2025-10-12 06:51",
+  "source_url": "https://x.com/thankUcrypto/status/1977265903944581288",
+  "archive_key": "1977265903944581288",
+  "summary": "自述高风险交易的快速盈利与大回撤，强调场外留存。",
+  "conditions": "收益、金额和回撤来自本人自述，完整账本待核验。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-capacity-and-influence · 2025-06-24 07:39
+
+```json
+{
+  "id": "x-capacity-and-influence",
+  "platform": "x",
+  "source_date": "2025-06-24 07:39",
+  "source_url": "https://x.com/thankUcrypto/status/1937415336166588739",
+  "archive_key": "1937415336166588739",
+  "summary": "资金规模、跟随者及项目方关注会改变小币交易的执行环境。",
+  "conditions": "所述影响力与动机属于作者判断，需要市场数据验证。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## live-direct-event · 40946255461841 · 2026-05-27
+
+```json
+{
+  "id": "live-direct-event",
+  "platform": "binance_live",
+  "source_date": "2026-05-27",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40946255461841",
+  "content_id": "40946255461841",
+  "block_index": 10,
+  "time_start": "00:37:32",
+  "time_end": "00:40:27",
+  "summary": "选择更直接受事件影响的产品，并按周期解释跨市场相关性。",
+  "conditions": "来源字幕存在海峡名称误识别，具体事件名称待原声核对。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40946255461841.md"
+}
+```
+
+## live-event-timing · 41611202299746 · 2026-06-11
+
+```json
+{
+  "id": "live-event-timing",
+  "platform": "binance_live",
+  "source_date": "2026-06-11",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41611202299746",
+  "content_id": "41611202299746",
+  "block_index": 37,
+  "time_start": "02:11:37",
+  "time_end": "02:14:44",
+  "summary": "事件逻辑下的入场时机包括时间节点与价格位置。",
+  "conditions": "该段夹有对朋友和直播形式的讨论，交易方法为其中一部分。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-11_41611202299746.md"
+}
+```
+
+## live-dynamic-exit · 39216218066234 · 2026-04-18
+
+```json
+{
+  "id": "live-dynamic-exit",
+  "platform": "binance_live",
+  "source_date": "2026-04-18",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39216218066234",
+  "content_id": "39216218066234",
+  "block_index": 29,
+  "time_start": "01:58:06",
+  "time_end": "02:00:59",
+  "summary": "走法、关键均线或起涨结构变差时可能提前调整和退出。",
+  "conditions": "发言包含具体交易周期，应用时结合原持仓和风险预算。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-18_39216218066234.md"
+}
+```
+
+## live-strongest · 39388978994489 · 2026-04-22
+
+```json
+{
+  "id": "live-strongest",
+  "platform": "binance_live",
+  "source_date": "2026-04-22",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39388978994489",
+  "content_id": "39388978994489",
+  "block_index": 64,
+  "time_start": "03:28:28",
+  "time_end": "03:31:34",
+  "summary": "ETH 相对偏弱时提出直接交易更强的 BTC。",
+  "conditions": "同时夹有读取弹幕、互动和关于提高杠杆的临场说法。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-22_39388978994489.md"
+}
+```
+
+## live-sector-weakness · 40985038843201 · 2026-05-28
+
+```json
+{
+  "id": "live-sector-weakness",
+  "platform": "binance_live",
+  "source_date": "2026-05-28",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40985038843201",
+  "content_id": "40985038843201",
+  "block_index": 4,
+  "time_start": "00:14:05",
+  "time_end": "00:17:44",
+  "summary": "行业整体走弱时重新评估强势标的能否维持独立强度。",
+  "conditions": "行业判断属于作者当时观点，保留后续证伪可能。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-28_40985038843201.md"
+}
+```
+
+## live-depth-and-instrument · 42269917709001 · 2026-06-26
+
+```json
+{
+  "id": "live-depth-and-instrument",
+  "platform": "binance_live",
+  "source_date": "2026-06-26",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=42269917709001",
+  "content_id": "42269917709001",
+  "block_index": 19,
+  "time_start": "01:00:33",
+  "time_end": "01:04:06",
+  "summary": "对事件有判断后，仍按盘前深度选择可执行产品。",
+  "conditions": "财务消息及价格为当时转述，需原公告与行情另行验证。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md"
+}
+```
+
+## live-hedged-short · 40692076754817 · 2026-05-21
+
+```json
+{
+  "id": "live-hedged-short",
+  "platform": "binance_live",
+  "source_date": "2026-05-21",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40692076754817",
+  "content_id": "40692076754817",
+  "block_index": 4,
+  "time_start": "00:13:41",
+  "time_end": "00:17:21",
+  "summary": "讨论大量现货对应的空单套保，反对仅凭空仓推断挤空。",
+  "conditions": "持仓数量和人物身份为作者转述，整体头寸待核对。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-21_40692076754817.md"
+}
+```
+
+## live-leverage-reference · 39248159879994 · 2026-04-19
+
+```json
+{
+  "id": "live-leverage-reference",
+  "platform": "binance_live",
+  "source_date": "2026-04-19",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39248159879994",
+  "content_id": "39248159879994",
+  "block_index": 22,
+  "time_start": "01:34:45",
+  "time_end": "01:38:29",
+  "summary": "以初始本金和增长后的账户分别解释同一头寸的杠杆。",
+  "conditions": "分母变化影响倍数，须按当前实际账户权益重新计算。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39248159879994.md"
+}
+```
+
+## live-withdraw-stop · 39262229307705 · 2026-04-19
+
+```json
+{
+  "id": "live-withdraw-stop",
+  "platform": "binance_live",
+  "source_date": "2026-04-19",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39262229307705",
+  "content_id": "39262229307705",
+  "block_index": 77,
+  "time_start": "04:25:26",
+  "time_end": "04:29:06",
+  "summary": "讨论撤掉止损、因多次扛回而形成习惯的风险。",
+  "conditions": "他同时承认自己仍有类似问题，属于自述反思。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39262229307705.md"
+}
+```
+
+## live-wide-stop · 39262229307705 · 2026-04-19
+
+```json
+{
+  "id": "live-wide-stop",
+  "platform": "binance_live",
+  "source_date": "2026-04-19",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39262229307705",
+  "content_id": "39262229307705",
+  "block_index": 77,
+  "time_start": "04:25:26",
+  "time_end": "04:29:06",
+  "summary": "在当时小币空单上说明较宽止损并估计损失金额。",
+  "conditions": "与撤损讨论来自同一片段，按一个交易案例计数。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39262229307705.md"
+}
+```
+
+## live-confidence-claim · 40008408301273 · 2026-05-06
+
+```json
+{
+  "id": "live-confidence-claim",
+  "platform": "binance_live",
+  "source_date": "2026-05-06",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40008408301273",
+  "content_id": "40008408301273",
+  "block_index": 14,
+  "time_start": "01:20:48",
+  "time_end": "01:24:15",
+  "summary": "FIL 题材交易中出现确定上涨及无需固定止损的强烈表达。",
+  "conditions": "相邻段含音乐和题材解释，原声语气待核验，保留为差异案例。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-06_40008408301273.md"
+}
+```
+
+## live-withdraw-profit · 41287044119961 · 2026-06-04
+
+```json
+{
+  "id": "live-withdraw-profit",
+  "platform": "binance_live",
+  "source_date": "2026-06-04",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41287044119961",
+  "content_id": "41287044119961",
+  "block_index": 51,
+  "time_start": "04:02:39",
+  "time_end": "04:04:12",
+  "summary": "建议跟单获利后将资金移出，并说明在途头寸影响转出。",
+  "conditions": "关于平台转出操作按当时说法记录，当前规则另行核实。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-04_41287044119961.md"
+}
+```
+
+## live-stop-without-reverse · 39388978994489 · 2026-04-22
+
+```json
+{
+  "id": "live-stop-without-reverse",
+  "platform": "binance_live",
+  "source_date": "2026-04-22",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39388978994489",
+  "content_id": "39388978994489",
+  "block_index": 10,
+  "time_start": "00:35:12",
+  "time_end": "00:37:51",
+  "summary": "该段 ETH 交易止损后明确没有立即反手。",
+  "conditions": "止损与反手的触发条件应分别判断。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-22_39388978994489.md"
+}
+```
+
+## live-funding-interpretation · 39476854774546 · 2026-04-24
+
+```json
+{
+  "id": "live-funding-interpretation",
+  "platform": "binance_live",
+  "source_date": "2026-04-24",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39476854774546",
+  "content_id": "39476854774546",
+  "block_index": 46,
+  "time_start": "02:49:17",
+  "time_end": "02:52:21",
+  "summary": "以特定币种解释资金费符号与多空人数的关系需要核对。",
+  "conditions": "该段还有第三方数据出售指控，指控部分待证实。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-24_39476854774546.md"
+}
+```
+
+## live-execution-costs · 40946255461841 · 2026-05-27
+
+```json
+{
+  "id": "live-execution-costs",
+  "platform": "binance_live",
+  "source_date": "2026-05-27",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40946255461841",
+  "content_id": "40946255461841",
+  "block_index": 53,
+  "time_start": "03:13:42",
+  "time_end": "03:16:26",
+  "summary": "比较不同交易产品的开平仓费用，关注费用对交易结果的影响。",
+  "conditions": "具体手续费随产品和账户费率变化，字幕中的金额待核验。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40946255461841.md"
+}
+```
+
+## binance-profile-posts · 日期待核实
+
+```json
+{
+  "id": "binance-profile-posts",
+  "platform": "binance_square",
+  "source_date": null,
+  "retrieved_date": "2026-11-29",
+  "source_url": "https://www.binance.com/zh-CN/square/profile/god_of_trader_tony",
+  "summary": "官方主页显示本人交易与资金规模评论，以及多场直播入口。",
+  "conditions": "页面缺少各帖完整发帖时间，作为身份和直播入口核对。",
+  "verification": "官方页面文本读取"
+}
+```
+
+## live-funding-premium-context · 39430681328297 · 2026-04-23
+
+```json
+{
+  "id": "live-funding-premium-context",
+  "platform": "binance_live",
+  "source_date": "2026-04-23",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39430681328297",
+  "content_id": "39430681328297",
+  "block_index": 60,
+  "time_start": "03:40:57",
+  "time_end": "03:44:45",
+  "context_block_indices": [
+    59,
+    60,
+    61
+  ],
+  "summary": "讨论跨所报价、汇率和现货指数溢价与资金费的关系。",
+  "conditions": "发言内发生报价与时区修正。相邻第61段继续说明负费率成因，需要按同步数据复核。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-23_39430681328297.md"
+}
+```
+
+## live-supply-metric-check · 39973478185177 · 2026-05-05
+
+```json
+{
+  "id": "live-supply-metric-check",
+  "platform": "binance_live",
+  "source_date": "2026-05-05",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39973478185177",
+  "content_id": "39973478185177",
+  "block_index": 47,
+  "time_start": "02:41:54",
+  "time_end": "02:45:37",
+  "context_block_indices": [
+    46,
+    47,
+    48
+  ],
+  "summary": "交叉比较流通市值与完全稀释估值，同时讨论解锁事件。",
+  "conditions": "具体数字及项目方行为预期来自当时转述，核对代币发行安排与数据定义。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-05_39973478185177.md"
+}
+```
+
+## live-session-pattern · 40962162042226 · 2026-05-27
+
+```json
+{
+  "id": "live-session-pattern",
+  "platform": "binance_live",
+  "source_date": "2026-05-27",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40962162042226",
+  "content_id": "40962162042226",
+  "block_index": 12,
+  "time_start": "00:45:29",
+  "time_end": "00:48:34",
+  "context_block_indices": [
+    11,
+    12,
+    13
+  ],
+  "summary": "在几个交易日的观察基础上利用特定时段的相对弱势。",
+  "conditions": "样本较短，关于地区投资者偏好的推测缺乏独立验证。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40962162042226.md"
+}
+```
+
+## live-stale-close-premium · 41223253330586 · 2026-06-02
+
+```json
+{
+  "id": "live-stale-close-premium",
+  "platform": "binance_live",
+  "source_date": "2026-06-02",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41223253330586",
+  "content_id": "41223253330586",
+  "block_index": 7,
+  "time_start": "00:24:02",
+  "time_end": "00:27:40",
+  "context_block_indices": [
+    6,
+    7,
+    8
+  ],
+  "summary": "比较美股夜盘现价、旧收盘价、代币化现货及合约报价。",
+  "conditions": "相邻第8段承接价差讨论。具体美股及期权交易时间按产品核实。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-02_41223253330586.md"
+}
+```
+
+## live-giveback-urge · 39358752732818 · 2026-04-21
+
+```json
+{
+  "id": "live-giveback-urge",
+  "platform": "binance_live",
+  "source_date": "2026-04-21",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39358752732818",
+  "content_id": "39358752732818",
+  "block_index": 19,
+  "time_start": "01:06:12",
+  "time_end": "01:09:15",
+  "context_block_indices": [
+    18,
+    19,
+    20
+  ],
+  "summary": "描述大额浮盈回吐后想赚回账户前高的冲动，最后等待理由更清楚的机会。",
+  "conditions": "相邻段交代带单影响退出的背景，账户和听众条件不同。",
+  "verification": "第三方转写与相邻段阅读；2026-11-30从公开原始回放抽取01:06:12—01:07:42并独立ASR交叉对照，操作冲动与等待条件的主旨一致；币名、金额及原声逐句人工核听待补充",
+  "audio_crosscheck": {
+    "date": "2026-11-30",
+    "source_url": "https://bin.bnbstatic.com/static/live-ag/39358752732818/39358752732818.mp4",
+    "sample_start": "01:06:12",
+    "sample_end": "01:07:42",
+    "method": "faster-whisper base CPU int8 independent ASR",
+    "manual_listening": false,
+    "result": "主要情绪与动作语义对应；专名、数字存在识别差异"
+  },
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39358752732818.md"
+}
+```
+
+## live-pyramiding-loss-review · 39535744974258 · 2026-04-25
+
+```json
+{
+  "id": "live-pyramiding-loss-review",
+  "platform": "binance_live",
+  "source_date": "2026-04-25",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39535744974258",
+  "content_id": "39535744974258",
+  "block_index": 7,
+  "time_start": "00:26:58",
+  "time_end": "00:30:04",
+  "context_block_indices": [
+    6,
+    7,
+    8
+  ],
+  "summary": "同段回顾盈利扩仓与ETH加仓提高杠杆后较大止损。",
+  "conditions": "金额和倍数按自述记录，前后有多笔交易，交割单待核对。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-25_39535744974258.md"
+}
+```
+
+## live-breakeven-net-loss · 39340302818737 · 2026-04-21
+
+```json
+{
+  "id": "live-breakeven-net-loss",
+  "platform": "binance_live",
+  "source_date": "2026-04-21",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39340302818737",
+  "content_id": "39340302818737",
+  "block_index": 11,
+  "time_start": "00:35:20",
+  "time_end": "00:38:35",
+  "context_block_indices": [
+    10,
+    11,
+    12
+  ],
+  "summary": "称一笔交易为保本止损，同时报告仍有净亏损。",
+  "conditions": "亏损可能涉及费用、资金费和成交偏差，材料不足以确定分项。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39340302818737.md"
+}
+```
+
+## live-listing-conditions · 39345637060929 · 2026-04-21
+
+```json
+{
+  "id": "live-listing-conditions",
+  "platform": "binance_live",
+  "source_date": "2026-04-21",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39345637060929",
+  "content_id": "39345637060929",
+  "block_index": 52,
+  "time_start": "03:06:45",
+  "time_end": "03:10:23",
+  "context_block_indices": [
+    51,
+    52,
+    53
+  ],
+  "summary": "讨论交易所上币事件在不同筹码与市值条件下的表现差异。",
+  "conditions": "相邻第53段继续指出上涨后追入的难度，保留当时条件。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39345637060929.md"
+}
+```
+
+## live-capacity-refusal · 39535744974258 · 2026-04-25
+
+```json
+{
+  "id": "live-capacity-refusal",
+  "platform": "binance_live",
+  "source_date": "2026-04-25",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39535744974258",
+  "content_id": "39535744974258",
+  "block_index": 77,
+  "time_start": "04:30:44",
+  "time_end": "04:34:19",
+  "context_block_indices": [
+    76,
+    77,
+    78
+  ],
+  "summary": "认为自身头寸占总持仓比例较高而放弃交易，并评估起涨点附近的支撑。",
+  "conditions": "总持仓、订单簿深度和可成交量需分别核实。",
+  "verification": "第三方字幕整理与相邻段文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-25_39535744974258.md"
+}
+```
+
+## x-exchange-data-fields · 2024-07-13 16:11
+
+```json
+{
+  "id": "x-exchange-data-fields",
+  "platform": "x",
+  "source_date": "2024-07-13 16:11",
+  "source_url": "https://x.com/thankUcrypto/status/1812157894311444786",
+  "archive_key": "1812157894311444786",
+  "summary": "强调手续费、资金费、标记价、最新价和订单触发口径的基础知识。",
+  "conditions": "具体机制以交易所对应产品说明核对，保留其原文的经验性表述。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-price-versus-supply · 2025-04-02 05:25
+
+```json
+{
+  "id": "x-price-versus-supply",
+  "platform": "x",
+  "source_date": "2025-04-02 05:25",
+  "source_url": "https://x.com/thankUcrypto/status/1907303358123442431",
+  "archive_key": "1907303358123442431",
+  "summary": "指出低流通代币的价格跌幅与流通市值变化可能显著不同。",
+  "conditions": "检查期间流通供给变化及市值计算口径。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-new-token-conditions · 2025-05-16 02:04
+
+```json
+{
+  "id": "x-new-token-conditions",
+  "platform": "x",
+  "source_date": "2025-05-16 02:04",
+  "source_url": "https://x.com/thankUcrypto/status/1923197913607569845",
+  "archive_key": "1923197913607569845",
+  "summary": "NXPC案例同时包含估值供给风险、横盘行为和跌破后的退出条件。",
+  "conditions": "数值与判断为2025年5月历史自述，具体币量字段待核对。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-regime-and-cost-basis · 2025-12-18 15:40
+
+```json
+{
+  "id": "x-regime-and-cost-basis",
+  "platform": "x",
+  "source_date": "2025-12-18 15:40",
+  "source_url": "https://x.com/thankUcrypto/status/2001678874531500443",
+  "archive_key": "2001678874531500443",
+  "summary": "趋势与震荡期待不同利润空间，成本、杠杆和资金规模共同影响退出。",
+  "conditions": "该帖提到的成本和持有计划限于当时账户。",
+  "verification": "原帖档案文本阅读，原帖页面逐条核验待补充"
+}
+```
+
+## radio-news-continuation · 2025-07-18
+
+```json
+{
+  "id": "radio-news-continuation",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md",
+  "time_start": "00:56:04",
+  "time_end": "01:01:29",
+  "time_precision": "所在章节的起止时间，具体句子的精确时间待核验",
+  "speaker": "熬鹰",
+  "summary": "新闻后是否存在第二波取决于行情和后续买盘承接，其他阶段追入可能被套。",
+  "conditions": "主持人与听众问题已按说话人区分，采用该章节内作者回答。",
+  "verification": "第三方电台逐字稿选读，未逐句核听原声"
+}
+```
+
+## radio-judgment-components · 2025-07-18
+
+```json
+{
+  "id": "radio-judgment-components",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md",
+  "time_start": "00:56:04",
+  "time_end": "01:01:29",
+  "time_precision": "所在章节的起止时间，具体句子的精确时间待核验",
+  "speaker": "熬鹰",
+  "summary": "建议尽量将盘感拆为形态、指标和当时达到的具体买入条件。",
+  "conditions": "主持人与听众问题已按说话人区分，采用该章节内作者回答。",
+  "verification": "第三方电台逐字稿选读，未逐句核听原声"
+}
+```
+
+## x-low-leverage-origin · 2024-07-10 06:40
+
+```json
+{
+  "id": "x-low-leverage-origin",
+  "platform": "x",
+  "source_date": "2024-07-10 06:40",
+  "source_url": "https://x.com/thankUcrypto/status/1810927083037868354",
+  "archive_key": "1810927083037868354",
+  "summary": "早期低杠杆表述结合反复爆仓、带单责任与拉长持仓周期的自述。",
+  "conditions": "对低杠杆的价值判断保留为2024年原发言，账户权益分母、完整交易流水及跟单结果未取得。",
+  "verification": "第三方原帖档案全文阅读；原帖页面返回200并取得部分页面摘要，完整正文核验待补充"
+}
+```
+
+## x-low-leverage-trade-review · 2025-03-11 03:30
+
+```json
+{
+  "id": "x-low-leverage-trade-review",
+  "platform": "x",
+  "source_date": "2025-03-11 03:30",
+  "source_url": "https://x.com/thankUcrypto/status/1899301797225025701",
+  "archive_key": "1899301797225025701",
+  "summary": "回顾2024年多个题材交易，自述多数使用1至3倍、部分5倍，并警惕高杠杆归零。",
+  "conditions": "收益和倍数按回顾性自述处理，不同交易的账户权益与止损并未逐笔取得。",
+  "verification": "第三方原帖档案全文阅读；原帖页面返回200并取得部分页面摘要，完整正文核验待补充"
+}
+```
+
+## x-challenge-account-start · 2026-04-18 13:19
+
+```json
+{
+  "id": "x-challenge-account-start",
+  "platform": "x",
+  "source_date": "2026-04-18 13:19",
+  "source_url": "https://x.com/thankUcrypto/status/2045492385917153611",
+  "archive_key": "2045492385917153611",
+  "summary": "挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。",
+  "conditions": "支持小账户挑战的资金背景，未提供该帖各单名义杠杆、完整交割单及整体资产。盈利属于来源自述。",
+  "verification": "第三方原帖档案全文阅读，原帖页面及完整交割单待核实"
+}
+```

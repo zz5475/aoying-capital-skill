@@ -1,6 +1,6 @@
 # 在 tg-agent 中使用
 
-适用于提供 GitHub 导入、`load_skill` 和 `http_get` 工具的 tg-agent。当前技能名为 `aoying-capital`，版本为 v1.0.1。
+适用于提供 GitHub 导入、`load_skill` 和 `http_get` 工具的 tg-agent。当前技能名为 `aoying-capital`，版本为 v1.0.2。
 
 ## 从控制台导入
 
@@ -23,11 +23,13 @@ https://github.com/zz5475/aoying-capital-skill/tree/main/skills/aoying-capital
 
 导入仓库或子目录会带上参考文件与脚本，并记录 GitHub 来源以支持更新。单个 SKILL.md 的 raw 或 blob 链接会导入该文件，完整参考内容也可按正文中的公开地址读取。
 
-使用固定版本包时，可从 [v1.0.1 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.0.1)下载 ZIP，在技能页面选择“上传技能包”，读取清单后选择安装。通过 GitHub 导入的来源可用“检查更新”跟踪，上传 ZIP 的版本更新需要再次上传。
+使用固定版本包时，可从 [v1.0.2 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.0.2)下载 ZIP，在技能页面选择“上传技能包”，读取清单后选择安装。通过 GitHub 导入的来源可用“检查更新”跟踪，上传 ZIP 的版本更新需要再次上传。
 
 ## Telegram 和微信里怎么问
 
 先单独发送“技能”或“技能列表”，查看已启用的技能清单。调用时使用自然语言，明确要求读取 `aoying-capital`，随后说明分析对象与周期。
+
+tg-agent 的首轮路由支持“按熬鹰思路复盘”“熬鹰直播复盘”“熬鹰关于补涨的观点”等明确请求，技能启用时会优先读取。明确要求不用该方法时遵从本轮要求，通用行情或投资问题继续按原有专项技能处理。
 
 ### 新闻与事件
 
@@ -61,10 +63,10 @@ https://github.com/zz5475/aoying-capital-skill/tree/main/skills/aoying-capital
 技能加载后，模型按任务选择交易方法、补充方法、直播处理或来源说明。当前 tg-agent 的 `load_skill` 读取 SKILL.md 正文，正文提供参考文件的公开基址，由 `http_get` 继续读取。
 
 ```text
-https://raw.githubusercontent.com/zz5475/aoying-capital-skill/v1.0.1/skills/aoying-capital/references/method.md
+https://raw.githubusercontent.com/zz5475/aoying-capital-skill/v1.0.2/skills/aoying-capital/references/method.md
 ```
 
-长文件使用 `offset` 继续读取，或用 `find` 搜索具体标题、直播 ID 或证据 ID。同一轮可复用工具的文档快照。需要复盘具体直播时，参考 [evidence.json](../skills/aoying-capital/references/evidence.json)中已收录的片段与原链接。
+长文件使用 `offset` 继续读取，或用 `find` 搜索具体标题。同一轮可复用工具的文档快照。需要复盘具体直播时，读取 [evidence.md](../skills/aoying-capital/references/evidence.md)，用证据 ID 或直播 ID 定位二级标题，保留该条完整 JSON 的日期、原链接、时间位置与核验状态。原始记录保存于 [evidence.json](../skills/aoying-capital/references/evidence.json)。
 
 `scripts/search_archive.py` 提供完整 X 和币安转写检索，可在本地 Python 环境运行，具体命令见[仓库使用说明](../README.md)。
 

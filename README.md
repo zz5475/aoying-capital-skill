@@ -2,7 +2,7 @@
 
 基于熬鹰资本（allincrypto、@thankUcrypto）公开内容整理的中文交易研究与复盘 Skill，适合分析事件、市场反应、行情切换、仓位和离场条件。
 
-当前版本为 **v1.0.1**，整理日期为 **2026-11-30**。采用 [Agent Skills](https://agentskills.io/specification) 目录格式，包含方法、来源证据和公开档案检索脚本。
+当前版本为 **v1.0.2**，整理日期为 **2026-11-30**。采用 [Agent Skills](https://agentskills.io/specification) 目录格式，包含方法、来源证据和公开档案检索脚本。
 
 [下载版本包](https://github.com/zz5475/aoying-capital-skill/releases/latest) · [直接查看技能](skills/aoying-capital/SKILL.md) · [调用示例](docs/examples.md) · [来源与验证范围](skills/aoying-capital/references/sources.md)
 
@@ -63,7 +63,7 @@ gh skill install zz5475/aoying-capital-skill aoying-capital --agent codex --scop
 | Claude Code | `/aoying-capital 分析这笔交易的事件逻辑与失效条件` |
 | Codex | `$aoying-capital 分析这笔交易的事件逻辑与失效条件` |
 
-需要固定版本时，将技能名写为 `aoying-capital@v1.0.1`。默认安装范围由上面的 `--scope user` 明确指定，当前项目范围可改用 `--scope project`。
+需要固定版本时，将技能名写为 `aoying-capital@v1.0.2`。默认安装范围由上面的 `--scope user` 明确指定，当前项目范围可改用 `--scope project`。
 
 手动安装可从 [Releases](https://github.com/zz5475/aoying-capital-skill/releases/latest) 下载 ZIP，解压得到 `aoying-capital` 目录，然后按所用工具的技能文档放置。技能目录内直接包含 `SKILL.md`、独立使用说明 `README.md` 和调用示例，说明中的链接与命令从解压目录使用。
 
@@ -109,7 +109,8 @@ aoying-capital-skill/
 │   ├── examples.md
 │   └── tg-agent.md
 ├── tests/
-│   └── test_search_archive.py
+│   ├── test_search_archive.py
+│   └── behavior_cases.json
 └── skills/
     └── aoying-capital/
         ├── SKILL.md
@@ -121,8 +122,11 @@ aoying-capital-skill/
         │   ├── additional-methods.md
         │   ├── livestream.md
         │   ├── sources.md
-        │   └── evidence.json
-        └── scripts/search_archive.py
+        │   ├── evidence.json
+        │   └── evidence.md
+        └── scripts/
+            ├── search_archive.py
+            └── build_evidence.py
 ```
 
 ## 更新与卸载
@@ -143,9 +147,11 @@ python -B -m unittest discover -s tests -v
 
 已检查技能目录与名称、引用和相对链接，并验证检索上下文、数据源失败处理与镜像回退。
 
+真实回答评估场景保存在 `tests/behavior_cases.json`，覆盖旧消息、持仓参数缺失、历史杠杆观点差异、上币传言和完整直播证据读取。运行实际模型后，按文件中的语义标准检查回答、工具调用和出处。
+
 ## 来源、覆盖与限制
 
-本版检索语料含 **3,420 条 X 帖子**和 **56 场币安直播的 3,337 段转写**。X 数据截至 **2026-11-13**，直播转写覆盖 **2026-04-18 至 2026-09-01**。本版提炼了 **43 条代表性证据**，涉及 **20 场币安直播**，另含币安华语电台问答。
+本版检索语料含 **3,420 条 X 帖子**和 **56 场币安直播的 3,337 段转写**。X 数据截至 **2026-11-13**，直播转写覆盖 **2026-04-18 至 2026-09-01**。本版提炼了 **46 条代表性证据**，涉及 **20 场币安直播**，另含币安华语电台问答。
 
 主要语料来自第三方 [Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)，原作者入口为 [X @thankUcrypto](https://x.com/thankUcrypto) 和 [币安广场](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)。证据索引保存原帖或回放链接，直播条目附时间位置与核验状态。
 
