@@ -4,11 +4,11 @@
 
 ## 主题分组索引
 
-- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`
+- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`、`x-nvda-peer-earnings-preprice`、`x-nvda-leadership-and-sentiment`、`live-earnings-prepriced-and-fees`
 
 - **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`、`weibo-chart-outside-work`
 
-- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`
+- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`、`x-nvda-chip-cost-basis-dip`
 
 - **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`
 
@@ -139,6 +139,14 @@
 - `radio-compound-vs-rolling` [2025-07-18 · 电台] 区分“平仓后用新本金复利”与“单笔趋势内回调/突破滚仓”，指出后者胜率约20%至30%且心理承受要求高。
 
 - `radio-batch-vs-allin` [2025-07-18 · 电台] 按深度与节奏选择分批限价或一笔进场：主流大深度或突发第二波可一笔进，低深度小币分批挂单成交后再挂下一笔。
+
+- `x-nvda-peer-earnings-preprice` [2026-04-30 · X] 同行科技巨头财报暴露AI资本开支不确定性且英伟达相对走弱时，提前预判做空窗口而非等待其自身财报日。
+
+- `x-nvda-chip-cost-basis-dip` [2026-11-10 · X] 抄底英伟达对比美光：回撤至一年区间起点、获利盘清零的头部核心标的优先于仍存大量获利盘的高位标的；同日下午见下游估值缩水与临近CPI即止盈。
+
+- `x-nvda-leadership-and-sentiment` [2026-11-12 · X] 核心人物罢免风险下区分“短期丧事喜办反弹”与“长期确定性丧失”；此前亦在 2026-11-08 捕捉其负面情绪踩踏波段。
+
+- `live-earnings-prepriced-and-fees` [2026-06-26 · 直播 42269917709001] 指出财报前已提前暴跌25%消化预期时财报后反易反弹，反之一直涨到财报前易Sell the news；另比较美股与大饼同等名义仓位的极低手续费差异。
 
 ## x-event-cycle · 2025-12-07 09:10
 
@@ -1220,5 +1228,69 @@
   "summary": "按深度与节奏选择分批限价或一笔进场：主流大深度或突发第二波可一笔进，低深度小币分批挂单成交后再挂下一笔。",
   "conditions": "后半部分亦讨论聪明钱榜单可能筛选出一次性重仓赌运气账户的局限。",
   "verification": "第三方电台逐字稿全文阅读，未逐句核听原声"
+}
+```
+
+## x-nvda-peer-earnings-preprice · 2026-04-30 14:11
+
+```json
+{
+  "id": "x-nvda-peer-earnings-preprice",
+  "platform": "x",
+  "source_date": "2026-04-30 14:11",
+  "source_url": "https://x.com/thankUcrypto/status/2049854247400095916",
+  "archive_key": "2049854247400095916",
+  "summary": "同行科技巨头财报暴露AI资本开支不确定性且英伟达相对走弱时，提前预判做空窗口而非等待其自身财报日。",
+  "conditions": "结合 2026-05-04/05 2051295448024088773 与 2051716545953575300 空NVDA止盈且账号收益率重回2300%的自述，完整交割单待核验。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-nvda-chip-cost-basis-dip · 2026-11-10 10:03
+
+```json
+{
+  "id": "x-nvda-chip-cost-basis-dip",
+  "platform": "x",
+  "source_date": "2026-11-10 10:03",
+  "source_url": "https://x.com/thankUcrypto/status/2120094867930087807",
+  "archive_key": "2120094867930087807",
+  "summary": "抄底英伟达对比美光：回撤至一年区间起点、获利盘清零的头部核心标的优先于仍存大量获利盘的高位标的；同日下午见下游估值缩水与临近CPI即止盈。",
+  "conditions": "结合同日 13:46 2120151172153778282 见ANT估值下调及CPI前平仓（“君子不立危墙”）共同阅读。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-nvda-leadership-and-sentiment · 2026-11-12 15:07
+
+```json
+{
+  "id": "x-nvda-leadership-and-sentiment",
+  "platform": "x",
+  "source_date": "2026-11-12 15:07",
+  "source_url": "https://x.com/thankUcrypto/status/2120896324006732148",
+  "archive_key": "2120896324006732148",
+  "summary": "核心人物罢免风险下区分“短期丧事喜办反弹”与“长期确定性丧失”；此前亦在 2026-11-08 捕捉其负面情绪踩踏波段。",
+  "conditions": "结合 2026-11-08 2119551677149921371 与 2026-11-12 2120720964174696753 共同理解事件情绪踩踏与长期基本面破坏的差异。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## live-earnings-prepriced-and-fees · 42269917709001 · 2026-06-26
+
+```json
+{
+  "id": "live-earnings-prepriced-and-fees",
+  "platform": "binance_live",
+  "source_date": "2026-06-26",
+  "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=42269917709001",
+  "content_id": "42269917709001",
+  "block_index": 17,
+  "time_start": "00:53:40",
+  "time_end": "00:57:05",
+  "summary": "指出财报前已提前暴跌25%消化预期时财报后反易反弹，反之一直涨到财报前易Sell the news；另比较美股与大饼同等名义仓位的极低手续费差异。",
+  "conditions": "同时结合 2026-05-27 40946255461841 第52段（230万美股42U手续费 vs 200万大饼4000U）及第25段做最强标的讨论。",
+  "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md"
 }
 ```

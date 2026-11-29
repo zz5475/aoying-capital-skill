@@ -30,6 +30,9 @@ TOPIC_GROUPS = (
             "live-session-pattern",
             "x-data-day-cross-asset-exit",
             "x-weekend-and-catchup-drop",
+            "x-nvda-peer-earnings-preprice",
+            "x-nvda-leadership-and-sentiment",
+            "live-earnings-prepriced-and-fees",
         ),
     ),
     (
@@ -61,6 +64,7 @@ TOPIC_GROUPS = (
             "live-strongest",
             "live-sector-weakness",
             "x-path-dependence-and-ceiling",
+            "x-nvda-chip-cost-basis-dip",
         ),
     ),
     (

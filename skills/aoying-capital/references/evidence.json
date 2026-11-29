@@ -796,11 +796,55 @@
       "summary": "按深度与节奏选择分批限价或一笔进场：主流大深度或突发第二波可一笔进，低深度小币分批挂单成交后再挂下一笔。",
       "conditions": "后半部分亦讨论聪明钱榜单可能筛选出一次性重仓赌运气账户的局限。",
       "verification": "第三方电台逐字稿全文阅读，未逐句核听原声"
+    },
+    {
+      "id": "x-nvda-peer-earnings-preprice",
+      "platform": "x",
+      "source_date": "2026-04-30 14:11",
+      "source_url": "https://x.com/thankUcrypto/status/2049854247400095916",
+      "archive_key": "2049854247400095916",
+      "summary": "同行科技巨头财报暴露AI资本开支不确定性且英伟达相对走弱时，提前预判做空窗口而非等待其自身财报日。",
+      "conditions": "结合 2026-05-04/05 2051295448024088773 与 2051716545953575300 空NVDA止盈且账号收益率重回2300%的自述，完整交割单待核验。",
+      "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+    },
+    {
+      "id": "x-nvda-chip-cost-basis-dip",
+      "platform": "x",
+      "source_date": "2026-11-10 10:03",
+      "source_url": "https://x.com/thankUcrypto/status/2120094867930087807",
+      "archive_key": "2120094867930087807",
+      "summary": "抄底英伟达对比美光：回撤至一年区间起点、获利盘清零的头部核心标的优先于仍存大量获利盘的高位标的；同日下午见下游估值缩水与临近CPI即止盈。",
+      "conditions": "结合同日 13:46 2120151172153778282 见ANT估值下调及CPI前平仓（“君子不立危墙”）共同阅读。",
+      "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+    },
+    {
+      "id": "x-nvda-leadership-and-sentiment",
+      "platform": "x",
+      "source_date": "2026-11-12 15:07",
+      "source_url": "https://x.com/thankUcrypto/status/2120896324006732148",
+      "archive_key": "2120896324006732148",
+      "summary": "核心人物罢免风险下区分“短期丧事喜办反弹”与“长期确定性丧失”；此前亦在 2026-11-08 捕捉其负面情绪踩踏波段。",
+      "conditions": "结合 2026-11-08 2119551677149921371 与 2026-11-12 2120720964174696753 共同理解事件情绪踩踏与长期基本面破坏的差异。",
+      "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+    },
+    {
+      "id": "live-earnings-prepriced-and-fees",
+      "platform": "binance_live",
+      "source_date": "2026-06-26",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=42269917709001",
+      "content_id": "42269917709001",
+      "block_index": 17,
+      "time_start": "00:53:40",
+      "time_end": "00:57:05",
+      "summary": "指出财报前已提前暴跌25%消化预期时财报后反易反弹，反之一直涨到财报前易Sell the news；另比较美股与大饼同等名义仓位的极低手续费差异。",
+      "conditions": "同时结合 2026-05-27 40946255461841 第52段（230万美股42U手续费 vs 200万大饼4000U）及第25段做最强标的讨论。",
+      "verification": "第三方字幕整理文本阅读，未逐句核听原声",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md"
     }
   ],
   "expanded_date": "2026-11-30",
   "reading_scope": {
-    "representative_evidence_records": 61,
+    "representative_evidence_records": 65,
     "binance_live_sessions_with_evidence": 20,
     "full_audio_listening": false
   }
