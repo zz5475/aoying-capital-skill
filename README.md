@@ -1,164 +1,162 @@
 # 熬鹰资本 Skill
 
-基于熬鹰资本（allincrypto、@thankUcrypto）公开内容整理的中文交易研究与复盘 Skill，适合分析事件、市场反应、行情切换、仓位和离场条件。
+用熬鹰资本的交易思路，分析你眼前的新闻、行情和持仓。
 
-当前版本为 **v1.0.2**，整理日期为 **2026-11-30**。采用 [Agent Skills](https://agentskills.io/specification) 目录格式，包含方法、来源证据和公开档案检索脚本。
+从熬鹰资本（allincrypto、@thankUcrypto）的公开 X 发言、币安直播转写与访谈中，提炼事件预期、价格确认、强弱选择、仓位和操作节奏。核心判断框架直接包含在 SKILL.md 中，安装后即可围绕你提供的材料讨论。
 
-[下载版本包](https://github.com/zz5475/aoying-capital-skill/releases/latest) · [直接查看技能](skills/aoying-capital/SKILL.md) · [调用示例](docs/examples.md) · [来源与验证范围](skills/aoying-capital/references/sources.md)
+**6 个核心模型 · 8 条判断规则 · 46 条代表性证据**
 
-## tg-agent 使用
+[查看核心 Skill](skills/aoying-capital/SKILL.md) · [下载 v1.1.0](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.1.0) · [更多提问示例](docs/examples.md) · [来源与核验范围](skills/aoying-capital/references/sources.md)
 
-在控制台打开“技能”，选择“GitHub 导入”，填写 `zz5475/aoying-capital-skill`，读取清单后勾选 `aoying-capital` 并安装启用。Telegram 或微信中发送“先读取 aoying-capital，按熬鹰资本的方法分析我接下来发的材料”，随后发送新闻、行情图、持仓信息或直播转写。具体按钮、更新方式与聊天示例见 [tg-agent 使用说明](docs/tg-agent.md)。
+## 效果示例
 
-技能支持通过网页工具读取公开参考文件，完整档案检索脚本可在有 Python 执行能力的环境使用。
+以下对话由整理者编写，用于展示应用方式。情境均为假设，回答属于方法应用，原话与历史案例可另查证据索引。
 
-## 能做什么
+### 消息出来了，还能追吗
 
-| 场景 | 提供的分析 |
-| --- | --- |
-| 事件交易 | 事件改变的预期、直接受影响标的、价格是否响应、机会何时失效 |
-| 看盘与持仓 | 趋势或震荡、追突破或等待、当前成本下的退出条件 |
-| 选币与轮动 | 龙头和补涨的条件、新闻延续、流通与解锁、深度与容量 |
-| 风险计算 | 用给定风险预算估算头寸，计入费用和止损距离 |
-| 直播复盘 | 发言前后条件、观点变化、操作顺序和可核对的时间位置 |
-| 查原话 | 搜索 X 原帖与币安直播字幕，返回原链接及上下文 |
+**你**　某币出了利好，已经拉了一波，现在追是不是晚了？我只打算做日内，还没查新闻和行情。
 
-## 最快开始
+**熬鹰视角**　先把这条消息的发布时间和原始出处找出来，再看第一波之后还有没有资金接。你现在只知道它涨过，这还判断不了下一段。
 
-### 临时使用
+日内就看日内的证据。消息改变了什么预期，当前还有谁会继续买，回落后有没有承接。如果价格把消息带来的涨幅都吃回去了，原来的延续判断就要重新检查。
 
-把仓库下载到普通项目目录，然后在能读取本地文件的 AI 工具中打开该目录。
+先把新闻链接、币种和带时间的图发来，参与条件才能落到具体盘面上。
 
-```powershell
-git clone https://github.com/zz5475/aoying-capital-skill.git
-cd aoying-capital-skill
+### 龙头已经涨了，买没涨的行不行
+
+**你**　假设板块龙头持续上涨，另外一个币还没动。我想买它等补涨。
+
+**熬鹰视角**　先找它启动的理由。它跟这次事件有什么直接关系，资金有没有流过来，成交和承接有没有变化？光是落后，证据还少一层。
+
+熬鹰早期谈过 ETH 强势后的补涨，后来也总结过补涨失败、转向独立逻辑和最强标的的经验。应用到这笔交易，就要同时检查龙头是否保持强势、候选币是否真正启动、你的位置还有多少可接受的风险。
+
+候选币没有反应时，可以等它给证据。板块开始走弱时，补涨的前提也要重审。
+
+### 浮盈回吐，想加一笔赚回来
+
+**你**　假设我刚把一大段浮盈吐回去，现在特别想加仓做回来。
+
+**熬鹰视角**　先停下来检查这笔加仓的理由。你新看到了什么，原来的判断哪里得到加强？账户之前赚到过多少，单独放进复盘里看。
+
+现有持仓能不能继续拿，新增仓位值不值得开，要各自说清楚。把当前权益、持仓、准备退出的位置和剩余能承受的亏损摆出来，再算加仓后的总风险。
+
+如果眼下能说清的只有想回到账户前高，就先等一个能解释的新机会。
+
+## 安装与使用
+
+在提供 Node.js 与 npx 的终端中运行下面的命令，按提示选择你使用的 AI 工具。
+
+```bash
+npx skills add zz5475/aoying-capital-skill --skill aoying-capital
 ```
 
-发送下面这段话即可开始。这样可以按本次任务读取技能文件。
+安装完成后，在支持技能调用的聊天中发送下面任意一种表达，随后提供材料。实际技能选择方式以所用工具为准。
 
 ```text
-请阅读 skills/aoying-capital/SKILL.md，按其中的方法分析我接下来提供的材料，并按需读取 references。
-先核对资料的时间和交易周期，把事实、推断、触发条件、失效条件和未知信息写清。
+按熬鹰资本的思路分析这条消息
+用熬鹰的方法看看我这笔持仓
+从熬鹰视角比较龙头和补涨
+按熬鹰思路复盘这场币安直播
 ```
 
-随后可以问“按熬鹰思路复盘这场直播”“这笔持仓的逻辑有没有失效”，或直接使用[完整示例](docs/examples.md)。
+已有本地仓库时，也可以直接要求 AI 读取 `skills/aoying-capital/SKILL.md`。普通聊天工具支持附件时，可以上传 SKILL.md 和本次分析需要的参考材料。
 
-### 作为常用技能安装
+手动安装可下载发行页的 ZIP，解压得到 `aoying-capital` 文件夹，放入所用工具支持的技能目录。包内 README 和示例按解压目录编写。
 
-下面的命令适用于提供 `gh skill` 子命令的 GitHub CLI，可先运行 `gh skill --help` 确认。安装动作由使用者选择执行。
+## 蒸馏了什么
 
-```powershell
-# 先预览内容
-gh skill preview zz5475/aoying-capital-skill aoying-capital
-
-# 为 Claude Code 安装到个人范围
-gh skill install zz5475/aoying-capital-skill aoying-capital --agent claude-code --scope user
-
-# 或为 Codex 安装到个人范围
-gh skill install zz5475/aoying-capital-skill aoying-capital --agent codex --scope user
-```
-
-| 工具 | 安装后的显式调用 |
+| 核心模型 | 应用时检查什么 |
 | --- | --- |
-| Claude Code | `/aoying-capital 分析这笔交易的事件逻辑与失效条件` |
-| Codex | `$aoying-capital 分析这笔交易的事件逻辑与失效条件` |
+| 事件与预期 | 事件改变了什么，谁会因此买卖，预期何时兑现或消退 |
+| 价格确认与修正 | 盘面有没有响应，预期落空后如何修正持仓 |
+| 行情状态与时效 | 趋势、震荡或过渡分别允许什么节奏，机会还能持续多久 |
+| 强势标的与可成交性 | 独立驱动、相对强度、资金外溢、深度与交易容量 |
+| 风险预算与动态离场 | 这笔交易能承受多少损失，什么证据要求减仓或退出 |
+| 情绪与操作节奏 | 下一次操作有何新增依据，浮盈回吐和追单冲动如何影响执行 |
 
-需要固定版本时，将技能名写为 `aoying-capital@v1.0.2`。默认安装范围由上面的 `--scope user` 明确指定，当前项目范围可改用 `--scope project`。
+8 条判断规则将这些模型落实到分析中，包括直接关联事件、验证延续、检查补涨条件、独立判断反手、重算加仓风险和等待新的交易理由。完整规则、适用条件、观点差异与表达方式见 [SKILL.md](skills/aoying-capital/SKILL.md)。
 
-手动安装可从 [Releases](https://github.com/zz5475/aoying-capital-skill/releases/latest) 下载 ZIP，解压得到 `aoying-capital` 目录，然后按所用工具的技能文档放置。技能目录内直接包含 `SKILL.md`、独立使用说明 `README.md` 和调用示例，说明中的链接与命令从解压目录使用。
+表达上采用直接、口语化、先判断再解释的方式，围绕眼前材料说明条件，允许承认未知和修正判断。涉及历史发言时使用来源归因，示例回答标明整理者的应用。
 
-官方说明分别见 [Codex Skills](https://developers.openai.com/codex/skills/) 和 [Claude Code Skills](https://code.claude.com/docs/en/skills)。
+## 适合问什么
 
-### 在普通聊天工具中使用
+| 场景 | 可以直接问 |
+| --- | --- |
+| 新闻与事件 | 这条消息改变了什么预期，当前还有什么参与条件 |
+| 选币与轮动 | 龙头和补涨各自的证据够不够，哪个更容易实际成交 |
+| 已有持仓 | 入场理由还成立吗，加仓需要什么新增证据 |
+| 风险计算 | 按我给的权益、止损和最大亏损，计算头寸上限 |
+| 操作复盘 | 我为什么在浮盈回吐后连续下单，哪些步骤该调整 |
+| 直播与原话 | 这一段当时知道什么，后来为什么改判断，出处在哪里 |
 
-下载版本包，将 `SKILL.md`、相关方法文件和 `references/evidence.json` 作为附件，要求模型按文件分析。具体附件能力以工具支持为准。文件读取、网络检索和脚本执行取决于当前工具权限，缺少实时数据时提供你自己的行情或新闻材料。
+看盘时提供币种、交易场所、现货或合约、交易周期和资料时间。持仓分析加上方向、数量、成本与原入场理由。计算仓位需要当前权益、入场与退出价格、最大可接受亏损、费用和预计滑点。信息不足时先给条件分析，数值保留待核实。
 
-## 建议提供哪些信息
+## 可选的原文检索
 
-看盘或评估持仓时，提供币种、交易场所、现货或合约、计划周期和材料时间。计算仓位还需要账户权益、入场价、失效或止损价、最大可接受亏损，以及预计费用。已有持仓加上方向、数量和成本。
+查询历史原话、比较观点变化或复盘指定直播时，可按需读取[来源说明](skills/aoying-capital/references/sources.md)和[完整证据视图](skills/aoying-capital/references/evidence.md)。只有网页读取能力的环境，可使用 SKILL.md 中的固定版本参考地址。
 
-直播复盘时，提供回放链接或日期、关注的时间段，以及想检查的操作。相关资料不足时，结果应说明缺口并给出条件判断。
-
-## 单独检索公开语料
-
-需要 **Python 3.10 及以上版本**和网络连接。脚本只使用 Python 标准库。以下命令从仓库根目录执行，每条命令单独运行。
+支持 Python 3.10 及以上版本与网络访问时，可在仓库根目录运行标准库脚本。
 
 ```powershell
-# 同时检索 X 和币安直播
 python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform both --query "补涨" --limit 5
 
-# 从指定日期开始搜索
-python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform x --query "止损" --since 2025-01-01 --limit 5
-
-# 读取某段直播及其前后一段
 python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform live --content-id 39358752732818 --block-index 19 --context 1 --chars 2000
 ```
 
-Windows 使用 `py` 启动器时，将命令开头的 `python` 换成 `py -3`。
+结果带日期、原链接、直播时间位置与数据集范围。`complete` 为 `false` 时查看 `errors`，按实际成功读取的范围解释结果。Windows 使用 `py` 启动器时，将 `python` 换成 `py -3`。
 
-返回的 JSON 包含来源链接、日期、直播时间位置、摘录、数据集实际范围和 SHA-256。`complete` 为 `false` 时，查看 `errors` 了解缺失来源。`chars` 控制每段摘录长度，完整阅读时参考 `text_chars_total`。
+## 素材与核验范围
 
-## 文件结构
+**v1.1.0，整理于 2026-11-30。** 检索档案包含 3,420 条 X 帖子、56 场币安直播的 3,337 段转写。X 覆盖至 2026-11-13，直播转写覆盖 2026-04-18 至 2026-09-01。当前 46 条代表性证据涉及 20 场直播，另含 X 与币安华语电台材料。选读范围和档案总量分别记录。
+
+主要文本档案来自 [Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)，原作者入口为 [X @thankUcrypto](https://x.com/thankUcrypto) 和[币安广场](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)。证据保留来源日期、原链接、发言时间位置与核验状态。
+
+直播材料主要采用第三方转写。已有一个 90 秒片段完成独立机器转写交叉对照，原声逐句人工核听仍待补充。币名、数字、否定词及说话人归属需要结合上下文核对。
+
+历史收益和资金规模按来源自述处理。完整交易流水核验、计入成本的回测及样本外验证仍待补充。风险计算公式与部分执行条件属于整理者补充，具体行情判断需要当时的数据和个人风险参数。本人最新观点须另查公开来源。
+
+## 仓库结构
 
 ```text
 aoying-capital-skill/
 ├── README.md
 ├── LICENSE
 ├── NOTICE.md
-├── docs/
-│   ├── examples.md
-│   └── tg-agent.md
+├── docs/examples.md
 ├── tests/
 │   ├── test_search_archive.py
 │   └── behavior_cases.json
-└── skills/
-    └── aoying-capital/
-        ├── SKILL.md
-        ├── LICENSE
-        ├── NOTICE.md
-        ├── agents/openai.yaml
-        ├── references/
-        │   ├── method.md
-        │   ├── additional-methods.md
-        │   ├── livestream.md
-        │   ├── sources.md
-        │   ├── evidence.json
-        │   └── evidence.md
-        └── scripts/
-            ├── search_archive.py
-            └── build_evidence.py
+└── skills/aoying-capital/
+    ├── SKILL.md
+    ├── LICENSE
+    ├── NOTICE.md
+    ├── agents/openai.yaml
+    ├── references/
+    │   ├── method.md
+    │   ├── additional-methods.md
+    │   ├── livestream.md
+    │   ├── sources.md
+    │   ├── evidence.json
+    │   └── evidence.md
+    └── scripts/
+        ├── search_archive.py
+        └── build_evidence.py
 ```
 
-## 更新与卸载
+## 更新与开发检查
 
-克隆方式可在仓库目录运行 `git pull --ff-only`。通过 GitHub CLI 安装的技能，可用 `gh skill update` 按交互提示更新。
-
-卸载时先定位安装工具显示的技能路径，再移除其中的 `aoying-capital` 目录。临时使用时结束对应任务即可，手动安装的位置按使用者所选目录处理。
-
-## 验证
+通过 skills CLI 安装后，可运行 `npx skills update aoying-capital` 更新，或用 `npx skills remove aoying-capital` 按提示卸载。克隆仓库可运行 `git pull --ff-only`，手动安装可用新版 ZIP 更新文件。
 
 ```powershell
-# 标准格式检查，需要 GitHub CLI 的 skill 子命令
-gh skill publish --dry-run
-
-# 检索行为回归，无需联网
 python -B -m unittest discover -s tests -v
+python -B skills/aoying-capital/scripts/build_evidence.py --check
+gh skill publish --dry-run
 ```
 
-已检查技能目录与名称、引用和相对链接，并验证检索上下文、数据源失败处理与镜像回退。
+回归测试检查检索上下文、字段校验、镜像回退、证据索引和文档链接。实际回答的评估场景与检查标准见 `tests/behavior_cases.json`，需结合模型输出核对判断与引用。
 
-真实回答评估场景保存在 `tests/behavior_cases.json`，覆盖旧消息、持仓参数缺失、历史杠杆观点差异、上币传言和完整直播证据读取。运行实际模型后，按文件中的语义标准检查回答、工具调用和出处。
+## 致谢与许可
 
-## 来源、覆盖与限制
+公开内容索引感谢 Trader-Archives 整理者。展示与组织方式参考 [maoxuan-skill](https://github.com/leezythu/maoxuan-skill) 和 [tong-jincheng-skill](https://github.com/hotcoffeeshake/tong-jincheng-skill)，本仓库的模型与案例根据熬鹰资本材料独立整理。
 
-本版检索语料含 **3,420 条 X 帖子**和 **56 场币安直播的 3,337 段转写**。X 数据截至 **2026-11-13**，直播转写覆盖 **2026-04-18 至 2026-09-01**。本版提炼了 **46 条代表性证据**，涉及 **20 场币安直播**，另含币安华语电台问答。
-
-主要语料来自第三方 [Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)，原作者入口为 [X @thankUcrypto](https://x.com/thankUcrypto) 和 [币安广场](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)。证据索引保存原帖或回放链接，直播条目附时间位置与核验状态。
-
-原声逐句核听、完整交易流水核验、计入成本的回测和样本外验证仍有待完成。同一片段可能提供多个证据角度，证据条数需要结合独立交易数量理解。金额、收益和历史经验按来源自述处理，仓位计算和部分应用条件由整理者补充。
-
-本项目用于学习、研究与复盘。当前分析需结合即时数据、具体产品规则和个人风险承受力。
-
-## 许可
-
-本仓库原创代码与整理文档采用 MIT 许可，作者署名为 GitHub 账号 `zz5475`。引用的公开内容、人物名称和外部数据的权利归相应权利人，具体见 [NOTICE.md](NOTICE.md)。
+原创代码与整理文档采用 MIT 许可，署名为 GitHub 账号 `zz5475`。第三方内容的权利与归属见 [NOTICE.md](NOTICE.md)。
