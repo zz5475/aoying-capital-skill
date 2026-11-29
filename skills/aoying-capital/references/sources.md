@@ -1,5 +1,7 @@
 # 来源与检索
 
+原创代码与整理文档的许可见技能目录内的 [LICENSE](../LICENSE)，外部材料与独立整理身份见 [NOTICE.md](../NOTICE.md)。
+
 ## 作者入口
 
 - X 作者为 `@thankUcrypto`。[X 主页](https://x.com/thankUcrypto)
