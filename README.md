@@ -2,9 +2,15 @@
 
 基于熬鹰资本（allincrypto、@thankUcrypto）公开内容整理的中文交易研究与复盘 Skill，适合分析事件、市场反应、行情切换、仓位和离场条件。
 
-当前版本为 **v1.0.0**，整理日期为 **2026-11-29**。采用 [Agent Skills](https://agentskills.io/specification) 目录格式，包含方法、来源证据和公开档案检索脚本。
+当前版本为 **v1.0.1**，整理日期为 **2026-11-30**。采用 [Agent Skills](https://agentskills.io/specification) 目录格式，包含方法、来源证据和公开档案检索脚本。
 
 [下载版本包](https://github.com/zz5475/aoying-capital-skill/releases/latest) · [直接查看技能](skills/aoying-capital/SKILL.md) · [调用示例](docs/examples.md) · [来源与验证范围](skills/aoying-capital/references/sources.md)
+
+## tg-agent 使用
+
+在控制台打开“技能”，选择“GitHub 导入”，填写 `zz5475/aoying-capital-skill`，读取清单后勾选 `aoying-capital` 并安装启用。Telegram 或微信中发送“先读取 aoying-capital，按熬鹰资本的方法分析我接下来发的材料”，随后发送新闻、行情图、持仓信息或直播转写。具体按钮、更新方式与聊天示例见 [tg-agent 使用说明](docs/tg-agent.md)。
+
+技能支持通过网页工具读取公开参考文件，完整档案检索脚本可在有 Python 执行能力的环境使用。
 
 ## 能做什么
 
@@ -57,9 +63,9 @@ gh skill install zz5475/aoying-capital-skill aoying-capital --agent codex --scop
 | Claude Code | `/aoying-capital 分析这笔交易的事件逻辑与失效条件` |
 | Codex | `$aoying-capital 分析这笔交易的事件逻辑与失效条件` |
 
-需要固定版本时，将技能名写为 `aoying-capital@v1.0.0`。默认安装范围由上面的 `--scope user` 明确指定，当前项目范围可改用 `--scope project`。
+需要固定版本时，将技能名写为 `aoying-capital@v1.0.1`。默认安装范围由上面的 `--scope user` 明确指定，当前项目范围可改用 `--scope project`。
 
-手动安装可从 [Releases](https://github.com/zz5475/aoying-capital-skill/releases/latest) 下载 ZIP，解压得到 `aoying-capital` 目录，然后按所用工具的技能文档放置。技能目录内应直接包含 `SKILL.md`。
+手动安装可从 [Releases](https://github.com/zz5475/aoying-capital-skill/releases/latest) 下载 ZIP，解压得到 `aoying-capital` 目录，然后按所用工具的技能文档放置。技能目录内直接包含 `SKILL.md`、独立使用说明 `README.md` 和调用示例，说明中的链接与命令从解压目录使用。
 
 官方说明分别见 [Codex Skills](https://developers.openai.com/codex/skills/) 和 [Claude Code Skills](https://code.claude.com/docs/en/skills)。
 
@@ -100,7 +106,8 @@ aoying-capital-skill/
 ├── LICENSE
 ├── NOTICE.md
 ├── docs/
-│   └── examples.md
+│   ├── examples.md
+│   └── tg-agent.md
 ├── tests/
 │   └── test_search_archive.py
 └── skills/

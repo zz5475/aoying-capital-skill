@@ -6,7 +6,7 @@ description: "依据熬鹰资本（allincrypto、@thankUcrypto）的 X 原帖、
 
 # 熬鹰资本
 
-版本为 1.0.0。
+版本为 1.0.1。
 
 把熬鹰公开讲述的交易判断转化为有来源、可证伪的分析与复盘。核心顺序为事件与预期、资金与情绪、价格确认、仓位承受力、离场与修正。
 
@@ -18,6 +18,18 @@ description: "依据熬鹰资本（allincrypto、@thankUcrypto）的 X 原帖、
 - 分析资金费、新闻延续、解锁供给、跨市场价差、浮盈加仓或回撤后心态时，按需读取 [补充方法与反例](references/additional-methods.md)。
 - 复盘某场直播、提炼其说话时的判断，或继续添加语料时，读取 [直播处理](references/livestream.md)。
 - 查询他说过什么、核对某条原则或追溯出处时，读取 [来源与检索](references/sources.md)。[证据索引](references/evidence.json) 保存本版使用的代表性原帖和直播时间段。
+
+## 读取参考文件
+
+能够读取本地文件时，从当前技能目录打开上面的相对路径。tg-agent 等仅提供技能正文加载和网页工具的环境，用网页读取工具把相对路径接到以下公开基址，例如读取交易方法时追加 `references/method.md`。
+
+```text
+https://raw.githubusercontent.com/zz5475/aoying-capital-skill/v1.0.1/skills/aoying-capital/
+```
+
+长文件按工具返回的下一段位置继续读取，或用 `find` 定位方法标题、证据 ID、直播 ID及关键词。证据索引中的原链接用于核对出处，公开档案覆盖时间按来源说明处理。
+
+完整 X 与直播档案检索可在提供 Python 执行能力的环境运行 `scripts/search_archive.py`。通过 tg-agent 聊天时，用网页读取和联网搜索查询已收录证据与公开来源，也可根据用户提供的回放文字、截图或转写复盘。需要原声逐句核听时，注明实际可取得的音视频和已完成的核验范围。
 
 ## 形成交易判断
 
