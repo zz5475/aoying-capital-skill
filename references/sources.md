@@ -1,0 +1,48 @@
+# 来源与检索
+
+## 作者入口
+
+- X 作者为 `@thankUcrypto`。[X 主页](https://x.com/thankUcrypto)
+- 币安广场作者为 `god_of_trader_tony`，主页展示帖子及直播入口，并关联 X 身份。[币安官方主页](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)
+
+## 本版读取范围
+
+2026-11-29 下载并检索了第三方 Trader-Archives 的 3,420 条 X 帖子、56 场直播元数据和 3,337 段字幕整理。代表性片段经文本阅读与相邻段检查后形成 [证据索引](evidence.json)。两期 OKX 访谈转载和币安华语电台转写提供补充背景。[公开档案](https://suoha888.github.io/Trader-Archives/thankucrypto/)
+
+| 材料 | 本版数据范围 | 使用方式 |
+| --- | --- | --- |
+| X 帖子 JSONL | 2021-12-02 至 2026-11-13 | 原帖正文及链接来自档案镜像 |
+| 币安广场直播字幕 JSONL | 2026-04-18 至 2026-09-01 | 按直播与片段时间读取 |
+| 币安华语电台 | 2025-07-18 | 选读转写并区分主持人与熬鹰 |
+| OKX 访谈与复采 | 2025-06-24、2025-10-13 | 使用作者回答，标注媒体整理 |
+
+第二轮补充后，证据索引包含 43 条记录，币安广场直播证据来自 20 场，另有币安华语电台章节。资金费机制补充核对了币安官方说明。本轮尝试读取两场币安回放网页均超时，原声核听状态保持待补充。全部直播逐句核听、全量交易流水校验仍有待完成。整理者的分类、评分和市场归因作为检索线索使用。
+
+本版验证范围包括技能结构、引用、来源时间定位和检索行为。交易方法的盈利有效性尚缺完整连续样本、计入成本的回测与样本外验证。同一片段可支撑多个证据角度，43 条记录的独立交易数量需要另行统计。
+
+## 按需搜索
+
+脚本通过公开档案读取文本，搜索日期、原帖或直播片段，返回原来源链接。可用 Python 标准库直接运行。
+
+```powershell
+python -X utf8 scripts/search_archive.py --platform live --query "止损" "突破" --limit 5
+python -X utf8 scripts/search_archive.py --platform x --query "补涨" --since 2025-01-01 --limit 5
+python -X utf8 scripts/search_archive.py --platform live --content-id 39216218066234 --block-index 29 --context 1 --chars 2000
+```
+
+从 Skill 根目录运行，或使用脚本绝对路径。查询按关键词命中数排序。相同直播的多个片段可能讲述同一交易，阅读上下文后再判断。
+
+按 `contentId` 和 `block-index` 定位时返回完整的相邻片段窗口，`limit` 仅限制普通搜索结果条数。组合关键词时相邻段仍完整保留，关键词用于计算命中数和选择摘录。`chars` 控制每段摘录长度，完整阅读长段时按返回的 `text_chars_total` 增大该参数。
+
+结果包含每个数据集的实际日期范围与 SHA-256，便于识别镜像更新。多平台搜索遇到单个来源失败时，返回其余结果并列出 `errors`，`complete` 为 `false`。核对这些字段后再描述本次检索范围。
+
+公开数据集地址集中在脚本中，镜像访问失败时回退到同仓库的原始文件地址。恢复检索后检查 `contentId`、时间戳和原帖身份。用户提供指定回放时优先读取该场材料。
+
+## 可复核的位置
+
+- [档案清单](https://suoha888.github.io/Trader-Archives/thankucrypto/DATASET_MANIFEST.json)
+- [币安直播片段目录](https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/DRY_GOODS_MASTER_INDEX.md)
+- [币安电台转写](https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md)
+- [OKX 复采原文章](https://x.com/mia_okx/article/1977680604188803327)
+
+直播回放可按 `contentId` 定位，例如证据索引记录的 2026-04-18 初次直播。[币安回放](https://www.binance.com/zh-CN/square/audio/replay?id=39216218066234)
