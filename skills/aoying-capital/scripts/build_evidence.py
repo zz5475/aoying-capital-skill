@@ -13,6 +13,7 @@ PLATFORM_LABELS = {
     "binance_live": "直播",
     "binance_radio": "电台",
     "binance_square": "广场",
+    "official_interview": "访谈",
 }
 
 TOPIC_GROUPS = (
@@ -26,6 +27,8 @@ TOPIC_GROUPS = (
             "radio-news-continuation",
             "live-listing-conditions",
             "live-session-pattern",
+            "x-data-day-cross-asset-exit",
+            "x-weekend-and-catchup-drop",
         ),
     ),
     (
@@ -41,6 +44,10 @@ TOPIC_GROUPS = (
             "live-confidence-claim",
             "x-regime-and-cost-basis",
             "radio-judgment-components",
+            "x-short-vs-top-picking",
+            "x-no-short-without-weakness",
+            "x-ath-staggered-tp",
+            "x-cycle-ma120-discipline",
         ),
     ),
     (
@@ -51,6 +58,7 @@ TOPIC_GROUPS = (
             "x-catchup-revision",
             "live-strongest",
             "live-sector-weakness",
+            "x-path-dependence-and-ceiling",
         ),
     ),
     (
@@ -69,6 +77,7 @@ TOPIC_GROUPS = (
             "x-new-token-conditions",
             "live-capacity-refusal",
             "x-capacity-and-influence",
+            "x-long-short-ratio-squeeze",
         ),
     ),
     (
@@ -82,6 +91,7 @@ TOPIC_GROUPS = (
             "live-pyramiding-loss-review",
             "live-breakeven-net-loss",
             "binance-profile-posts",
+            "interview-okx-ev-and-capital",
         ),
     ),
     (
@@ -90,6 +100,7 @@ TOPIC_GROUPS = (
             "live-giveback-urge",
             "live-withdraw-profit",
             "x-withdraw-and-drawdown",
+            "x-position-bias-and-positioning",
         ),
     ),
 )
@@ -116,7 +127,7 @@ def validate_markdown_references(records):
         text = path.read_text(encoding="utf-8")
         unknown = [
             identifier
-            for identifier in re.findall(r"`((?:x|live|radio)-[a-z0-9-]+)`", text)
+            for identifier in re.findall(r"`((?:x|live|radio|interview)-[a-z0-9-]+)`", text)
             if identifier not in record_ids
         ]
         if unknown:

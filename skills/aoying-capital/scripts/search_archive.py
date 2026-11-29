@@ -1,4 +1,4 @@
-"""Search public Aoying X posts and Binance livestream transcript blocks."""
+"""Search public Aoying X posts, Binance livestream transcripts, Weibo posts, and interviews."""
 
 import argparse
 import json
@@ -18,6 +18,20 @@ from urllib.request import Request, urlopen
 DATASETS = {
     "x": "data/platforms/01_x_twitter/x_tweets_curated_3420.jsonl",
     "live": "data/platforms/04_binance_square_lives/binance_lives_transcripts_3337_blocks.jsonl",
+    "weibo": "data/platforms/02_weibo/weibo_exclusive_943.jsonl",
+    "interviews": "data/platforms/03_interviews/interviews_4_units.jsonl",
+}
+DATE_FIELDS = {
+    "x": "date",
+    "live": "date_cn",
+    "weibo": "date",
+    "interviews": "date",
+}
+URL_FIELDS = {
+    "x": "tweetUrl",
+    "live": "replay_page_url",
+    "weibo": "sourceUrl",
+    "interviews": "url",
 }
 BASE_URLS = (
     "https://suoha888.github.io/Trader-Archives/thankucrypto/",
@@ -30,8 +44,8 @@ DEFAULT_CACHE_DIR = Path(tempfile.gettempdir()) / "aoying_capital_archive_cache"
 def validate_rows(rows, platform):
     if not rows or any(not isinstance(row, dict) for row in rows):
         raise ValueError("Expected a nonempty JSONL dataset of objects.")
-    date_field = "date" if platform == "x" else "date_cn"
-    url_field = "tweetUrl" if platform == "x" else "replay_page_url"
+    date_field = DATE_FIELDS[platform]
+    url_field = URL_FIELDS[platform]
     text_fields = ("text", date_field, url_field)
     if platform == "live":
         text_fields += ("ts_start", "ts_end")
@@ -137,7 +151,11 @@ def parse_date_arg(parser, value, flag):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--platform", choices=("x", "live", "both"), default="live")
+    parser.add_argument(
+        "--platform",
+        choices=("x", "live", "both", "weibo", "interviews", "all"),
+        default="live",
+    )
     parser.add_argument("--query", nargs="+", default=[])
     parser.add_argument("--since", help="Earliest source date in YYYY-MM-DD format")
     parser.add_argument("--until", help="Latest source date in YYYY-MM-DD format")
@@ -177,14 +195,19 @@ def main():
         parser.error("--block-index must be nonnegative.")
     if args.context and args.block_index is None:
         parser.error("--context requires --block-index.")
-    if args.content_id and args.platform == "x":
+    if args.content_id and args.platform in ("x", "weibo", "interviews"):
         parser.error("--content-id applies to livestream data.")
     if args.limit < 1 or args.chars < 1 or args.context < 0:
         parser.error("--limit and --chars must be positive, and --context must be nonnegative.")
     if args.cache_ttl is not None and args.cache_ttl < 0:
         parser.error("--cache-ttl must be nonnegative.")
     cache_ttl = args.cache_ttl if args.cache_ttl is not None else (DEFAULT_CACHE_TTL if args.cache else 0)
-    platforms = list(DATASETS) if args.platform == "both" else [args.platform]
+    if args.platform == "both":
+        platforms = ["x", "live"]
+    elif args.platform == "all":
+        platforms = list(DATASETS)
+    else:
+        platforms = [args.platform]
     if args.content_id:
         platforms = ["live"]
     matches = []
@@ -236,7 +259,7 @@ def main():
                 matches.append({
                     "platform": platform,
                     "date": date,
-                    "source_url": row.get("tweetUrl") or row.get("replay_page_url"),
+                    "source_url": row.get(URL_FIELDS[platform]),
                     "content_id": row.get("contentId"),
                     "block_index": block_index,
                     "ts_start": row.get("ts_start"),

@@ -4,17 +4,17 @@
 
 ## 主题分组索引
 
-- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`
+- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`
 
-- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`
+- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`
 
-- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`
+- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`
 
-- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`
+- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`
 
-- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`
+- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`
 
-- **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`
+- **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`、`x-position-bias-and-positioning`
 
 ## 主题目录
 
@@ -109,6 +109,26 @@
 - `x-low-leverage-trade-review` [2025-03-11 · X] 回顾2024年多个题材交易，自述多数使用1至3倍、部分5倍，并警惕高杠杆归零。
 
 - `x-challenge-account-start` [2026-04-18 · X] 挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。
+
+- `x-short-vs-top-picking` [2026-08-25 · X] 区分做空与摸顶：做空玩快进快出且转强前离场，牛市摸顶拿大结果最易大亏。
+
+- `x-no-short-without-weakness` [2026-08-09 · X] 4小时级别未现阴线前不做空，只做顺势多单波段；小币需待持仓量起来再放大仓位。
+
+- `x-ath-staggered-tp` [2026-09-04 · X] 历史新高突破后不猜顶，以突破前高震荡位为新起点分档止盈并保留底仓。
+
+- `x-long-short-ratio-squeeze` [2025-03-29 · X] 极端空头比例配合大资金多头持仓不动与圆弧底/收敛形态时，上涨可逐级触发空单止损推升价格。
+
+- `x-path-dependence-and-ceiling` [2025-03-29 · X] 警惕路径依赖与“不信邪”逆势摸空强币；同日另述5000万市值以下究极PVP及龙头抬升板块天花板。
+
+- `x-weekend-and-catchup-drop` [2026-10-22 · X] 外盘普跌而加密被少量资金托在高位时，谨防数日内快速补跌；周末偏离回归需在周一股指期货开盘前平仓。
+
+- `x-data-day-cross-asset-exit` [2026-11-13 · X] 宏观数据日属流动性博弈，观察到对数据最敏感的黄金（XAU）向下插针时，带杠杆多单立即触发止盈离场。
+
+- `x-cycle-ma120-discipline` [2026-11-13 · X] 跌破日线MA120后警示逆周期死多；总结“赚钱赚认知的钱，亏钱返贫往往亏在周期”。
+
+- `x-position-bias-and-positioning` [2026-03-31 · X] 持仓决定对宏观消息的偏见解读；另结合高位利好兑现与低位利空出尽分析消息与价格位置的关系。
+
+- `interview-okx-ev-and-capital` [2025-10-13 · 访谈] OKX复采强调盈亏比高于胜率（防一单吞掉九单利润）、不用影响生活的钱交易、水上交易与大回撤后震荡滚仓重建。
 
 ## x-event-cycle · 2025-12-07 09:10
 
@@ -955,5 +975,155 @@
   "summary": "挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。",
   "conditions": "支持小账户挑战的资金背景，未提供该帖各单名义杠杆、完整交割单及整体资产。盈利属于来源自述。",
   "verification": "第三方原帖档案全文阅读，原帖页面及完整交割单待核实"
+}
+```
+
+## x-short-vs-top-picking · 2026-08-25 20:56
+
+```json
+{
+  "id": "x-short-vs-top-picking",
+  "platform": "x",
+  "source_date": "2026-08-25 20:56",
+  "source_url": "https://x.com/thankUcrypto/status/2092355382555578812",
+  "archive_key": "2092355382555578812",
+  "summary": "区分做空与摸顶：做空玩快进快出且转强前离场，牛市摸顶拿大结果最易大亏。",
+  "conditions": "结合 2026-08-31 帖子“牛市不做长空”及当笔自述亏损复盘使用，需核对当前趋势周期。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-no-short-without-weakness · 2026-08-09 06:34
+
+```json
+{
+  "id": "x-no-short-without-weakness",
+  "platform": "x",
+  "source_date": "2026-08-09 06:34",
+  "source_url": "https://x.com/thankUcrypto/status/2086340408263770130",
+  "archive_key": "2086340408263770130",
+  "summary": "4小时级别未现阴线前不做空，只做顺势多单波段；小币需待持仓量起来再放大仓位。",
+  "conditions": "4小时K线为当时盘面观察举例，实际应用需核对标的持仓量与流动性。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-ath-staggered-tp · 2026-09-04 06:18
+
+```json
+{
+  "id": "x-ath-staggered-tp",
+  "platform": "x",
+  "source_date": "2026-09-04 06:18",
+  "source_url": "https://x.com/thankUcrypto/status/2095758457182020031",
+  "archive_key": "2095758457182020031",
+  "summary": "历史新高突破后不猜顶，以突破前高震荡位为新起点分档止盈并保留底仓。",
+  "conditions": "20%、50%、70%与留3成仓位为该笔ZEC案例做法，不同资产波动率需调整比例。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-long-short-ratio-squeeze · 2025-03-29 03:47
+
+```json
+{
+  "id": "x-long-short-ratio-squeeze",
+  "platform": "x",
+  "source_date": "2025-03-29 03:47",
+  "source_url": "https://x.com/thankUcrypto/status/1905829161035600298",
+  "archive_key": "1905829161035600298",
+  "summary": "极端空头比例配合大资金多头持仓不动与圆弧底/收敛形态时，上涨可逐级触发空单止损推升价格。",
+  "conditions": "需同时核对圆弧底/收敛结构与现货套保背景，不可仅凭单一空头比例推断挤空。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-path-dependence-and-ceiling · 2025-03-29 10:23
+
+```json
+{
+  "id": "x-path-dependence-and-ceiling",
+  "platform": "x",
+  "source_date": "2025-03-29 10:23",
+  "source_url": "https://x.com/thankUcrypto/status/1905928891296014569",
+  "archive_key": "1905928891296014569",
+  "summary": "警惕路径依赖与“不信邪”逆势摸空强币；同日另述5000万市值以下究极PVP及龙头抬升板块天花板。",
+  "conditions": "结合 2025-03-29 同日 1905837387638518187 与 1905942089226956919 帖子理解板块容量与龙头上限。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-weekend-and-catchup-drop · 2026-10-22 11:55
+
+```json
+{
+  "id": "x-weekend-and-catchup-drop",
+  "platform": "x",
+  "source_date": "2026-10-22 11:55",
+  "source_url": "https://x.com/thankUcrypto/status/2113237843082682570",
+  "archive_key": "2113237843082682570",
+  "summary": "外盘普跌而加密被少量资金托在高位时，谨防数日内快速补跌；周末偏离回归需在周一股指期货开盘前平仓。",
+  "conditions": "结合 2026-09-06 注意力分流减仓及 2026-10-24 周末插针开盘前平仓帖子，对照外盘同步走势核验。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-data-day-cross-asset-exit · 2026-11-13 14:08
+
+```json
+{
+  "id": "x-data-day-cross-asset-exit",
+  "platform": "x",
+  "source_date": "2026-11-13 14:08",
+  "source_url": "https://x.com/thankUcrypto/status/2121243901801701402",
+  "archive_key": "2121243901801701402",
+  "summary": "宏观数据日属流动性博弈，观察到对数据最敏感的黄金（XAU）向下插针时，带杠杆多单立即触发止盈离场。",
+  "conditions": "该案例为 PPI 数据日实盘处理，跨市场最敏感标的随当期宏观主题变化。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-cycle-ma120-discipline · 2026-11-13 02:29
+
+```json
+{
+  "id": "x-cycle-ma120-discipline",
+  "platform": "x",
+  "source_date": "2026-11-13 02:29",
+  "source_url": "https://x.com/thankUcrypto/status/2121067893916041341",
+  "archive_key": "2121067893916041341",
+  "summary": "跌破日线MA120后警示逆周期死多；总结“赚钱赚认知的钱，亏钱返贫往往亏在周期”。",
+  "conditions": "结合同日 2121079891747860719 对周期敬畏的表述，核对当前大周期均线与流动性位置。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## x-position-bias-and-positioning · 2026-03-31 17:17
+
+```json
+{
+  "id": "x-position-bias-and-positioning",
+  "platform": "x",
+  "source_date": "2026-03-31 17:17",
+  "source_url": "https://x.com/thankUcrypto/status/2039029392706568437",
+  "archive_key": "2039029392706568437",
+  "summary": "持仓决定对宏观消息的偏见解读；另结合高位利好兑现与低位利空出尽分析消息与价格位置的关系。",
+  "conditions": "结合 2026-11-09 2119888081277124859 对“大家都觉得跌”与高低位消息定价的讨论使用。",
+  "verification": "第三方原帖档案全文阅读，原帖页面逐条核验待补充"
+}
+```
+
+## interview-okx-ev-and-capital · 2025-10-13
+
+```json
+{
+  "id": "interview-okx-ev-and-capital",
+  "platform": "official_interview",
+  "source_date": "2025-10-13",
+  "source_url": "https://x.com/mia_okx/article/1977680604188803327",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/03_okx_revisit_20251013.md",
+  "summary": "OKX复采强调盈亏比高于胜率（防一单吞掉九单利润）、不用影响生活的钱交易、水上交易与大回撤后震荡滚仓重建。",
+  "conditions": "媒体整理稿形式发布，复采中的16小时翻盘属极端波动个案，强调“经历不可复制”。",
+  "verification": "第三方档案整理文稿全文阅读，媒体编辑整理"
 }
 ```
