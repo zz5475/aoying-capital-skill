@@ -6,7 +6,7 @@
 
 **6 个核心模型 · 8 条判断规则 · 46 条代表性证据**
 
-[查看核心 Skill](skills/aoying-capital/SKILL.md) · [下载 v1.1.0](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.1.0) · [更多提问示例](docs/examples.md) · [来源与核验范围](skills/aoying-capital/references/sources.md)
+[查看核心 Skill](skills/aoying-capital/SKILL.md) · [下载 v1.1.1](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.1.1) · [更多提问示例](docs/examples.md) · [来源与核验范围](skills/aoying-capital/references/sources.md)
 
 ## 效果示例
 
@@ -98,16 +98,16 @@ npx skills add zz5475/aoying-capital-skill --skill aoying-capital
 支持 Python 3.10 及以上版本与网络访问时，可在仓库根目录运行标准库脚本。
 
 ```powershell
-python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform both --query "补涨" --limit 5
+python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform both --query "补涨" --sort date --cache --limit 5
 
 python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform live --content-id 39358752732818 --block-index 19 --context 1 --chars 2000
 ```
 
-结果带日期、原链接、直播时间位置与数据集范围。`complete` 为 `false` 时查看 `errors`，按实际成功读取的范围解释结果。Windows 使用 `py` 启动器时，将 `python` 换成 `py -3`。
+结果带日期、原链接、直播时间位置与数据集范围，支持 `--since` / `--until` 日期过滤、`--match all` 多词同现与 `--cache` 临时缓存。`complete` 为 `false` 时查看 `errors`，按实际成功读取的范围解释结果。Windows 使用 `py` 启动器时，将 `python` 换成 `py -3`。
 
 ## 素材与核验范围
 
-**v1.1.0，整理于 2026-11-30。** 检索档案包含 3,420 条 X 帖子、56 场币安直播的 3,337 段转写。X 覆盖至 2026-11-13，直播转写覆盖 2026-04-18 至 2026-09-01。当前 46 条代表性证据涉及 20 场直播，另含 X 与币安华语电台材料。选读范围和档案总量分别记录。
+**v1.1.1，整理于 2026-11-30。** 检索档案包含 3,420 条 X 帖子、56 场币安直播的 3,337 段转写。X 覆盖至 2026-11-13，直播转写覆盖 2026-04-18 至 2026-09-01。当前 46 条代表性证据涉及 20 场直播，另含 X 与币安华语电台材料。选读范围和档案总量分别记录。
 
 主要文本档案来自 [Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)，原作者入口为 [X @thankUcrypto](https://x.com/thankUcrypto) 和[币安广场](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)。证据保留来源日期、原链接、发言时间位置与核验状态。
 
@@ -157,6 +157,6 @@ gh skill publish --dry-run
 
 ## 致谢与许可
 
-公开内容索引感谢 Trader-Archives 整理者。展示与组织方式参考 [maoxuan-skill](https://github.com/leezythu/maoxuan-skill) 和 [tong-jincheng-skill](https://github.com/hotcoffeeshake/tong-jincheng-skill)，本仓库的模型与案例根据熬鹰资本材料独立整理。
+公开内容索引感谢 Trader-Archives 整理者，本仓库的模型与案例根据熬鹰资本公开材料独立整理。
 
 原创代码与整理文档采用 MIT 许可，署名为 GitHub 账号 `zz5475`。第三方内容的权利与归属见 [NOTICE.md](NOTICE.md)。

@@ -2,99 +2,113 @@
 
 每个二级标题对应一条完整证据，包含证据编号、直播 ID 和来源日期。网页工具可用 find 定位标题，随后读取完整 JSON 条目。原始记录见 [evidence.json](evidence.json)。
 
+## 主题分组索引
+
+- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`
+
+- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`
+
+- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`
+
+- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`
+
+- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`
+
+- **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`
+
 ## 主题目录
 
-- `x-event-cycle` 事件开始和结束决定持仓周期，叙事与交易数据是判断依据。
+- `x-event-cycle` [2025-12-07 · X] 事件开始和结束决定持仓周期，叙事与交易数据是判断依据。
 
-- `x-tsla-doge` 描述特斯拉先响应事件而 DOGE 滞后的跨市场交易机会。
+- `x-tsla-doge` [2025-06-06 · X] 描述特斯拉先响应事件而 DOGE 滞后的跨市场交易机会。
 
-- `x-rightside-reversal` 原看空预期落空，观察到利空不跌与突破后平空转多。
+- `x-rightside-reversal` [2026-09-18 · X] 原看空预期落空，观察到利空不跌与突破后平空转多。
 
-- `x-t0-correction` 强调根据新信息和走法及时纠错，并独立承担盈亏。
+- `x-t0-correction` [2026-08-02 · X] 强调根据新信息和走法及时纠错，并独立承担盈亏。
 
-- `x-low-volatility` 低波动且新叙事不足时缩小风险敞口、降低杠杆并出金。
+- `x-low-volatility` [2026-10-01 · X] 低波动且新叙事不足时缩小风险敞口、降低杠杆并出金。
 
-- `x-catchup-conditional` ETH 保持强势、题材轮动与候选币启动共同构成补涨理由。
+- `x-catchup-conditional` [2025-05-14 · X] ETH 保持强势、题材轮动与候选币启动共同构成补涨理由。
 
-- `x-catchup-expiry` 补涨需要盘面与时效，落后币一轮反弹可能就是顶部。
+- `x-catchup-expiry` [2025-05-18 · X] 补涨需要盘面与时效，落后币一轮反弹可能就是顶部。
 
-- `x-catchup-revision` 总结多次补涨失败后倾向有独立事件逻辑或最强标的。
+- `x-catchup-revision` [2025-07-17 · X] 总结多次补涨失败后倾向有独立事件逻辑或最强标的。
 
-- `x-spot-futures-pricing` 现货和合约价差会影响均线价与挂单成交。
+- `x-spot-futures-pricing` [2025-05-21 · X] 现货和合约价差会影响均线价与挂单成交。
 
-- `x-risk-budget` 开单前思考止损方案，场外保留资金并警惕扛单上头。
+- `x-risk-budget` [2025-04-14 · X] 开单前思考止损方案，场外保留资金并警惕扛单上头。
 
-- `x-withdraw-and-drawdown` 自述高风险交易的快速盈利与大回撤，强调场外留存。
+- `x-withdraw-and-drawdown` [2025-10-12 · X] 自述高风险交易的快速盈利与大回撤，强调场外留存。
 
-- `x-capacity-and-influence` 资金规模、跟随者及项目方关注会改变小币交易的执行环境。
+- `x-capacity-and-influence` [2025-06-24 · X] 资金规模、跟随者及项目方关注会改变小币交易的执行环境。
 
-- `live-direct-event` 选择更直接受事件影响的产品，并按周期解释跨市场相关性。
+- `live-direct-event` [2026-05-27 · 直播 40946255461841] 选择更直接受事件影响的产品，并按周期解释跨市场相关性。
 
-- `live-event-timing` 事件逻辑下的入场时机包括时间节点与价格位置。
+- `live-event-timing` [2026-06-11 · 直播 41611202299746] 事件逻辑下的入场时机包括时间节点与价格位置。
 
-- `live-dynamic-exit` 走法、关键均线或起涨结构变差时可能提前调整和退出。
+- `live-dynamic-exit` [2026-04-18 · 直播 39216218066234] 走法、关键均线或起涨结构变差时可能提前调整和退出。
 
-- `live-strongest` ETH 相对偏弱时提出直接交易更强的 BTC。
+- `live-strongest` [2026-04-22 · 直播 39388978994489] ETH 相对偏弱时提出直接交易更强的 BTC。
 
-- `live-sector-weakness` 行业整体走弱时重新评估强势标的能否维持独立强度。
+- `live-sector-weakness` [2026-05-28 · 直播 40985038843201] 行业整体走弱时重新评估强势标的能否维持独立强度。
 
-- `live-depth-and-instrument` 对事件有判断后，仍按盘前深度选择可执行产品。
+- `live-depth-and-instrument` [2026-06-26 · 直播 42269917709001] 对事件有判断后，仍按盘前深度选择可执行产品。
 
-- `live-hedged-short` 讨论大量现货对应的空单套保，反对仅凭空仓推断挤空。
+- `live-hedged-short` [2026-05-21 · 直播 40692076754817] 讨论大量现货对应的空单套保，反对仅凭空仓推断挤空。
 
-- `live-leverage-reference` 以初始本金和增长后的账户分别解释同一头寸的杠杆。
+- `live-leverage-reference` [2026-04-19 · 直播 39248159879994] 以初始本金和增长后的账户分别解释同一头寸的杠杆。
 
-- `live-withdraw-stop` 讨论撤掉止损、因多次扛回而形成习惯的风险。
+- `live-withdraw-stop` [2026-04-19 · 直播 39262229307705] 讨论撤掉止损、因多次扛回而形成习惯的风险。
 
-- `live-wide-stop` 在当时小币空单上说明较宽止损并估计损失金额。
+- `live-wide-stop` [2026-04-19 · 直播 39262229307705] 在当时小币空单上说明较宽止损并估计损失金额。
 
-- `live-confidence-claim` FIL 题材交易中出现确定上涨及无需固定止损的强烈表达。
+- `live-confidence-claim` [2026-05-06 · 直播 40008408301273] FIL 题材交易中出现确定上涨及无需固定止损的强烈表达。
 
-- `live-withdraw-profit` 建议跟单获利后将资金移出，并说明在途头寸影响转出。
+- `live-withdraw-profit` [2026-06-04 · 直播 41287044119961] 建议跟单获利后将资金移出，并说明在途头寸影响转出。
 
-- `live-stop-without-reverse` 该段 ETH 交易止损后明确没有立即反手。
+- `live-stop-without-reverse` [2026-04-22 · 直播 39388978994489] 该段 ETH 交易止损后明确没有立即反手。
 
-- `live-funding-interpretation` 以特定币种解释资金费符号与多空人数的关系需要核对。
+- `live-funding-interpretation` [2026-04-24 · 直播 39476854774546] 以特定币种解释资金费符号与多空人数的关系需要核对。
 
-- `live-execution-costs` 比较不同交易产品的开平仓费用，关注费用对交易结果的影响。
+- `live-execution-costs` [2026-05-27 · 直播 40946255461841] 比较不同交易产品的开平仓费用，关注费用对交易结果的影响。
 
-- `binance-profile-posts` 官方主页显示本人交易与资金规模评论，以及多场直播入口。
+- `binance-profile-posts` [2026-11-29 · 广场] 官方主页显示本人交易与资金规模评论，以及多场直播入口。
 
-- `live-funding-premium-context` 讨论跨所报价、汇率和现货指数溢价与资金费的关系。
+- `live-funding-premium-context` [2026-04-23 · 直播 39430681328297] 讨论跨所报价、汇率和现货指数溢价与资金费的关系。
 
-- `live-supply-metric-check` 交叉比较流通市值与完全稀释估值，同时讨论解锁事件。
+- `live-supply-metric-check` [2026-05-05 · 直播 39973478185177] 交叉比较流通市值与完全稀释估值，同时讨论解锁事件。
 
-- `live-session-pattern` 在几个交易日的观察基础上利用特定时段的相对弱势。
+- `live-session-pattern` [2026-05-27 · 直播 40962162042226] 在几个交易日的观察基础上利用特定时段的相对弱势。
 
-- `live-stale-close-premium` 比较美股夜盘现价、旧收盘价、代币化现货及合约报价。
+- `live-stale-close-premium` [2026-06-02 · 直播 41223253330586] 比较美股夜盘现价、旧收盘价、代币化现货及合约报价。
 
-- `live-giveback-urge` 描述大额浮盈回吐后想赚回账户前高的冲动，最后等待理由更清楚的机会。
+- `live-giveback-urge` [2026-04-21 · 直播 39358752732818] 描述大额浮盈回吐后想赚回账户前高的冲动，最后等待理由更清楚的机会。
 
-- `live-pyramiding-loss-review` 同段回顾盈利扩仓与ETH加仓提高杠杆后较大止损。
+- `live-pyramiding-loss-review` [2026-04-25 · 直播 39535744974258] 同段回顾盈利扩仓与ETH加仓提高杠杆后较大止损。
 
-- `live-breakeven-net-loss` 称一笔交易为保本止损，同时报告仍有净亏损。
+- `live-breakeven-net-loss` [2026-04-21 · 直播 39340302818737] 称一笔交易为保本止损，同时报告仍有净亏损。
 
-- `live-listing-conditions` 讨论交易所上币事件在不同筹码与市值条件下的表现差异。
+- `live-listing-conditions` [2026-04-21 · 直播 39345637060929] 讨论交易所上币事件在不同筹码与市值条件下的表现差异。
 
-- `live-capacity-refusal` 认为自身头寸占总持仓比例较高而放弃交易，并评估起涨点附近的支撑。
+- `live-capacity-refusal` [2026-04-25 · 直播 39535744974258] 认为自身头寸占总持仓比例较高而放弃交易，并评估起涨点附近的支撑。
 
-- `x-exchange-data-fields` 强调手续费、资金费、标记价、最新价和订单触发口径的基础知识。
+- `x-exchange-data-fields` [2024-07-13 · X] 强调手续费、资金费、标记价、最新价和订单触发口径的基础知识。
 
-- `x-price-versus-supply` 指出低流通代币的价格跌幅与流通市值变化可能显著不同。
+- `x-price-versus-supply` [2025-04-02 · X] 指出低流通代币的价格跌幅与流通市值变化可能显著不同。
 
-- `x-new-token-conditions` NXPC案例同时包含估值供给风险、横盘行为和跌破后的退出条件。
+- `x-new-token-conditions` [2025-05-16 · X] NXPC案例同时包含估值供给风险、横盘行为和跌破后的退出条件。
 
-- `x-regime-and-cost-basis` 趋势与震荡期待不同利润空间，成本、杠杆和资金规模共同影响退出。
+- `x-regime-and-cost-basis` [2025-12-18 · X] 趋势与震荡期待不同利润空间，成本、杠杆和资金规模共同影响退出。
 
-- `radio-news-continuation` 新闻后是否存在第二波取决于行情和后续买盘承接，其他阶段追入可能被套。
+- `radio-news-continuation` [2025-07-18 · 电台] 新闻后是否存在第二波取决于行情和后续买盘承接，其他阶段追入可能被套。
 
-- `radio-judgment-components` 建议尽量将盘感拆为形态、指标和当时达到的具体买入条件。
+- `radio-judgment-components` [2025-07-18 · 电台] 建议尽量将盘感拆为形态、指标和当时达到的具体买入条件。
 
-- `x-low-leverage-origin` 早期低杠杆表述结合反复爆仓、带单责任与拉长持仓周期的自述。
+- `x-low-leverage-origin` [2024-07-10 · X] 早期低杠杆表述结合反复爆仓、带单责任与拉长持仓周期的自述。
 
-- `x-low-leverage-trade-review` 回顾2024年多个题材交易，自述多数使用1至3倍、部分5倍，并警惕高杠杆归零。
+- `x-low-leverage-trade-review` [2025-03-11 · X] 回顾2024年多个题材交易，自述多数使用1至3倍、部分5倍，并警惕高杠杆归零。
 
-- `x-challenge-account-start` 挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。
+- `x-challenge-account-start` [2026-04-18 · X] 挑战期间自述用1万USDT账户交易ALICE与RAVE，并称一天取得较大盈利。
 
 ## x-event-cycle · 2025-12-07 09:10
 

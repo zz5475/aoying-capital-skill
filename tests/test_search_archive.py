@@ -7,6 +7,7 @@ import io
 import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -166,9 +167,12 @@ class ArchiveSearchTests(unittest.TestCase):
             [],
             ["--query", ""],
             ["--query", "test", "--since", "2026-02-30"],
+            ["--query", "test", "--until", "2026-02-30"],
+            ["--query", "test", "--since", "2026-05-02", "--until", "2026-05-01"],
             ["--query", "test", "--context", "1"],
             ["--content-id", "123", "--block-index", "-1"],
             ["--platform", "x", "--content-id", "123"],
+            ["--query", "test", "--cache-ttl", "-1"],
         ]
         for arguments in cases:
             with self.subTest(arguments=arguments):
@@ -179,6 +183,101 @@ class ArchiveSearchTests(unittest.TestCase):
                                 SEARCH.main()
                 self.assertEqual(raised.exception.code, 2)
                 reader.assert_not_called()
+
+    def test_content_id_without_block_index_sorts_chronologically(self):
+        reversed_rows = list(reversed(live_rows()))
+        _, result = self.invoke(
+            ["--platform", "live", "--content-id", "123", "--limit", "4"],
+            reader=lambda platform: (platform, reversed_rows, "fixture", "digest"),
+        )
+        self.assertEqual([row["block_index"] for row in result["results"]], [0, 1, 2, 3])
+
+    def test_until_filter_distinct_ranking_match_all_and_sort_date(self):
+        rows = [
+            {"date": "2025-05-01", "text": "止损 止损 止损", "tweetUrl": "https://x.com/1"},
+            {"date": "2025-06-01", "text": "止损 与 突破 确认", "tweetUrl": "https://x.com/2"},
+            {"date": "2025-07-01", "text": "突破 回踩", "tweetUrl": "https://x.com/3"},
+            {"date": "2026-01-01", "text": "止损 突破", "tweetUrl": "https://x.com/4"},
+        ]
+        reader = lambda platform: (platform, rows, "fixture", "digest")
+        _, rel_res = self.invoke(
+            ["--platform", "x", "--query", "止损", "突破", "--until", "2025-12-31", "--limit", "3"],
+            reader=reader,
+        )
+        self.assertEqual(
+            [row["source_url"] for row in rel_res["results"]],
+            ["https://x.com/2", "https://x.com/1", "https://x.com/3"],
+        )
+        self.assertEqual(rel_res["results"][0]["distinct_hits"], 2)
+
+        _, all_res = self.invoke(
+            ["--platform", "x", "--query", "止损", "突破", "--match", "all", "--until", "2025-12-31"],
+            reader=reader,
+        )
+        self.assertEqual([row["source_url"] for row in all_res["results"]], ["https://x.com/2"])
+
+        _, date_res = self.invoke(
+            ["--platform", "x", "--query", "止损", "突破", "--until", "2025-12-31", "--sort", "date", "--limit", "2"],
+            reader=reader,
+        )
+        self.assertEqual(
+            [row["source_url"] for row in date_res["results"]],
+            ["https://x.com/3", "https://x.com/2"],
+        )
+
+    def test_excerpt_unicode_alignment_and_truncated_flag(self):
+        rows = [
+            {
+                "date": "2025-06-01",
+                "text": "ß" * 120 + "目标Keyword在这里" + "x" * 100,
+                "tweetUrl": "https://x.com/1",
+            }
+        ]
+        _, result = self.invoke(
+            ["--platform", "x", "--query", "keyword", "--chars", "100"],
+            reader=lambda platform: (platform, rows, "fixture", "digest"),
+        )
+        item = result["results"][0]
+        self.assertIn("目标Keyword在这里", item["text"])
+        self.assertTrue(item["truncated"])
+
+        short_row = [{"date": "2025-06-01", "text": "x" * 100 + "补涨" + "y" * 20, "tweetUrl": "https://x.com/2"}]
+        _, short_res = self.invoke(
+            ["--platform", "x", "--query", "补涨", "--chars", "200"],
+            reader=lambda platform: (platform, short_row, "fixture", "digest"),
+        )
+        self.assertEqual(short_res["results"][0]["text"], short_row[0]["text"])
+        self.assertFalse(short_res["results"][0]["truncated"])
+
+    def test_dataset_cache_reuse_and_corrupted_fallback(self):
+        rows = [{"date": "2026-01-01", "text": "补涨", "tweetUrl": "https://x.com/1"}]
+        calls = 0
+
+        def reader(platform):
+            nonlocal calls
+            calls += 1
+            return platform, rows, "fixture", "digest123"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            _, first = self.invoke(
+                ["--platform", "x", "--query", "补涨", "--cache", "--cache-dir", tmpdir],
+                reader=reader,
+            )
+            _, second = self.invoke(
+                ["--platform", "x", "--query", "补涨", "--cache", "--cache-dir", tmpdir],
+                reader=reader,
+            )
+            self.assertEqual(calls, 1)
+            self.assertEqual(first["datasets"][0]["sha256"], "digest123")
+            self.assertEqual(second["results"][0]["source_url"], "https://x.com/1")
+
+            (Path(tmpdir) / "x.json").write_text("{corrupt", encoding="utf-8")
+            _, third = self.invoke(
+                ["--platform", "x", "--query", "补涨", "--cache", "--cache-dir", tmpdir],
+                reader=reader,
+            )
+            self.assertEqual(calls, 2)
+            self.assertEqual(third["results"][0]["source_url"], "https://x.com/1")
 
 
 class PackageTests(unittest.TestCase):
@@ -231,6 +330,26 @@ class PackageTests(unittest.TestCase):
                 if target.startswith(("https://", "http://", "#")):
                     continue
                 self.assertTrue((path.parent / target).is_file(), f"{path}: {target}")
+
+    def test_skill_version_consistency_and_behavior_cases_schema(self):
+        skill_text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+        version_match = re.search(r"版本为\s+(\d+\.\d+\.\d+)", skill_text)
+        self.assertIsNotNone(version_match)
+        version = version_match.group(1)
+        self.assertIn(f"/v{version}/skills/aoying-capital/", skill_text)
+        self.assertIn(f"v{version}", readme_text)
+
+        cases_payload = json.loads((ROOT / "tests/behavior_cases.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(cases_payload["cases"]), 10)
+        case_ids = set()
+        for case in cases_payload["cases"]:
+            self.assertTrue(case["id"])
+            self.assertNotIn(case["id"], case_ids)
+            case_ids.add(case["id"])
+            self.assertTrue(case["prompt"].strip())
+            self.assertTrue(case["criteria"])
+            self.assertTrue(all(isinstance(item, str) and item.strip() for item in case["criteria"]))
 
 
 if __name__ == "__main__":

@@ -31,12 +31,12 @@
 脚本通过公开档案读取文本，搜索日期、原帖或直播片段，返回原来源链接。可用 Python 标准库直接运行。
 
 ```powershell
-python -X utf8 scripts/search_archive.py --platform live --query "止损" "突破" --limit 5
-python -X utf8 scripts/search_archive.py --platform x --query "补涨" --since 2025-01-01 --limit 5
+python -X utf8 scripts/search_archive.py --platform live --query "止损" "突破" --match all --limit 5
+python -X utf8 scripts/search_archive.py --platform x --query "补涨" --since 2025-01-01 --until 2025-08-01 --sort date --cache --limit 5
 python -X utf8 scripts/search_archive.py --platform live --content-id 39216218066234 --block-index 29 --context 1 --chars 2000
 ```
 
-从 Skill 根目录运行，或使用脚本绝对路径。查询按关键词命中数排序。相同直播的多个片段可能讲述同一交易，阅读上下文后再判断。
+从 Skill 根目录运行，或使用脚本绝对路径。普通搜索默认按命中词数与总次数排序，也可加 `--match all` 要求同时包含全部关键词，或用 `--sort date` 按最新日期排序、用 `--until` 限定截止日期；连续多次检索可加 `--cache` 复用 1 小时临时缓存。相同直播的多个片段可能讲述同一交易，阅读上下文后再判断。仅传 `--content-id` 而不指定 `--block-index` 和关键词时，结果按 `block_index` 顺序返回。
 
 按 `contentId` 和 `block-index` 定位时返回完整的相邻片段窗口，`limit` 仅限制普通搜索结果条数。组合关键词时相邻段仍完整保留，关键词用于计算命中数和选择摘录。`chars` 控制每段摘录长度，完整阅读长段时按返回的 `text_chars_total` 增大该参数。
 

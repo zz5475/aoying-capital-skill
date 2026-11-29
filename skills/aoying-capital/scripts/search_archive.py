@@ -2,10 +2,14 @@
 
 import argparse
 import json
+import re
 import sys
+import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date as source_date
 from hashlib import sha256
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -19,6 +23,8 @@ BASE_URLS = (
     "https://suoha888.github.io/Trader-Archives/thankucrypto/",
     "https://raw.githubusercontent.com/suoha888/Trader-Archives/main/thankucrypto/",
 )
+DEFAULT_CACHE_TTL = 3600
+DEFAULT_CACHE_DIR = Path(tempfile.gettempdir()) / "aoying_capital_archive_cache"
 
 
 def validate_rows(rows, platform):
@@ -63,12 +69,70 @@ def read_dataset(platform):
     raise RuntimeError(" | ".join(errors))
 
 
+def load_dataset(platform, cache_ttl=0, cache_dir=None):
+    if cache_ttl <= 0:
+        return read_dataset(platform)
+    root = Path(cache_dir) if cache_dir else DEFAULT_CACHE_DIR
+    cache_file = root / f"{platform}.json"
+    if cache_file.is_file():
+        try:
+            if time.time() - cache_file.stat().st_mtime <= cache_ttl:
+                cached = json.loads(cache_file.read_text(encoding="utf-8"))
+                rows = cached["rows"]
+                validate_rows(rows, platform)
+                return platform, rows, cached["url"], cached["sha256"]
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    platform, rows, url, digest = read_dataset(platform)
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        temp_file = root / f"{platform}.{time.time_ns()}.tmp"
+        temp_file.write_text(
+            json.dumps({"url": url, "sha256": digest, "rows": rows}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        temp_file.replace(cache_file)
+    except OSError:
+        pass
+    return platform, rows, url, digest
+
+
+def slice_excerpt(text, terms, length):
+    if len(text) <= length:
+        return text, False
+    positions = []
+    for term in terms:
+        found = re.search(re.escape(term), text, re.IGNORECASE)
+        if found:
+            positions.append(found.start())
+    start = min(max(0, min(positions, default=0) - 80), len(text) - length)
+    end = start + length
+    return text[start:end], True
+
+
 def excerpt(text, terms, length):
-    folded = text.casefold()
-    positions = [folded.find(term.casefold()) for term in terms]
-    matches = [position for position in positions if position >= 0]
-    start = max(0, min(matches, default=0) - 80)
-    return text[start : start + length]
+    snippet, _ = slice_excerpt(text, terms, length)
+    return snippet
+
+
+def count_term_hits(text, unique_terms):
+    total_hits = 0
+    distinct_hits = 0
+    for term in unique_terms:
+        hits = len(re.findall(re.escape(term), text, re.IGNORECASE))
+        if hits:
+            distinct_hits += 1
+            total_hits += hits
+    return distinct_hits, total_hits
+
+
+def parse_date_arg(parser, value, flag):
+    if not value:
+        return None
+    try:
+        return source_date.fromisoformat(value).isoformat()
+    except ValueError:
+        parser.error(f"{flag} must be a valid date in YYYY-MM-DD format.")
 
 
 def main():
@@ -76,19 +140,35 @@ def main():
     parser.add_argument("--platform", choices=("x", "live", "both"), default="live")
     parser.add_argument("--query", nargs="+", default=[])
     parser.add_argument("--since", help="Earliest source date in YYYY-MM-DD format")
+    parser.add_argument("--until", help="Latest source date in YYYY-MM-DD format")
+    parser.add_argument("--match", choices=("any", "all"), default="any",
+                        help="Match any query term (default) or require all distinct terms")
+    parser.add_argument("--sort", choices=("relevance", "date"), default="relevance",
+                        help="Sort keyword matches by relevance (default) or newest date")
     parser.add_argument("--limit", type=int, default=5,
                         help="Maximum keyword results; exact block windows return all context blocks")
     parser.add_argument("--chars", type=int, default=700)
     parser.add_argument("--content-id", help="Exact Binance livestream contentId")
     parser.add_argument("--block-index", type=int)
     parser.add_argument("--context", type=int, default=0)
+    parser.add_argument("--cache", action="store_true",
+                        help="Reuse a 1-hour temporary local cache for repeated queries")
+    parser.add_argument("--cache-ttl", type=int, default=None,
+                        help="Override cache TTL in seconds (0 disables cache)")
+    parser.add_argument("--cache-dir", help="Custom directory for dataset cache")
     args = parser.parse_args()
     args.query = [term.strip() for term in args.query if term.strip()]
-    if args.since:
-        try:
-            args.since = source_date.fromisoformat(args.since).isoformat()
-        except ValueError:
-            parser.error("--since must be a valid date in YYYY-MM-DD format.")
+    query_terms = []
+    seen_folded = set()
+    for term in args.query:
+        folded = term.casefold()
+        if folded not in seen_folded:
+            seen_folded.add(folded)
+            query_terms.append(term)
+    args.since = parse_date_arg(parser, args.since, "--since")
+    args.until = parse_date_arg(parser, args.until, "--until")
+    if args.since and args.until and args.since > args.until:
+        parser.error("--since must not be later than --until.")
     if not args.query and not args.content_id:
         parser.error("Supply --query or --content-id.")
     if args.block_index is not None and not args.content_id:
@@ -101,6 +181,9 @@ def main():
         parser.error("--content-id applies to livestream data.")
     if args.limit < 1 or args.chars < 1 or args.context < 0:
         parser.error("--limit and --chars must be positive, and --context must be nonnegative.")
+    if args.cache_ttl is not None and args.cache_ttl < 0:
+        parser.error("--cache-ttl must be nonnegative.")
+    cache_ttl = args.cache_ttl if args.cache_ttl is not None else (DEFAULT_CACHE_TTL if args.cache else 0)
     platforms = list(DATASETS) if args.platform == "both" else [args.platform]
     if args.content_id:
         platforms = ["live"]
@@ -109,7 +192,10 @@ def main():
     errors = []
     exact_block_window = args.block_index is not None
     with ThreadPoolExecutor(max_workers=len(platforms)) as pool:
-        futures = {platform: pool.submit(read_dataset, platform) for platform in platforms}
+        futures = {
+            platform: pool.submit(load_dataset, platform, cache_ttl, args.cache_dir)
+            for platform in platforms
+        }
         for platform, future in futures.items():
             try:
                 platform, rows, dataset_url, digest = future.result()
@@ -132,16 +218,21 @@ def main():
                 text = row.get("text", "")
                 if args.since and date[:10] < args.since:
                     continue
+                if args.until and date[:10] > args.until:
+                    continue
                 if args.content_id and str(row.get("contentId", "")) != args.content_id:
                     continue
                 block_index = row.get("block_index")
                 if args.block_index is not None:
                     if block_index is None or abs(block_index - args.block_index) > args.context:
                         continue
-                folded = text.casefold()
-                score = sum(folded.count(term.casefold()) for term in args.query)
-                if args.query and score == 0 and not exact_block_window:
-                    continue
+                distinct_hits, score = count_term_hits(text, query_terms)
+                if args.query and not exact_block_window:
+                    if score == 0:
+                        continue
+                    if args.match == "all" and distinct_hits < len(query_terms):
+                        continue
+                snippet, truncated = slice_excerpt(text, query_terms, args.chars)
                 matches.append({
                     "platform": platform,
                     "date": date,
@@ -151,14 +242,18 @@ def main():
                     "ts_start": row.get("ts_start"),
                     "ts_end": row.get("ts_end"),
                     "source_status": "third_party_archive",
+                    "distinct_hits": distinct_hits,
                     "score": score,
-                    "text": excerpt(text, args.query, args.chars),
+                    "truncated": truncated,
+                    "text": snippet,
                     "text_chars_total": len(text),
                 })
-    if exact_block_window:
+    if exact_block_window or (args.content_id and not args.query):
         matches.sort(key=lambda row: row["block_index"])
+    elif args.sort == "date":
+        matches.sort(key=lambda row: (row["date"], row["distinct_hits"], row["score"]), reverse=True)
     else:
-        matches.sort(key=lambda row: (row["score"], row["date"]), reverse=True)
+        matches.sort(key=lambda row: (row["distinct_hits"], row["score"], row["date"]), reverse=True)
     print(json.dumps({
         "datasets": datasets,
         "errors": errors,
