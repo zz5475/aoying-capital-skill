@@ -8,13 +8,13 @@
 > *「悲观者恒幸福。我的交易永远先接纳失败，开单前先想好怎么亏；赚着钱了记得出金，留在银行卡里的才是真的。」*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release: v1.5.0](https://img.shields.io/badge/Release-v1.5.0-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.0)
+[![Release: v1.5.1](https://img.shields.io/badge/Release-v1.5.1-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.1)
 
 <br>
 
-**把熬鹰资本（allincrypto / `@thankUcrypto`）的公开 X 发言、微博归档、币安直播转写、访谈与公开群聊实录蒸馏成一套能直接开口看盘的思考方式。**
+**把熬鹰资本（allincrypto / `@thankUcrypto`）的公开 X 发言、微博归档、币安直播转写、专访电台逐字稿与公开群聊实录蒸馏成一套能直接开口看盘的思考方式。**
 
-3,420 条 X 原帖（含 62 条补全）+ 943 条微博归档 + 56 场币安直播转写（3,337 段）+ 73 条可追溯代表性证据。<br>
+3,420 条 X 原帖（含 62 条补全）+ 943 条微博归档 + 56 场币安直播转写（3,337 段）+ 4 万字专访电台实录 + 78 条可追溯代表性证据。<br>
 不是只会背语录，而是用他「先问事件预期、用价格认错、按预算控仓、赚了就出金」的真实逻辑帮你拆眼前的单子。
 
 [看效果](#效果示例) · [能帮你解决什么](#能帮你解决什么) · [安装](#安装) · [蒸馏了什么](#蒸馏了什么) · [原文检索](#可选的原文检索) · [资料边界](#素材与核验范围)
@@ -122,7 +122,7 @@ npx skills add zz5475/aoying-capital-skill --skill aoying-capital
 > 按熬鹰思路复盘这场币安直播
 ```
 
-已有本地仓库时，也可以直接让 AI 读取 [skills/aoying-capital/SKILL.md](skills/aoying-capital/SKILL.md)。手动安装可从 [v1.5.0 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.0) 下载 ZIP，解压得到 `aoying-capital` 文件夹后放入所用工具的技能目录。
+已有本地仓库时，也可以直接让 AI 读取 [skills/aoying-capital/SKILL.md](skills/aoying-capital/SKILL.md)。手动安装可从 [v1.5.1 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.1) 下载 ZIP，解压得到 `aoying-capital` 文件夹后放入所用工具的技能目录。
 
 ---
 
@@ -161,7 +161,7 @@ python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform live -
 
 ## 素材与核验范围
 
-**v1.5.0，整理于 2026-11-30。** 检索档案包含 3,420 条 X 帖子（另含 62 条补全）、943 条微博归档、56 场币安直播的 3,337 段转写与 4 个官方访谈单元。脚本归档 X 覆盖至 2026-11-13、微博覆盖 2022-05-15 至 2025-05-16、直播转写覆盖 2026-04-18 至 2026-09-01；另直读补收 2026-11-26 至 11-30 的最新 X 原帖与公开群聊发言实录。当前 73 条代表性证据涉及 20 场直播，另含 X、群聊实录、微博、币安华语电台与两期 OKX 访谈材料。选读范围和档案总量分别记录。
+**v1.5.1，整理于 2026-11-30。** 检索档案包含 3,420 条 X 帖子（另含 62 条补全）、943 条微博归档、56 场币安直播的 3,337 段转写与 4 个官方访谈/电台原声逐字稿单元（共 40,841 字）。脚本归档 X 覆盖至 2026-11-13、微博覆盖 2022-05-15 至 2025-05-16、直播转写覆盖 2026-04-18 至 2026-09-01；另直读补收 2026-11-26 至 11-30 的最新 X 原帖与公开群聊发言实录。当前 78 条代表性证据涉及 20 场直播，另含 X、群聊实录、微博、币安华语电台原声逐字稿与两期 OKX 访谈全文。选读范围和档案总量分别记录。
 
 主要文本档案来自 [Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)，原作者入口为 [X @thankUcrypto](https://x.com/thankUcrypto) 和 [币安广场](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)。证据保留来源日期、原链接、发言时间位置与核验状态。
 

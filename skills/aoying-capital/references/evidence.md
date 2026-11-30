@@ -4,15 +4,15 @@
 
 ## 主题分组索引
 
-- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`、`x-nvda-peer-earnings-preprice`、`x-nvda-leadership-and-sentiment`、`live-earnings-prepriced-and-fees`、`x-asian-session-preprice`、`x-merger-relative-winner`
+- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`、`x-nvda-peer-earnings-preprice`、`x-nvda-leadership-and-sentiment`、`live-earnings-prepriced-and-fees`、`x-asian-session-preprice`、`x-merger-relative-winner`、`interview-okx1-kline-and-event-decay`、`radio-macro-coefficient-and-entry`
 
 - **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`、`weibo-chart-outside-work`、`x-kline-probability-and-edge`、`x-wlfi-spiral-liquidation-short`
 
-- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`、`x-nvda-chip-cost-basis-dip`、`x-kol-filter-no-traders`
+- **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`、`x-nvda-chip-cost-basis-dip`、`x-kol-filter-no-traders`、`interview-okx1-listing-and-smallcap-path`
 
-- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`、`x-grid-black-swan-risk`、`x-msci-cross-market-pitfall`
+- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`、`x-grid-black-swan-risk`、`x-msci-cross-market-pitfall`、`radio-follower-liquidity-ethics`
 
-- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`、`radio-compound-vs-rolling`、`x-a9-qqq-allocation`
+- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`、`radio-compound-vs-rolling`、`x-a9-qqq-allocation`、`interview-okx2-top-traders-and-sense`
 
 - **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`、`x-position-bias-and-positioning`
 
@@ -163,6 +163,16 @@
 - `x-msci-cross-market-pitfall` [2026-11-30 · X] 跨市场同标的溢价与指数被动调仓踩坑自省：见韩美海力士溢价显著收敛（@RedHotK0042730 转群发言曾提4.5%溢价）并叠加主观偏空美股而选择单腿裸空韩海，撞上尾盘 MSCI 调仓被动买盘硬拉2.5%且美海未跟；自省标准配对做法应“多美海空韩海”。
 
 - `x-a9-qqq-allocation` [2026-11-30 · X] 准A9阶段最新资金架构：总资产近890.4万U（大A 300多万、海力士1X-2X波段三下约1300万，且坦言实际8成时间在亏钱）后主动降仓防复利反噬；仅留1M做主动交易（带单与自营各半），其余近8M的2/3配QQQ（仅回调风险时作保证金1x波段空，其余时间不动）与1/3做U本位理财及套利。
+
+- `interview-okx1-kline-and-event-decay` [2025-06-24 · 访谈] OKX第一期专访（1.39万字）：交易本质是认知生意，纯指标只体现数据化情绪；看本周期十余至五十根K线组合判震荡尾声切突破或高抛低吸；区分“先因后果”与盘面自发“先果后因”，且同一套事件套路随市场识破而失效（如改名增发由利好变利空），并指出大周期涨幅由25%级回调走出。
+
+- `interview-okx1-listing-and-smallcap-path` [2025-06-24 · 访谈] 补全山寨上币规律空单与小资金成长三路径：如河马（MOODENG）拉三轮顶部第四天仍未上线大所即顺势做空，系上币节奏认知而非纯图形；对小资金建议不负债、先靠一级/项目建设或撸毛套利等正期望值攒本金与认知再进二级做波段，并明言交割单看不出主观综合约100个参照物的临场逻辑。
+
+- `radio-macro-coefficient-and-entry` [2025-07-18 · 电台] 73.5分钟原声逐字稿核心：宏观降息/加息仅是资产涨跌“系数”而非决定因子（加息周期照样能涨、降息落地次周反因预期消失回落），须叠合加密自身减半/上涨周期；入场成本决定持仓容错（无低位底仓不硬追）；止损锚点明确看 MA5/MA30/MA120 与大阳线起涨点。
+
+- `radio-follower-liquidity-ethics` [2025-07-18 · 电台] 带单结构与“不吃粉丝流动性”原则：拆解等比跟随与固定张数跟随机制，通过拆小单分批加仓控制总风险并放大跟单者赔率；止盈时不刚拉几个点秒平砸跟随者，而是在目标位多等两三小时或出现第一根回调K线后再走；另首次完整给出 F1 电影“直道踩油门、弯道减速小步挪”比喻本源。
+
+- `interview-okx2-top-traders-and-sense` [2025-10-13 · 访谈] OKX复采后半补充：直言当前低波动率环境下1万元在二级市场“逆天改命”比2021年难得多；哪怕进入半退休、仅用总本金1倍内资金操作，仍每日盯盘防止“短线盘感一断就废”；总结头部交易员三大共性为有过结果（多份容错本金）、不止盯纯短线而多元配置、风控优先。
 
 ## x-event-cycle · 2025-12-07 09:10
 
@@ -1428,5 +1438,81 @@
   "summary": "准A9阶段最新资金架构：总资产近890.4万U（大A 300多万、海力士1X-2X波段三下约1300万，且坦言实际8成时间在亏钱）后主动降仓防复利反噬；仅留1M做主动交易（带单与自营各半），其余近8M的2/3配QQQ（仅回调风险时作保证金1x波段空，其余时间不动）与1/3做U本位理财及套利。",
   "conditions": "结合 2026-11-30 2127221015675863398（币安钱包余额8,904,008.80 U）、2127213225171464655（SKHYNIX 1X +138.58万U）与 @kwkwonxbt 2126130969115840664（11-27 迈入A9群聊：2X“火星人”低杠杆防返贫、5%分档到25%-30%平完大底仓）。",
   "verification": "X 原帖全文及实盘余额/仓位历史截图直读核验（2026-11-30）"
+}
+```
+
+## interview-okx1-kline-and-event-decay · 2025-06-24
+
+```json
+{
+  "id": "interview-okx1-kline-and-event-decay",
+  "platform": "official_interview",
+  "source_date": "2025-06-24",
+  "source_url": "https://x.com/mia_okx/article/1937440133642613066",
+  "summary": "OKX第一期专访（1.39万字）：交易本质是认知生意，纯指标只体现数据化情绪；看本周期十余至五十根K线组合判震荡尾声切突破或高抛低吸；区分“先因后果”与盘面自发“先果后因”，且同一套事件套路随市场识破而失效（如改名增发由利好变利空），并指出大周期涨幅由25%级回调走出。",
+  "conditions": "源自 Trader-Archives #interviews-zone `int-01`，完整保留 2025-06-24 当时比特币行情与机构净流入语境。",
+  "verification": "OKX VIP 官方专栏原文全文核对（2026-11-30）"
+}
+```
+
+## interview-okx1-listing-and-smallcap-path · 2025-06-24
+
+```json
+{
+  "id": "interview-okx1-listing-and-smallcap-path",
+  "platform": "official_interview",
+  "source_date": "2025-06-24",
+  "source_url": "https://x.com/mia_okx/article/1937440133642613066",
+  "summary": "补全山寨上币规律空单与小资金成长三路径：如河马（MOODENG）拉三轮顶部第四天仍未上线大所即顺势做空，系上币节奏认知而非纯图形；对小资金建议不负债、先靠一级/项目建设或撸毛套利等正期望值攒本金与认知再进二级做波段，并明言交割单看不出主观综合约100个参照物的临场逻辑。",
+  "conditions": "源自 `int-01`；并记录其早期从 5 倍 BCH 逐步降至 3x/2x/1x 甚至 0.5x，以及在实盘中结识学习大盈利交易员的起步方法。",
+  "verification": "OKX VIP 官方专栏原文全文核对（2026-11-30）"
+}
+```
+
+## radio-macro-coefficient-and-entry · 2025-07-18
+
+```json
+{
+  "id": "radio-macro-coefficient-and-entry",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "time_start": "43:44",
+  "time_end": "73:30",
+  "summary": "73.5分钟原声逐字稿核心：宏观降息/加息仅是资产涨跌“系数”而非决定因子（加息周期照样能涨、降息落地次周反因预期消失回落），须叠合加密自身减半/上涨周期；入场成本决定持仓容错（无低位底仓不硬追）；止损锚点明确看 MA5/MA30/MA120 与大阳线起涨点。",
+  "conditions": "源自 Trader-Archives `int-02-verbatim` 后半段原声逐字稿，另有金十偏传统股债汇、加密一手须跟新闻 Bot 的对比。",
+  "verification": "币安华语加密电台直播原声完整逐字稿全文核对",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md"
+}
+```
+
+## radio-follower-liquidity-ethics · 2025-07-18
+
+```json
+{
+  "id": "radio-follower-liquidity-ethics",
+  "platform": "binance_radio",
+  "source_date": "2025-07-18",
+  "source_url": "https://x.com/i/broadcasts/1mnGegRVrvoxX",
+  "time_start": "13:50",
+  "time_end": "31:13",
+  "summary": "带单结构与“不吃粉丝流动性”原则：拆解等比跟随与固定张数跟随机制，通过拆小单分批加仓控制总风险并放大跟单者赔率；止盈时不刚拉几个点秒平砸跟随者，而是在目标位多等两三小时或出现第一根回调K线后再走；另首次完整给出 F1 电影“直道踩油门、弯道减速小步挪”比喻本源。",
+  "conditions": "源自 Trader-Archives `int-02-verbatim` 前半段原声逐字稿；提示不可将固定张数跟随的极值个例（如100U赚2.19万U）当成无风险常态。",
+  "verification": "币安华语加密电台直播原声完整逐字稿全文核对",
+  "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/interviews/02_binance_radio_20250718.md"
+}
+```
+
+## interview-okx2-top-traders-and-sense · 2025-10-13
+
+```json
+{
+  "id": "interview-okx2-top-traders-and-sense",
+  "platform": "official_interview",
+  "source_date": "2025-10-13",
+  "source_url": "https://x.com/mia_okx/article/1977680604188803327",
+  "summary": "OKX复采后半补充：直言当前低波动率环境下1万元在二级市场“逆天改命”比2021年难得多；哪怕进入半退休、仅用总本金1倍内资金操作，仍每日盯盘防止“短线盘感一断就废”；总结头部交易员三大共性为有过结果（多份容错本金）、不止盯纯短线而多元配置、风控优先。",
+  "conditions": "源自 Trader-Archives `int-03` 全文，与 `interview-okx-ev-and-capital` 互补构成完整复采视角。",
+  "verification": "OKX VIP 复采原文全文核对（2026-11-30）"
 }
 ```

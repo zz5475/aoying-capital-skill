@@ -35,6 +35,8 @@ TOPIC_GROUPS = (
             "live-earnings-prepriced-and-fees",
             "x-asian-session-preprice",
             "x-merger-relative-winner",
+            "interview-okx1-kline-and-event-decay",
+            "radio-macro-coefficient-and-entry",
         ),
     ),
     (
@@ -70,6 +72,7 @@ TOPIC_GROUPS = (
             "x-path-dependence-and-ceiling",
             "x-nvda-chip-cost-basis-dip",
             "x-kol-filter-no-traders",
+            "interview-okx1-listing-and-smallcap-path",
         ),
     ),
     (
@@ -94,6 +97,7 @@ TOPIC_GROUPS = (
             "radio-batch-vs-allin",
             "x-grid-black-swan-risk",
             "x-msci-cross-market-pitfall",
+            "radio-follower-liquidity-ethics",
         ),
     ),
     (
@@ -110,6 +114,7 @@ TOPIC_GROUPS = (
             "interview-okx-ev-and-capital",
             "radio-compound-vs-rolling",
             "x-a9-qqq-allocation",
+            "interview-okx2-top-traders-and-sense",
         ),
     ),
     (
