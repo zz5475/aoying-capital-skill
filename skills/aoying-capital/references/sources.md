@@ -5,7 +5,7 @@
 ## 作者入口
 
 - X 作者为 `@thankUcrypto`。[X 主页](https://x.com/thankUcrypto)
-- 币安广场作者为 `god_of_trader_tony`，主页展示帖子及直播入口，并关联 X 身份。[币安官方主页](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)
+- 币安广场作者为 `god_of_trader_tony`，主页展示帖子及直播入口，并关联 X 身份（参见证据 `binance-profile-posts`）。[币安官方主页](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)
 
 ## 后续更新主数据源约定
 

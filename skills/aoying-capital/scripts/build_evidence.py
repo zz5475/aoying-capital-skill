@@ -150,7 +150,7 @@ def validate_markdown_references(records):
         text = path.read_text(encoding="utf-8")
         unknown = [
             identifier
-            for identifier in re.findall(r"`((?:x|live|radio|interview|weibo)-[a-z0-9-]+)`", text)
+            for identifier in re.findall(r"`((?:x|live|radio|interview|weibo|binance)-[a-z0-9-]+)`", text)
             if identifier not in record_ids
         ]
         if unknown:

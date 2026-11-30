@@ -322,7 +322,7 @@ class PackageTests(unittest.TestCase):
                     payload = page.split("```json\n", 1)[1].split("\n```", 1)[0]
                     retrieved = json.loads(payload)
                     self.assertIn(retrieved, records)
-                    self.assertIn("source_date", retrieved)
+                    self.assertTrue(retrieved["source_date"])
                     self.assertTrue(retrieved["source_url"])
                     self.assertTrue(retrieved["verification"])
         spec = importlib.util.spec_from_file_location("build_evidence", SKILL / "scripts/build_evidence.py")
@@ -339,12 +339,17 @@ class PackageTests(unittest.TestCase):
         identifiers = {row["id"] for row in data["records"]}
         self.assertEqual(len(identifiers), len(data["records"]))
         self.assertEqual(len(identifiers), data["reading_scope"]["representative_evidence_records"])
+        referenced = set()
         for path in SKILL.rglob("*.md"):
+            if path.name == "evidence.md":
+                continue
             for identifier in re.findall(
-                r"`((?:x|live|radio|interview|weibo)-[a-z0-9-]+)`",
+                r"`((?:x|live|radio|interview|weibo|binance)-[a-z0-9-]+)`",
                 path.read_text(encoding="utf-8"),
             ):
                 self.assertIn(identifier, identifiers, str(path))
+                referenced.add(identifier)
+        self.assertEqual(referenced, identifiers, f"Unreferenced IDs: {sorted(identifiers - referenced)}")
 
     def test_documentation_relative_links(self):
         for path in ROOT.rglob("*.md"):

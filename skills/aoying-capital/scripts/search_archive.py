@@ -99,7 +99,10 @@ def load_dataset(platform, cache_ttl=0, cache_dir=None):
                 validate_rows(rows, platform)
                 return platform, rows, cached["url"], cached["sha256"]
         except (OSError, ValueError, KeyError, TypeError):
-            pass
+            try:
+                cache_file.unlink(missing_ok=True)
+            except OSError:
+                pass
     platform, rows, url, digest = read_dataset(platform)
     try:
         root.mkdir(parents=True, exist_ok=True)
@@ -114,12 +117,21 @@ def load_dataset(platform, cache_ttl=0, cache_dir=None):
     return platform, rows, url, digest
 
 
-def slice_excerpt(text, terms, length):
+def compile_terms(unique_terms):
+    return [re.compile(re.escape(term), re.IGNORECASE) for term in unique_terms]
+
+
+def slice_excerpt(text, terms_or_patterns, length):
     if len(text) <= length:
         return text, False
+    patterns = (
+        terms_or_patterns
+        if terms_or_patterns and isinstance(terms_or_patterns[0], re.Pattern)
+        else compile_terms(terms_or_patterns)
+    )
     positions = []
-    for term in terms:
-        found = re.search(re.escape(term), text, re.IGNORECASE)
+    for pattern in patterns:
+        found = pattern.search(text)
         if found:
             positions.append(found.start())
     start = min(max(0, min(positions, default=0) - 80), len(text) - length)
@@ -132,11 +144,16 @@ def excerpt(text, terms, length):
     return snippet
 
 
-def count_term_hits(text, unique_terms):
+def count_term_hits(text, terms_or_patterns):
+    patterns = (
+        terms_or_patterns
+        if terms_or_patterns and isinstance(terms_or_patterns[0], re.Pattern)
+        else compile_terms(terms_or_patterns)
+    )
     total_hits = 0
     distinct_hits = 0
-    for term in unique_terms:
-        hits = len(re.findall(re.escape(term), text, re.IGNORECASE))
+    for pattern in patterns:
+        hits = len(pattern.findall(text))
         if hits:
             distinct_hits += 1
             total_hits += hits
@@ -213,6 +230,7 @@ def main():
         platforms = [args.platform]
     if args.content_id:
         platforms = ["live"]
+    compiled_terms = compile_terms(query_terms)
     matches = []
     datasets = []
     errors = []
@@ -252,13 +270,13 @@ def main():
                 if args.block_index is not None:
                     if block_index is None or abs(block_index - args.block_index) > args.context:
                         continue
-                distinct_hits, score = count_term_hits(text, query_terms)
+                distinct_hits, score = count_term_hits(text, compiled_terms)
                 if args.query and not exact_block_window:
                     if score == 0:
                         continue
                     if args.match == "all" and distinct_hits < len(query_terms):
                         continue
-                snippet, truncated = slice_excerpt(text, query_terms, args.chars)
+                snippet, truncated = slice_excerpt(text, compiled_terms, args.chars)
                 matches.append({
                     "platform": platform,
                     "date": date,

@@ -352,11 +352,11 @@
     {
       "id": "binance-profile-posts",
       "platform": "binance_square",
-      "source_date": null,
+      "source_date": "2026-11-29",
       "retrieved_date": "2026-11-29",
       "source_url": "https://www.binance.com/zh-CN/square/profile/god_of_trader_tony",
       "summary": "官方主页显示本人交易与资金规模评论，以及多场直播入口。",
-      "conditions": "页面缺少各帖完整发帖时间，作为身份和直播入口核对。",
+      "conditions": "页面未附各帖逐条原始发帖时间戳，采用 2026-11-29 页面核对日作为来源锚点，仅作身份与直播入口验证。",
       "verification": "官方页面文本读取"
     },
     {
