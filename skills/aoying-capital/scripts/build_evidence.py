@@ -33,6 +33,8 @@ TOPIC_GROUPS = (
             "x-nvda-peer-earnings-preprice",
             "x-nvda-leadership-and-sentiment",
             "live-earnings-prepriced-and-fees",
+            "x-asian-session-preprice",
+            "x-merger-relative-winner",
         ),
     ),
     (
@@ -53,6 +55,8 @@ TOPIC_GROUPS = (
             "x-ath-staggered-tp",
             "x-cycle-ma120-discipline",
             "weibo-chart-outside-work",
+            "x-kline-probability-and-edge",
+            "x-wlfi-spiral-liquidation-short",
         ),
     ),
     (
@@ -65,6 +69,7 @@ TOPIC_GROUPS = (
             "live-sector-weakness",
             "x-path-dependence-and-ceiling",
             "x-nvda-chip-cost-basis-dip",
+            "x-kol-filter-no-traders",
         ),
     ),
     (
@@ -87,6 +92,8 @@ TOPIC_GROUPS = (
             "weibo-negative-basis-and-tiering",
             "x-cross-exchange-transfer-friction",
             "radio-batch-vs-allin",
+            "x-grid-black-swan-risk",
+            "x-msci-cross-market-pitfall",
         ),
     ),
     (
@@ -102,6 +109,7 @@ TOPIC_GROUPS = (
             "binance-profile-posts",
             "interview-okx-ev-and-capital",
             "radio-compound-vs-rolling",
+            "x-a9-qqq-allocation",
         ),
     ),
     (

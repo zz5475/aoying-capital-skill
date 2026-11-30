@@ -840,11 +840,91 @@
       "conditions": "同时结合 2026-05-27 40946255461841 第52段（230万美股42U手续费 vs 200万大饼4000U）及第25段做最强标的讨论。",
       "verification": "第三方字幕整理文本阅读，未逐句核听原声",
       "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md"
+    },
+    {
+      "id": "x-kol-filter-no-traders",
+      "platform": "x",
+      "source_date": "2025-10-25 05:57",
+      "source_url": "https://x.com/thankUcrypto/status/1981963353473118590",
+      "archive_key": "1981963353473118590",
+      "summary": "买币过滤规则：当一个币没有任何真实交易员提及、却有一堆混圈子KOL大力输出，而自己又看不懂时，坚决不碰；区分解读代币筹码/走势的交易员声音与做融资/合作外在背调的KOL声音，且拒绝用交易所老板合照或二奢品采访背书。",
+      "conditions": "同时结合 2026-11-30 X原帖 2127264506099429439（拒绝用合照做背书与二奢采访，“你认识谁不重要，谁认识你很重要”）。",
+      "verification": "第三方原帖档案全文阅读，并交叉核对 2026-11-30 X 原帖页面"
+    },
+    {
+      "id": "x-grid-black-swan-risk",
+      "platform": "x",
+      "source_date": "2025-10-22 21:52",
+      "source_url": "https://x.com/thankUcrypto/status/1980995614629630064",
+      "archive_key": "1980995614629630064",
+      "summary": "明确网格工具边界：网格适合在主观判断为窄幅震荡时高抛低吸，但强烈反对不懂交易的人无脑全天候开网格或加杠杆开合约网格，一次10.11级别黑天鹅即可吞掉长期利润并击穿本金。",
+      "conditions": "x_supplement 补全归档条目；另可对照 2026-04-23 币安直播关于网格在黑天鹅区间流动性踩踏与无法撤单风险。",
+      "verification": "第三方 X 补全档案全文阅读，原帖页面逐条核验待补充"
+    },
+    {
+      "id": "x-kline-probability-and-edge",
+      "platform": "x",
+      "source_date": "2026-11-29 01:06",
+      "source_url": "https://x.com/wufang386/status/2126739921570582945",
+      "archive_key": "2126739921570582945",
+      "summary": "阐明“纯K线不适合普通人翻身”的数学概率根因：K线本质是概率覆盖，普通人纯靠K线重仓终有赚有亏；必须靠独立分析能力从蛛丝马迹提高胜率，再配合连续性事件重仓吃饱，并述及受领路人茂神影响走出20倍盲目多空。",
+      "conditions": "源自熬鹰资本个人发言频道群聊截图（“k线实际也是数学覆盖下的概率”“给我一次连续性的事件，我可以吃到饱”“大利润都来自十一月”），经X用户 @wufang386 转发6张完整聊天长图。",
+      "verification": "X 公开帖所附本人频道群聊截图文本直读核验（2026-11-30）"
+    },
+    {
+      "id": "x-asian-session-preprice",
+      "platform": "x",
+      "source_date": "2026-11-27 03:44",
+      "source_url": "https://x.com/kwkwonxbt/status/2126026707304141141",
+      "archive_key": "2126026707304141141",
+      "summary": "指出宏大叙事或中韩救市信号下，亚盘（如韩股海力士、A股）常提前计价美股方向；结合每日回购比例翻倍等政策/微观托底线索判断4小时至日线级别反转；另记录“流动性好一把梭、不好分批进，按亏损金额或走法止损”。",
+      "conditions": "结合 2026-11-26/27 群聊截图（@kwkwonxbt 2125942543116583052 与 2126026707304141141）及 2026-11-30 X原帖 2127125184394252534 共同阅读。",
+      "verification": "X 公开帖所附本人频道群聊截图及 2026-11-30 原帖文本直读核验"
+    },
+    {
+      "id": "x-merger-relative-winner",
+      "platform": "x",
+      "source_date": "2026-11-30 05:49",
+      "source_url": "https://x.com/thankUcrypto/status/2127158118710980855",
+      "archive_key": "2127158118710980855",
+      "summary": "并购与悲观市定价规则：就算是互利共赢的合并或事件，市场也会比较谁赢得更多；在风险市场整体悲观时，“赢了但赢得少了（或财报超预期不够多）也是输”。",
+      "conditions": "结合 2026-11-30 讨论 SpaceX 与 TSLA 换股传闻对高市值合并甲方与弹性受益方的不对称定价，以及此前 AI 科技股财报后走法。",
+      "verification": "X 原帖全文页面直读核验（2026-11-30）"
+    },
+    {
+      "id": "x-wlfi-spiral-liquidation-short",
+      "platform": "x",
+      "source_date": "2026-11-30 09:19",
+      "source_url": "https://x.com/thankUcrypto/status/2127210922192363998",
+      "archive_key": "2127210922192363998",
+      "summary": "第四类长周期空单战法（WLFI案例）：高估值标的遭遇做市商暴雷、确认大平台无战略托底、且仍有大量散户逆势抄底提供燃料时，用无爆仓风险的极低倍小仓（禁言群自述场内0.2x）长期拿空单“当理财/等春节领红包”，博弈螺旋清算。",
+      "conditions": "需与“牛市摸强币大顶”严格隔离：该战法前提是基本面信用破产+零托底+低倍无爆仓敞口。结合 11-29 2126988291157483594 与 @kwkwonxbt 2127008439830540737 禁言群截图。",
+      "verification": "X 原帖图文、引用原帖及禁言群截图交叉核验（2026-11-30）"
+    },
+    {
+      "id": "x-msci-cross-market-pitfall",
+      "platform": "x",
+      "source_date": "2026-11-30 17:27",
+      "source_url": "https://x.com/thankUcrypto/status/2127333746810777627",
+      "archive_key": "2127333746810777627",
+      "summary": "跨市场同标的溢价与指数被动调仓踩坑自省：见韩美海力士溢价显著收敛（@RedHotK0042730 转群发言曾提4.5%溢价）并叠加主观偏空美股而选择单腿裸空韩海，撞上尾盘 MSCI 调仓被动买盘硬拉2.5%且美海未跟；自省标准配对做法应“多美海空韩海”。",
+      "conditions": "结合同日 @RedHotK0042730 2127319551541129729 群聊溢价记录；提示做空或溢价回归交易必须提前排查指数成分调整与被动资金日。",
+      "verification": "X 原帖全文及群聊截图交叉核验（2026-11-30）"
+    },
+    {
+      "id": "x-a9-qqq-allocation",
+      "platform": "x",
+      "source_date": "2026-11-30 17:03",
+      "source_url": "https://x.com/thankUcrypto/status/2127327646338179117",
+      "archive_key": "2127327646338179117",
+      "summary": "准A9阶段最新资金架构：总资产近890.4万U（大A 300多万、海力士1X-2X波段三下约1300万，且坦言实际8成时间在亏钱）后主动降仓防复利反噬；仅留1M做主动交易（带单与自营各半），其余近8M的2/3配QQQ（仅回调风险时作保证金1x波段空，其余时间不动）与1/3做U本位理财及套利。",
+      "conditions": "结合 2026-11-30 2127221015675863398（币安钱包余额8,904,008.80 U）、2127213225171464655（SKHYNIX 1X +138.58万U）与 @kwkwonxbt 2126130969115840664（11-27 迈入A9群聊：2X“火星人”低杠杆防返贫、5%分档到25%-30%平完大底仓）。",
+      "verification": "X 原帖全文及实盘余额/仓位历史截图直读核验（2026-11-30）"
     }
   ],
   "expanded_date": "2026-11-30",
   "reading_scope": {
-    "representative_evidence_records": 65,
+    "representative_evidence_records": 73,
     "binance_live_sessions_with_evidence": 20,
     "full_audio_listening": false
   }
