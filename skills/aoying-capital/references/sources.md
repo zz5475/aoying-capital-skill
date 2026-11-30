@@ -7,6 +7,13 @@
 - X 作者为 `@thankUcrypto`。[X 主页](https://x.com/thankUcrypto)
 - 币安广场作者为 `god_of_trader_tony`，主页展示帖子及直播入口，并关联 X 身份。[币安官方主页](https://www.binance.com/zh-CN/square/profile/god_of_trader_tony)
 
+## 后续更新主数据源约定
+
+后续同步与补充蒸馏本 Skill 时，固定以以下两个核心数据源为准：
+
+1. **X（Twitter）公开一手与社区实录**：[https://x.com/thankUcrypto](https://x.com/thankUcrypto) 本人最新推文/长图，以及 X 站内其他用户转发的`熬鹰资本`个人发言/禁言群/微电群聊截图（核对详情与多图时须用已登录 X 会话展开完整正文与配图）。
+2. **Trader-Archives 归档站（含专访电台专区）**：[https://suoha888.github.io/Trader-Archives/thankucrypto/](https://suoha888.github.io/Trader-Archives/thankucrypto/)，包括其持续更新的 X/微博/币安直播 JSONL 档案，以及 [`#interviews-zone`](https://suoha888.github.io/Trader-Archives/thankucrypto/#interviews-zone) 收录的 OKX VIP 专访与币安华语电台原声逐字稿原文。
+
 ## 本版读取范围
 
 2026-11-29 下载并检索了第三方 Trader-Archives 的 3,420 条 X 帖子（含 62 条补全）、943 条微博归档与 56 场直播的 3,337 段字幕整理；2026-11-30 进一步结合已登录 X 页面直读、`@thankUcrypto` 11-29 至 11-30 新帖及群聊公开截图，将代表性证据扩充至 73 条。代表性片段经文本阅读与交叉核对后形成 [原始证据索引](evidence.json)。网页工具使用 [按标题定位的证据索引](evidence.md)，可用证据 ID 或直播 ID 从二级标题开始读取完整记录。两期 OKX 访谈转载和币安华语电台转写提供补充背景。[公开档案](https://suoha888.github.io/Trader-Archives/thankucrypto/)
