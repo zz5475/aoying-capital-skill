@@ -8,7 +8,7 @@
 > *「悲观者恒幸福。我的交易永远先接纳失败，开单前先想好怎么亏；赚着钱了记得出金，留在银行卡里的才是真的。」*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release: v1.5.2](https://img.shields.io/badge/Release-v1.5.2-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.2)
+[![Release: v1.5.3](https://img.shields.io/badge/Release-v1.5.3-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.3)
 
 <br>
 
@@ -105,7 +105,7 @@ npx skills add zz5475/aoying-capital-skill --skill aoying-capital
 > 按熬鹰思路复盘这场币安直播（或对比补涨与做空的观点演变）
 ```
 
-已有本地仓库时也可直接让 AI 读取 [SKILL.md](skills/aoying-capital/SKILL.md)；手动安装可从 [v1.5.2 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.2) 下载 ZIP 解压至所用工具技能目录。
+已有本地仓库时也可直接让 AI 读取 [SKILL.md](skills/aoying-capital/SKILL.md)；需要手动上传 ZIP（如 Claude 等支持技能包上传的客户端）或离线解压安装时，请从 [v1.5.3 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.3) 下载附件里的 **`aoying-capital-v1.5.3.zip`**（根目录即 `aoying-capital/SKILL.md`），**勿下载页面右上角 `Code -> Download ZIP` 或底部的 `Source code (zip)`**（仓库源码包多层嵌套会导致导入报错 `No valid SKILL.md found`）。
 
 ---
 
@@ -144,7 +144,7 @@ python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform live -
 
 ## 素材与核验范围
 
-**v1.5.2，整理于 2026-11-30。** 主数据源固定为两处：
+**v1.5.3，整理于 2026-12-01。** 主数据源固定为两处：
 1. **[X @thankUcrypto](https://x.com/thankUcrypto)**：实时公开推文与配图，以及社区转发的熬鹰资本个人发言/禁言群截图（78 条代表性证据已直读补录至 `2026-11-30`）；
 2. **[Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)**：3,420 条 X 帖子（至 `2026-11-13`，含 62 条补全）、943 条微博归档（`2022-05-15 ~ 2025-05-16`）、56 场币安直播转写（`2026-04-18 ~ 2026-09-01`，3,337 段）及 `#interviews-zone` 全部 4 单元专访与电台逐字稿（40,841 字）。
 
