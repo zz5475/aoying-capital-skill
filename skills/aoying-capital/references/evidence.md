@@ -4,17 +4,17 @@
 
 ## 主题分组索引
 
-- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`、`x-nvda-peer-earnings-preprice`、`x-nvda-leadership-and-sentiment`、`live-earnings-prepriced-and-fees`、`x-asian-session-preprice`、`x-merger-relative-winner`、`interview-okx1-kline-and-event-decay`、`radio-macro-coefficient-and-entry`
+- **事件预期与消息延续**：`x-event-cycle`、`x-tsla-doge`、`live-direct-event`、`live-event-timing`、`radio-news-continuation`、`live-listing-conditions`、`live-session-pattern`、`x-data-day-cross-asset-exit`、`x-weekend-and-catchup-drop`、`x-nvda-peer-earnings-preprice`、`x-nvda-leadership-and-sentiment`、`live-earnings-prepriced-and-fees`、`x-asian-session-preprice`、`x-merger-relative-winner`、`interview-okx1-kline-and-event-decay`、`radio-macro-coefficient-and-entry`、`x-mstr-credit-and-satoshi-paradox`、`x-pre-event-front-run-and-broker-ls`
 
-- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`、`weibo-chart-outside-work`、`x-kline-probability-and-edge`、`x-wlfi-spiral-liquidation-short`
+- **价格确认、行情状态与止损离场**：`x-rightside-reversal`、`x-t0-correction`、`x-low-volatility`、`live-dynamic-exit`、`live-stop-without-reverse`、`live-withdraw-stop`、`live-wide-stop`、`live-confidence-claim`、`x-regime-and-cost-basis`、`radio-judgment-components`、`x-short-vs-top-picking`、`x-no-short-without-weakness`、`x-ath-staggered-tp`、`x-cycle-ma120-discipline`、`weibo-chart-outside-work`、`x-kline-probability-and-edge`、`x-wlfi-spiral-liquidation-short`、`x-evolution-and-leverage-diagnosis`
 
 - **强势标的、补涨演变与板块强弱**：`x-catchup-conditional`、`x-catchup-expiry`、`x-catchup-revision`、`live-strongest`、`live-sector-weakness`、`x-path-dependence-and-ceiling`、`x-nvda-chip-cost-basis-dip`、`x-kol-filter-no-traders`、`interview-okx1-listing-and-smallcap-path`
 
-- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`、`x-grid-black-swan-risk`、`x-msci-cross-market-pitfall`、`radio-follower-liquidity-ethics`
+- **盘口深度、产品口径、资金费与估值供给**：`x-spot-futures-pricing`、`live-depth-and-instrument`、`live-hedged-short`、`live-funding-interpretation`、`live-funding-premium-context`、`live-stale-close-premium`、`x-exchange-data-fields`、`live-execution-costs`、`x-price-versus-supply`、`live-supply-metric-check`、`x-new-token-conditions`、`live-capacity-refusal`、`x-capacity-and-influence`、`x-long-short-ratio-squeeze`、`weibo-negative-basis-and-tiering`、`x-cross-exchange-transfer-friction`、`radio-batch-vs-allin`、`x-grid-black-swan-risk`、`x-msci-cross-market-pitfall`、`radio-follower-liquidity-ethics`、`x-liquidation-orderbook-shorting`
 
-- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`、`radio-compound-vs-rolling`、`x-a9-qqq-allocation`、`interview-okx2-top-traders-and-sense`
+- **杠杆倍数、风险预算与成本盈亏**：`x-risk-budget`、`x-low-leverage-origin`、`x-low-leverage-trade-review`、`x-challenge-account-start`、`live-leverage-reference`、`live-pyramiding-loss-review`、`live-breakeven-net-loss`、`binance-profile-posts`、`interview-okx-ev-and-capital`、`radio-compound-vs-rolling`、`x-a9-qqq-allocation`、`interview-okx2-top-traders-and-sense`、`x-qqq-grid-and-wealth-cap`
 
-- **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`、`x-position-bias-and-positioning`
+- **情绪控制、浮盈回吐与利润出金**：`live-giveback-urge`、`live-withdraw-profit`、`x-withdraw-and-drawdown`、`x-position-bias-and-positioning`、`x-ant-short-drawdown-counterexample`
 
 ## 主题目录
 
@@ -173,6 +173,18 @@
 - `radio-follower-liquidity-ethics` [2025-07-18 · 电台] 带单结构与“不吃粉丝流动性”原则：拆解等比跟随与固定张数跟随机制，通过拆小单分批加仓控制总风险并放大跟单者赔率；止盈时不刚拉几个点秒平砸跟随者，而是在目标位多等两三小时或出现第一根回调K线后再走；另首次完整给出 F1 电影“直道踩油门、弯道减速小步挪”比喻本源。
 
 - `interview-okx2-top-traders-and-sense` [2025-10-13 · 访谈] OKX复采后半补充：直言当前低波动率环境下1万元在二级市场“逆天改命”比2021年难得多；哪怕进入半退休、仅用总本金1倍内资金操作，仍每日盯盘防止“短线盘感一断就废”；总结头部交易员三大共性为有过结果（多份容错本金）、不止盯纯短线而多元配置、风控优先。
+
+- `x-evolution-and-leverage-diagnosis` [2026-12-01 · X] 明确“交易看跨版本进化能力，而非天赋”与拿不住仓位的真实归因：24年空名人币、25年震荡、26年做美股，不进化就停在旧周期；拿不住本质只有两点——仓位大影响生活或杠杆高怕反向爆仓，根治靠降仓降杠杆；同时驳斥“赚了归自己牛逼、亏了怪市场反人性”。
+
+- `x-mstr-credit-and-satoshi-paradox` [2026-11-30 · X] 大周期转向与协议/机构信用反身性框架：指出微策略（MSTR）回购自家 STRC 的支出数倍于买 BTC，一旦深熊现金耗尽（推演每周约2.3亿现金消耗与年底/春节前卖币触发点）或引发死亡螺旋；对比 USD1 靠银行强兑付，比特币靠去中心化信用并点出“中本聪地址量子升级悖论”，明确“量子只是催化剂，大周期到了”。
+
+- `x-liquidation-orderbook-shorting` [2026-12-02 · X] 垂直逼空/爆仓插针做空盘口法则：明确极速挤空不存在预设固定做空点位（无法提前预知空头穿仓打穿到哪），应盯紧盘口买一/卖一订单簿上的强平买单规模（如800万至1000万强平单吃盘与平台接管仓位），等强平买盘接近消化完毕再空进去；同日实盘记有 $TRUMP 亏3万刀止损及海力士空单 -11.14万U 认亏。
+
+- `x-pre-event-front-run-and-broker-ls` [2026-12-02 · X] 明牌事件提前抢跑卖出与跨市场多空比校验：围绕黄仁勋听证会提前买进 NVDA（144进160出），指出“事件发酵提前炒、价格提前涨，就卖给最后赌听证会好消息的人”；分析美股映射标的时，应优先对比美股券商真实做空比（如长桥 69% 空 ANT）而非仅看加密所多空比；连跌期并用币安 81.17% 散户抄底账户比反证不急盲目抄底。
+
+- `x-qqq-grid-and-wealth-cap` [2026-12-04 · X] 百M级盈利后的工具重塑：明确区分“币圈高倍合约网格（黑天鹅归零禁忌）”与“美股大盘 QQQ 多单低波网格（年化 20% 即可滚出千万复利）”，坦言到这体量继续赚只高兴几小时、亏大的必难受死，因此主力转向 QQQ 网格与理财，带单留小账本且交易量比赛靠 VIP6 刷对情绪；A股中际不恋战及时清仓归零持仓。
+
+- `x-ant-short-drawdown-counterexample` [2026-12-04 · X] 12月初带单回撤反例留档：看空 ANT 解锁剧本期间，发生全仓杠杆由 2x 临时调至 10x 腾挪保证金打算抄底 BTC（反踏空）以及在 ANT 均价 110.15 浮亏承压至 114–121 时继续加空扛单的情况，期间 7 日带单收益率达 -28.22%（-17.16万U，跟单者浮亏超121万U），引发X社区围绕其风控一致性的争议。
 
 ## x-event-cycle · 2025-12-07 09:10
 
@@ -1514,5 +1526,95 @@
   "summary": "OKX复采后半补充：直言当前低波动率环境下1万元在二级市场“逆天改命”比2021年难得多；哪怕进入半退休、仅用总本金1倍内资金操作，仍每日盯盘防止“短线盘感一断就废”；总结头部交易员三大共性为有过结果（多份容错本金）、不止盯纯短线而多元配置、风控优先。",
   "conditions": "源自 Trader-Archives `int-03` 全文，与 `interview-okx-ev-and-capital` 互补构成完整复采视角。",
   "verification": "OKX VIP 复采原文全文核对（2026-11-30）"
+}
+```
+
+## x-evolution-and-leverage-diagnosis · 2026-12-01 18:15
+
+```json
+{
+  "id": "x-evolution-and-leverage-diagnosis",
+  "platform": "x",
+  "source_date": "2026-12-01 18:15",
+  "source_url": "https://x.com/thankUcrypto/status/2127708131069235568",
+  "archive_key": "2127708131069235568",
+  "summary": "明确“交易看跨版本进化能力，而非天赋”与拿不住仓位的真实归因：24年空名人币、25年震荡、26年做美股，不进化就停在旧周期；拿不住本质只有两点——仓位大影响生活或杠杆高怕反向爆仓，根治靠降仓降杠杆；同时驳斥“赚了归自己牛逼、亏了怪市场反人性”。",
+  "conditions": "结合同帖聊天截图判断“流动性不爆炸溢出难有加密新牛市”，并与 2026-11-30 2127344619306574011 对比：除流动性外还需加密梦想比 AI 更大。",
+  "verification": "X 原帖全文及3张微信聊天截图直读核验（2026-12-04）"
+}
+```
+
+## x-mstr-credit-and-satoshi-paradox · 2026-11-30 21:02
+
+```json
+{
+  "id": "x-mstr-credit-and-satoshi-paradox",
+  "platform": "x",
+  "source_date": "2026-11-30 21:02",
+  "source_url": "https://x.com/thankUcrypto/status/2127387857824469177",
+  "archive_key": "2127387857824469177",
+  "summary": "大周期转向与协议/机构信用反身性框架：指出微策略（MSTR）回购自家 STRC 的支出数倍于买 BTC，一旦深熊现金耗尽（推演每周约2.3亿现金消耗与年底/春节前卖币触发点）或引发死亡螺旋；对比 USD1 靠银行强兑付，比特币靠去中心化信用并点出“中本聪地址量子升级悖论”，明确“量子只是催化剂，大周期到了”。",
+  "conditions": "结合 2026-12-01 2127609234317816311（探65000–67000反弹力度）及 12-03~04 群聊实录（@sol_jingou 2128737279963500884、@kwkwonxbt 2128707218879176905 与 Metaplanet 信号），与 2025-06 对微策略/BTC 长牛观点构成周期演进对照。",
+  "verification": "X 原帖全文、图文及12-03~04群聊截图交叉核验（2026-12-04）"
+}
+```
+
+## x-liquidation-orderbook-shorting · 2026-12-02 00:33
+
+```json
+{
+  "id": "x-liquidation-orderbook-shorting",
+  "platform": "x",
+  "source_date": "2026-12-02 00:33",
+  "source_url": "https://x.com/kwkwonxbt/status/2127803161633292521",
+  "archive_key": "2127803161633292521",
+  "summary": "垂直逼空/爆仓插针做空盘口法则：明确极速挤空不存在预设固定做空点位（无法提前预知空头穿仓打穿到哪），应盯紧盘口买一/卖一订单簿上的强平买单规模（如800万至1000万强平单吃盘与平台接管仓位），等强平买盘接近消化完毕再空进去；同日实盘记有 $TRUMP 亏3万刀止损及海力士空单 -11.14万U 认亏。",
+  "conditions": "源自 熬鹰资本-个人发言 群聊实录（@kwkwonxbt 2127803161633292521 与 2127941637297119265），海力士认亏及迅速切换多单另见 @wufang386 2127649379393978466。",
+  "verification": "X 用户转发群聊截图及 TG 交易信号截图直读核验（2026-12-04）"
+}
+```
+
+## x-pre-event-front-run-and-broker-ls · 2026-12-02 19:26
+
+```json
+{
+  "id": "x-pre-event-front-run-and-broker-ls",
+  "platform": "x",
+  "source_date": "2026-12-02 19:26",
+  "source_url": "https://x.com/kwkwonxbt/status/2128082541290905807",
+  "archive_key": "2128082541290905807",
+  "summary": "明牌事件提前抢跑卖出与跨市场多空比校验：围绕黄仁勋听证会提前买进 NVDA（144进160出），指出“事件发酵提前炒、价格提前涨，就卖给最后赌听证会好消息的人”；分析美股映射标的时，应优先对比美股券商真实做空比（如长桥 69% 空 ANT）而非仅看加密所多空比；连跌期并用币安 81.17% 散户抄底账户比反证不急盲目抄底。",
+  "conditions": "结合 @RedHotK0042730 2128088949814083741（ANT “拉一周横一周跌一周”与参考朋友期权流信息）及 12-04 2128729784100561323（BTC 51700 附近多空人数比 4.31）共同阅读。",
+  "verification": "X 用户转发本人频道群聊与长桥/币安截图直读核验（2026-12-04）"
+}
+```
+
+## x-qqq-grid-and-wealth-cap · 2026-12-04 07:30
+
+```json
+{
+  "id": "x-qqq-grid-and-wealth-cap",
+  "platform": "x",
+  "source_date": "2026-12-04 07:30",
+  "source_url": "https://x.com/sol_jingou/status/2128737279963500884",
+  "archive_key": "2128737279963500884",
+  "summary": "百M级盈利后的工具重塑：明确区分“币圈高倍合约网格（黑天鹅归零禁忌）”与“美股大盘 QQQ 多单低波网格（年化 20% 即可滚出千万复利）”，坦言到这体量继续赚只高兴几小时、亏大的必难受死，因此主力转向 QQQ 网格与理财，带单留小账本且交易量比赛靠 VIP6 刷对情绪；A股中际不恋战及时清仓归零持仓。",
+  "conditions": "结合 12-01 @RedHotK0042730 2127633792265224331（国信证券总市值清零截图及“黄金没利空但少做、大饼下杀时以太未新低优先以太”）。",
+  "verification": "X 用户转发群聊截图与实盘账户截图直读核验（2026-12-04）"
+}
+```
+
+## x-ant-short-drawdown-counterexample · 2026-12-04 12:30
+
+```json
+{
+  "id": "x-ant-short-drawdown-counterexample",
+  "platform": "x",
+  "source_date": "2026-12-04 12:30",
+  "source_url": "https://x.com/kwkwonxbt/status/2128732970865631284",
+  "archive_key": "2128732970865631284",
+  "summary": "12月初带单回撤反例留档：看空 ANT 解锁剧本期间，发生全仓杠杆由 2x 临时调至 10x 腾挪保证金打算抄底 BTC（反踏空）以及在 ANT 均价 110.15 浮亏承压至 114–121 时继续加空扛单的情况，期间 7 日带单收益率达 -28.22%（-17.16万U，跟单者浮亏超121万U），引发X社区围绕其风控一致性的争议。",
+  "conditions": "用于打破完美滤镜与提示跟单风险：结合 @wufang386、@real_sirwoody 12-04 币安带单 7 日数据截图与 @kwkwonxbt 2128732970865631284 记录。",
+  "verification": "X 实盘信号推送截图与币安带单7日面板截图直读核验（2026-12-04）"
 }
 ```

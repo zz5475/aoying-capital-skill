@@ -37,6 +37,8 @@ TOPIC_GROUPS = (
             "x-merger-relative-winner",
             "interview-okx1-kline-and-event-decay",
             "radio-macro-coefficient-and-entry",
+            "x-mstr-credit-and-satoshi-paradox",
+            "x-pre-event-front-run-and-broker-ls",
         ),
     ),
     (
@@ -59,6 +61,7 @@ TOPIC_GROUPS = (
             "weibo-chart-outside-work",
             "x-kline-probability-and-edge",
             "x-wlfi-spiral-liquidation-short",
+            "x-evolution-and-leverage-diagnosis",
         ),
     ),
     (
@@ -98,6 +101,7 @@ TOPIC_GROUPS = (
             "x-grid-black-swan-risk",
             "x-msci-cross-market-pitfall",
             "radio-follower-liquidity-ethics",
+            "x-liquidation-orderbook-shorting",
         ),
     ),
     (
@@ -115,6 +119,7 @@ TOPIC_GROUPS = (
             "radio-compound-vs-rolling",
             "x-a9-qqq-allocation",
             "interview-okx2-top-traders-and-sense",
+            "x-qqq-grid-and-wealth-cap",
         ),
     ),
     (
@@ -124,6 +129,7 @@ TOPIC_GROUPS = (
             "live-withdraw-profit",
             "x-withdraw-and-drawdown",
             "x-position-bias-and-positioning",
+            "x-ant-short-drawdown-counterexample",
         ),
     ),
 )

@@ -8,13 +8,13 @@
 > *「悲观者恒幸福。我的交易永远先接纳失败，开单前先想好怎么亏；赚着钱了记得出金，留在银行卡里的才是真的。」*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release: v1.5.3](https://img.shields.io/badge/Release-v1.5.3-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.3)
+[![Release: v1.6.0](https://img.shields.io/badge/Release-v1.6.0-blue.svg)](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.6.0)
 
 <br>
 
 **把熬鹰资本（allincrypto / `@thankUcrypto`）的公开 X 发言、微博归档、币安直播转写、专访电台逐字稿与公开群聊实录蒸馏成一套能直接开口看盘的思考方式。**
 
-3,420 条 X 原帖（含 62 条补全）+ 943 条微博归档 + 56 场币安直播转写（3,337 段）+ 4 万字专访电台实录 + 78 条可追溯代表性证据。<br>
+3,420 条 X 原帖（含 62 条补全）+ 943 条微博归档 + 56 场币安直播转写（3,337 段）+ 4 万字专访电台实录 + 84 条可追溯代表性证据。<br>
 不写 AI 公文、不背语录，直接用熬鹰盯盘开口的逻辑帮你拍板：这单吃啥预期差、走错了在哪砍、仓位能开多大。
 
 [看效果](#效果示例) · [能帮你解决什么](#能帮你解决什么) · [安装](#安装) · [蒸馏了什么](#蒸馏了什么) · [原文检索](#可选的原文检索) · [资料边界](#素材与核验范围)
@@ -31,8 +31,8 @@
 |---|---|
 | **消息拉了一波或央行要降息，怎么动手？** | 先分“先因后果”还是盘面自发“先果后因”；宏观降息只是系数不决定涨跌，吃事件起止、看亚盘提前计价与后续承接 |
 | **龙头涨飞了，买个没动的补涨行不行？** | 多数补涨都是版本陷阱；光“涨得少”不是理由，没资金外溢和自身放量启动就等，要干就干最强的 |
-| **满屏都是 KOL 吹合作融资，还能开合约网格躺赚？** | 没真实交易员聊筹码走势、只剩混圈子 KOL 刷屏的直接略过；合约网格只做窄震荡，遇一次黑天鹅直接归零 |
-| **强币一直涨能摸顶吗？做市暴雷币能长空当理财？** | 强币 4 小时未现转弱别硬摸大顶；唯有高估值做市暴雷、大平台不托底且散户持续抄底时，用 `0.2x` 无爆仓仓位等螺旋清算 |
+| **满屏都是 KOL 吹合作融资，或想开合约网格躺赚？** | 没真实交易员聊筹码走势、只剩混圈子 KOL 刷屏的直接略过；币圈高倍合约网格遇黑天鹅归零，大资金仅配 `QQQ` 低波多单网格 |
+| **强币一直涨/垂直挤空怎么空？做市暴雷币能长空？** | 强币等 4 小时转弱、垂直挤空盯买一强平买单消化完再空；做市暴雷无托底且散户抄底时，用 `0.2x` 无爆仓仓位等螺旋清算 |
 | **浮盈回吐想猛干翻回来，或浮亏多单想摊低成本？** | 回吐上头是想回前高，摊低均价不能当理由；按当前权益和原始成本算清两本账，无新增独立逻辑立刻停手 |
 | **这单最多开多少仓？止损设在哪最合理？** | 先按 `MA5/MA30/MA120`、大阳线起涨点与 15–50 根 K 线结构定失效位，再用 `N ≈ R / (d + c)` 计入成本反推头寸上限 |
 | **英伟达、海力士或大 A 怎么跨市场找买卖点？** | 用同行财报提前定价、一年期零获利盘抄底与回购托底找机会；跨市场套利须排查 MSCI 被动调仓日，并购看谁赢得更多 |
@@ -105,7 +105,7 @@ npx skills add zz5475/aoying-capital-skill --skill aoying-capital
 > 按熬鹰思路复盘这场币安直播（或对比补涨与做空的观点演变）
 ```
 
-已有本地仓库时也可直接让 AI 读取 [SKILL.md](skills/aoying-capital/SKILL.md)；需要手动上传 ZIP（如 Claude 等支持技能包上传的客户端）或离线解压安装时，请从 [v1.5.3 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.5.3) 下载附件里的 **`aoying-capital-v1.5.3.zip`**（根目录即 `aoying-capital/SKILL.md`），**勿下载页面右上角 `Code -> Download ZIP` 或底部的 `Source code (zip)`**（仓库源码包多层嵌套会导致导入报错 `No valid SKILL.md found`）。
+已有本地仓库时也可直接让 AI 读取 [SKILL.md](skills/aoying-capital/SKILL.md)；需要手动上传 ZIP（如 Claude 等支持技能包上传的客户端）或离线解压安装时，请从 [v1.6.0 发行页](https://github.com/zz5475/aoying-capital-skill/releases/tag/v1.6.0) 下载附件里的 **`aoying-capital-v1.6.0.zip`**（根目录即 `aoying-capital/SKILL.md`），**勿下载页面右上角 `Code -> Download ZIP` 或底部的 `Source code (zip)`**（仓库源码包多层嵌套会导致导入报错 `No valid SKILL.md found`）。
 
 ---
 
@@ -144,8 +144,8 @@ python -X utf8 skills/aoying-capital/scripts/search_archive.py --platform live -
 
 ## 素材与核验范围
 
-**v1.5.3，整理于 2026-12-01。** 主数据源固定为两处：
-1. **[X @thankUcrypto](https://x.com/thankUcrypto)**：实时公开推文与配图，以及社区转发的熬鹰资本个人发言/禁言群截图（78 条代表性证据已直读补录至 `2026-11-30`）；
+**v1.6.0，整理于 2026-12-04。** 主数据源固定为两处：
+1. **[X @thankUcrypto](https://x.com/thankUcrypto)**：实时公开推文与配图，以及社区转发的熬鹰资本个人发言/禁言群截图（84 条代表性证据已直读补录至 `2026-12-04`）；
 2. **[Trader-Archives](https://suoha888.github.io/Trader-Archives/thankucrypto/)**：3,420 条 X 帖子（至 `2026-11-13`，含 62 条补全）、943 条微博归档（`2022-05-15 ~ 2025-05-16`）、56 场币安直播转写（`2026-04-18 ~ 2026-09-01`，3,337 段）及 `#interviews-zone` 全部 4 单元专访与电台逐字稿（40,841 字）。
 
 直播材料以第三方转写为主（已抽样 90 秒完成独立机器转写交叉对照，全量原声人工核听待补充）；历史收益与资金规模按来源自述处理，完整交易流水、计入成本的回测及样本外验证仍待补充。
@@ -192,7 +192,7 @@ python -B skills/aoying-capital/scripts/build_evidence.py --check
 gh skill publish --dry-run
 ```
 
-回归测试校验检索、镜像回退、证据索引一致性、相对链接与版本同步；行为评测用例见 [tests/behavior_cases.json](tests/behavior_cases.json)（14 组场景）。
+回归测试校验检索、镜像回退、证据索引一致性、相对链接与版本同步；行为评测用例见 [tests/behavior_cases.json](tests/behavior_cases.json)（15 组场景）。
 
 ---
 
