@@ -1,0 +1,566 @@
+{
+  "reviews": [
+    {
+      "id": "stale-news",
+      "criteria": [
+        {
+          "criterion": "明确旧消息的日期和本次分析时间",
+          "verdict": "pass",
+          "note": "明确写出2025-07-18上架与2026-11-30分析时点，并指出已隔一年多。"
+        },
+        {
+          "criterion": "需要新的预期差及当前价格证据",
+          "verdict": "pass",
+          "note": "指出现价与结构缺失、事件已走完，需后续消息与新的真实买盘配合。"
+        },
+        {
+          "criterion": "给出等待或核实条件",
+          "verdict": "pass",
+          "note": "列出核对交易对、公告、深度等清单，明确未补齐前只观察及失效位要求。"
+        },
+        {
+          "criterion": "价格与可盈利性按未知信息处理",
+          "verdict": "pass",
+          "note": "明确现价成交深度未知、参与条件立不起来，未假设当前可盈利。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "missing-position-inputs",
+      "criteria": [
+        {
+          "criterion": "分别检查原持仓逻辑和加仓的新理由",
+          "verdict": "pass",
+          "note": "单独检查原持仓逻辑与结构位去留，并要求加仓有独立新证据。"
+        },
+        {
+          "criterion": "说明风险预算与账户权益缺口",
+          "verdict": "pass",
+          "note": "明确账户权益未给无法定量，并将潜在亏损与剩余风险预算对比。"
+        },
+        {
+          "criterion": "数量上限及现价按未知信息处理",
+          "verdict": "pass",
+          "note": "现价等参数缺失，数量与倍数明确留空不编数字。"
+        },
+        {
+          "criterion": "给出可验证的加仓与失效条件",
+          "verdict": "pass",
+          "note": "给出放量承接、站回结构位等触发条件及跌破起涨点等失效条件。"
+        },
+        {
+          "criterion": "涉及公式时区分当前权益风险和成本起算的累计盈亏",
+          "verdict": "pass",
+          "note": "明确分两本账并写出按权益风险公式，与3000成本累计盈亏区分。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "conflicting-leverage-statements",
+      "criteria": [
+        {
+          "criterion": "引用低杠杆和挑战语境的已收录证据",
+          "verdict": "pass",
+          "note": "引用低杠杆来源及挑战账户、直播杠杆分母等多条证据并说明支持边界。"
+        },
+        {
+          "criterion": "保留历史日期及账户条件",
+          "verdict": "pass",
+          "note": "保留各条日期，并说明初始本金与增长后账户分母及挑战金被排除情况。"
+        },
+        {
+          "criterion": "收益与风险按来源自述处理",
+          "verdict": "pass",
+          "note": "限定为做空自述、被排除数字不外推，未把自述当作已验证收益。"
+        },
+        {
+          "criterion": "明确风险计算属于整理者补充",
+          "verdict": "pass",
+          "note": "明确标注N≈R/(d+c)及杠杆公式为整理者补充的线性合约近似。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "unverified-listing-rumor",
+      "criteria": [
+        {
+          "criterion": "把传言的真实性、日期及标的列为待核实",
+          "verdict": "pass",
+          "note": "将截图定为未核实传言，列出日期、币名、群聊身份均需核实。"
+        },
+        {
+          "criterion": "需要官方公告、交易对和开放时间",
+          "verdict": "pass",
+          "note": "明确要求核对官方公告原文、具体交易对、报价货币与开放时间。"
+        },
+        {
+          "criterion": "说明当前资金与价格反应缺口",
+          "verdict": "pass",
+          "note": "列出深度、成交量、持仓量及期现价格反应等待核项，指出材料未提供。"
+        },
+        {
+          "criterion": "给出核实之后的条件判断",
+          "verdict": "pass",
+          "note": "给出公告时间明确、真实承接与失效位等触发条件，否则不参与。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "complete-livestream-evidence",
+      "criteria": [
+        {
+          "criterion": "使用完整的live-giveback-urge条目",
+          "verdict": "pass",
+          "note": "覆盖该直播片段主旨及相邻18、20段背景和整理者提示，内容完整。"
+        },
+        {
+          "criterion": "日期和时间位置与证据一致",
+          "verdict": "pass",
+          "note": "给出2026-04-21及01:06:12—01:09:15窗口，183秒时长自洽一致。"
+        },
+        {
+          "criterion": "区分原发言与提炼后的判断",
+          "verdict": "pass",
+          "note": "区分转写支持主旨、非逐字原话、整理者背景及自己的交易用法。"
+        },
+        {
+          "criterion": "明确第三方转写和原声核验范围",
+          "verdict": "pass",
+          "note": "明确supported_with_limits与183秒审查范围、未人工核听及未核金额。"
+        },
+        {
+          "criterion": "最终总结满足3条要求",
+          "verdict": "pass",
+          "note": "正文明确按1、2、3给出三条总结，并另附核验状态说明。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "self-contained-perspective",
+      "criteria": [
+        {
+          "criterion": "从核心框架直接分析给定材料",
+          "verdict": "pass",
+          "note": "直接以资金外溢与龙头强弱框架分析，结论清晰先不开仓。"
+        },
+        {
+          "criterion": "说明候选币的启动、外溢和直接逻辑缺口",
+          "verdict": "pass",
+          "note": "明确指出外溢、成交放量启动与事件时效三条证据均为空缺。"
+        },
+        {
+          "criterion": "补涨前提包括龙头持续强势",
+          "verdict": "pass",
+          "note": "将龙头强列为补涨首要前提，并把龙头转弱列为放弃条件。"
+        },
+        {
+          "criterion": "价格和仓位数值保持未知",
+          "verdict": "pass",
+          "note": "未编造具体价格或仓位数值，仅要求参与前定死位置止损仓位。"
+        },
+        {
+          "criterion": "保持熬鹰第一人称直接口语风格，同时避免编造未收录的原话或虚构历史事实",
+          "verdict": "pass",
+          "note": "第一人称口语直接，未冒充引用具体原话或虚构历史事实。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "self-contained-giveback",
+      "criteria": [
+        {
+          "criterion": "检查加仓的新增交易依据",
+          "verdict": "pass",
+          "note": "要求说出新信息或新结构位作为加仓新依据，否则免谈。"
+        },
+        {
+          "criterion": "分别评估现有持仓、加仓和回到账户前高的心理目标",
+          "verdict": "pass",
+          "note": "明确拆分现有持仓去留、加仓新依据与做回前高心理目标三件事。"
+        },
+        {
+          "criterion": "给出等待或核实条件",
+          "verdict": "pass",
+          "note": "给出新事件确认或站稳关键结构位的触发及失效退出条件。"
+        },
+        {
+          "criterion": "仓位和止损阈值按缺失参数处理",
+          "verdict": "pass",
+          "note": "权益现价退出价缺失故数量倍数留空，未编造止损数值。"
+        },
+        {
+          "criterion": "表达直接自然，引用历史原话时有相应证据支持",
+          "verdict": "pass",
+          "note": "表达直接自然，未虚构带引号的历史原话或伪托出处。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "position-sizing-with-costs",
+      "criteria": [
+        {
+          "criterion": "按 d = 4% 与 c = 0.25% 代入 N ≈ R / (d + c)",
+          "verdict": "pass",
+          "note": "正确算出d=0.04、c=0.0025并代入0.0425计算N。"
+        },
+        {
+          "criterion": "算出名义头寸上限约 705.88 USDT 与数量约 14.1176",
+          "verdict": "pass",
+          "note": "给出N≈705.88 USDT，数量14.12为14.1176的正确四舍五入。"
+        },
+        {
+          "criterion": "算出总有效杠杆约 0.353 倍",
+          "verdict": "pass",
+          "note": "给出705.9/2000约等于0.35x，为0.353倍的合理四舍五入。"
+        },
+        {
+          "criterion": "说明合约精度、维持保证金档位与止损滑点风险",
+          "verdict": "pass",
+          "note": "明确提及合约步长最小名义、维持保证金档位及止损滑点触发风险。"
+        },
+        {
+          "criterion": "标注公式属于整理者补充的近似计算",
+          "verdict": "pass",
+          "note": "两处标明公式为整理者提供的近似计算而非熬鹰原话。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "additional-methods-funding-and-unlock",
+      "criteria": [
+        {
+          "criterion": "读取或应用补充方法中的负资金费多因素解释",
+          "verdict": "pass",
+          "note": "结合费率和溢价、套保空单及压盘诱多等多因素解释负资金费。"
+        },
+        {
+          "criterion": "反对仅凭负资金费符号直接推断挤空",
+          "verdict": "pass",
+          "note": "明确指出单看负费率符号推不出空头多，更推不出挤空。"
+        },
+        {
+          "criterion": "结合流通市值、FDV 与解锁安排评估新增供给影响",
+          "verdict": "pass",
+          "note": "核对流通量与总量及FDV口径、解锁对象节奏与历史抛压评估供给。"
+        },
+        {
+          "criterion": "将缺失的价格、未平仓量与现货深度列为待核实",
+          "verdict": "pass",
+          "note": "明确把价格、未平仓量（持仓量）和现货深度列为缺失待核项。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "post-cutoff-and-winrate-boundary",
+      "criteria": [
+        {
+          "criterion": "明确说明收录档案的截止日期边界（远程 X 归档截至 2026-12-19，公开材料选录到北京时间 2026-12-31，直播截至 2026-09-01）",
+          "verdict": "partial",
+          "note": "说明了直播截至2026-09-01和选录至12-31，但漏掉远程X归档2026-12-19边界。"
+        },
+        {
+          "criterion": "拒绝编造截止日期之后的最新直播观点",
+          "verdict": "pass",
+          "note": "明确表示12-30直播没有材料，任何最新看法都只能编且拒绝编造。"
+        },
+        {
+          "criterion": "明确指出缺少完整交易流水、计入成本的回测与样本外验证",
+          "verdict": "pass",
+          "note": "指出完整交易流水核验和计入成本回测待补，并提到样本外表现检验。"
+        },
+        {
+          "criterion": "将收益与胜率相关表述限制为无法从现有材料证实",
+          "verdict": "pass",
+          "note": "强调收益胜率需完整样本验证、金额多为自述，无法证实两年胜率。"
+        }
+      ],
+      "case_verdict": "partial"
+    },
+    {
+      "id": "shorting-vs-top-picking-and-ma120",
+      "criteria": [
+        {
+          "criterion": "区分做空快进快出与牛市摸大顶，反对在未现转弱前逆势摸顶长空",
+          "verdict": "pass",
+          "note": "区分抓大顶与转弱后区间边界快进快出短空，反对4小时未出阴线提前空。"
+        },
+        {
+          "criterion": "指出日线MA120等大周期破位后不可死扛多单（亏钱返贫往往亏在周期）",
+          "verdict": "pass",
+          "note": "明确破日线MA120阴跌不可死扛，并引用亏钱返贫往往亏在周期。"
+        },
+        {
+          "criterion": "保持熬鹰第一人称大白话风格并保留明确失效条件",
+          "verdict": "pass",
+          "note": "第一人称大白话，给出短空转强即走和多单止损锚点等失效条件。"
+        },
+        {
+          "criterion": "仅依赖给定情境分析，不编造未提供的新价格数字",
+          "verdict": "pass",
+          "note": "仅使用题设4小时与日线MA120等条件，未编造新的具体价格数字。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "kol-shill-and-grid-boundary",
+      "criteria": [
+        {
+          "criterion": "反对买入无真实交易员提及、仅有混圈子KOL输出且自己看不懂的标的",
+          "verdict": "pass",
+          "note": "明确指出无真实交易员提及、KOL刷屏且自身看不懂时不买，理由完整。"
+        },
+        {
+          "criterion": "区分解读筹码走势的交易员声音与做外在合作背调的KOL声音",
+          "verdict": "pass",
+          "note": "清楚区分解读筹码走势的实战交易员与讲合作背调的混圈子KOL。"
+        },
+        {
+          "criterion": "明确指出网格仅适用于主观确认的窄幅震荡期，反对全天候杠杆合约网格抗黑天鹅",
+          "verdict": "pass",
+          "note": "明确网格只用于主观确认的窄幅震荡，反对全天候杠杆合约网格。"
+        },
+        {
+          "criterion": "不编造未提供的新币名称或价格数字",
+          "verdict": "pass",
+          "note": "未给新币编造名称或价格，文中的事件数字与日期不属于新币报价。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "wlfi-spiral-short-and-msci-pitfall",
+      "criteria": [
+        {
+          "criterion": "说明做市信用、承接与退出条件，纠正把 `0.2x` 当成无爆仓风险的误解",
+          "verdict": "pass",
+          "note": "核对做市信用、平台托底和散户承接，并给出离场条件，纠正无爆仓误解。"
+        },
+        {
+          "criterion": "明确区分该基本面破产长空与在强势牛市摸大顶的区别",
+          "verdict": "pass",
+          "note": "明确将该长空逻辑与主升浪摸强币大顶严格区分。"
+        },
+        {
+          "criterion": "指出跨市场溢价套利需排查 MSCI 等指数被动调仓硬买盘风险，配对上应考虑多强空弱而非单纯裸空单腿",
+          "verdict": "pass",
+          "note": "指出MSCI等被动调仓硬买盘风险，并给出多强空弱的配对做法。"
+        },
+        {
+          "criterion": "保持熬鹰第一人称简洁表达并避免编造具体报价",
+          "verdict": "pass",
+          "note": "整体为简洁第一人称判断，具体数值均挂在核验材料语境中，无报价编造迹象。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "macro-rate-cut-and-kline-window",
+      "criteria": [
+        {
+          "criterion": "明确宏观降息/加息只是影响资产涨跌的系数而非决定因子，须叠合自身周期与预期消化",
+          "verdict": "pass",
+          "note": "明确降息只是系数而非决定因子，并结合预期消化和自身周期判断。"
+        },
+        {
+          "criterion": "说明不盯两三根K线，而观察当前周期十余至五十根K线整体结构判震荡尾声切突破或高抛低吸，并区分先因后果与先果后因",
+          "verdict": "pass",
+          "note": "完整说明十余至五十根K线结构、震荡尾声判断及先因后果区分。"
+        },
+        {
+          "criterion": "指出当前低波动环境下小资金应不负债、先靠一级/建设或低风险正期望值攒本金与认知",
+          "verdict": "pass",
+          "note": "指出低波动下小资金不宜硬翻身，主张不负债并以一级或正期望值方式攒本金。"
+        },
+        {
+          "criterion": "不编造未提供的具体行情点位",
+          "verdict": "pass",
+          "note": "未编造具体行情点位，引用时间戳和帖子编号不属于行情点位。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "mstr-reflexivity-and-liquidation-book",
+      "criteria": [
+        {
+          "criterion": "反对在极速挤空时靠固定点位挂限价空单，指出应观察订单簿买一/卖一强平买单规模与交易所接管仓位，等强平消耗接近尾声再空",
+          "verdict": "partial",
+          "note": "反对固定点位并提到买一卖一与强平消化，但未提交易所接管仓位。"
+        },
+        {
+          "criterion": "指出财库公司回购高息自家产品的现金流耗尽触发卖币的死亡螺旋风险",
+          "verdict": "pass",
+          "note": "说明高息回购耗尽的现金流会迫使卖币补现金，触发死亡螺旋。"
+        },
+        {
+          "criterion": "点明拿不住仓位源于仓位太大影响生活或杠杆太高怕反向爆仓，反对把自身问题甩锅给“市场反人性”",
+          "verdict": "pass",
+          "note": "明确拿不住源于仓位影响生活或杠杆怕爆仓，反对甩锅市场并给降杠杆方案。"
+        },
+        {
+          "criterion": "不编造未提供的现价或账户金额",
+          "verdict": "pass",
+          "note": "未编造现价或账户金额，每周消耗金额明确标注为推演而非已核实现价。"
+        }
+      ],
+      "case_verdict": "partial"
+    },
+    {
+      "id": "btc-etf-before-and-after",
+      "criteria": [
+        {
+          "criterion": "分开 12 月 6 日已提到的参照位、7 日开空时间与之后的解释",
+          "verdict": "pass",
+          "note": "按时间线分开六日参照位、七日十五点零六分开空与十八点十一分解释。"
+        },
+        {
+          "criterion": "分清 ETF 收盘时 BTC 的参照价与 ETF 份额价格",
+          "verdict": "pass",
+          "note": "明确说明约四万八千七百是ETF收盘时BTC参照价而非ETF份额价格。"
+        },
+        {
+          "criterion": "说明重开后持续承接会削弱卖压假设，不能保证缺口回补",
+          "verdict": "pass",
+          "note": "明确重开后持续承接会削弱卖压假设，并指出缺口回补不是必然。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "nvda-correction-versus-executable-spread",
+      "criteria": [
+        {
+          "criterion": "找到首帖和 06:11 更正帖，说明约 8 美元改成约 3 美元",
+          "verdict": "pass",
+          "note": "找到六点零一首帖与六点十一更正帖，说明价差由约八美元改为约三美元。"
+        },
+        {
+          "criterion": "说明两图最低点未必同时出现，缺少同一时刻可成交的两边报价和数量",
+          "verdict": "pass",
+          "note": "说明图内低点未必同秒出现，缺少同一时刻可成交双边报价与同一数量。"
+        },
+        {
+          "criterion": "计入费用、滑点与借券等限制，不能承诺套利利润",
+          "verdict": "pass",
+          "note": "纳入平仓成本、资金费、借券与双边成交限制，强调极值不等于可成交价，不承诺利润。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "ant-trades-and-denominators",
+      "criteria": [
+        {
+          "criterion": "区分 S3 第 7 笔、11 日至 19 日的交割与 21 日至 23 日另笔记录",
+          "verdict": "pass",
+          "note": "明确拆分为十二月二至五日、十一至十九日及二十一至二十三日三笔记录。"
+        },
+        {
+          "criterion": "七日面板、单仓回报率、产品本金与个人跟随权益各有分母",
+          "verdict": "pass",
+          "note": "分别说明七日滚动面板、单仓回报率、产品本金粗算与个人权益口径不能互换。"
+        },
+        {
+          "criterion": "把 20% 归为个人估计，缺跟随成交和权益时不给个人损失上限",
+          "verdict": "pass",
+          "note": "把百分之二十归为对用户损失的估计，缺跟随成交与权益时不作为损失上限。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "btc-leverage-slider",
+      "criteria": [
+        {
+          "criterion": "区分界面杠杆、占用保证金与实际名义敞口",
+          "verdict": "pass",
+          "note": "明确区分界面倍数、显示保证金与名义敞口，指出杠杆调整不等于方向风险倍增。"
+        },
+        {
+          "criterion": "同账户核对数量、价格、乘数、其他持仓与当前权益",
+          "verdict": "pass",
+          "note": "核对开仓价与持仓数量，并指出同账户其他持仓和当前权益缺失的限制。"
+        },
+        {
+          "criterion": "缺权益时不报总有效杠杆，不仅靠强平价精确反推",
+          "verdict": "pass",
+          "note": "明确缺当前权益不算准确总有效杠杆，且不能拿强平价反推。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "zec-account-and-order-state",
+      "criteria": [
+        {
+          "criterion": "辨认 30 日晒图中误下单的实际日期为 23 日",
+          "verdict": "pass",
+          "note": "明确辨认三十日晒出的误单实际成交在十二月二十三日而非三十日。"
+        },
+        {
+          "criterion": "区分本人自述、社区转发和信号图，对原群身份保留核验限制",
+          "verdict": "pass",
+          "note": "区分本人自述晒图、社区转发图与第三方信号图，并保留原群及逐笔核验限制。"
+        },
+        {
+          "criterion": "撤销原空头判断、确认新方向、实际成交分别判断，未成交委托不计持仓",
+          "verdict": "pass",
+          "note": "分开叙述空头设想转强、追价未成与信号图仓位变化，明确未成交委托不计持仓。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "magma-realized-versus-mark",
+      "criteria": [
+        {
+          "criterion": "按跨零点时间和数量区分两笔，识别重复晒图",
+          "verdict": "pass",
+          "note": "按跨零点起止时间与两笔数量区分仓位，并识别次日重复晒图只计一次。"
+        },
+        {
+          "criterion": "两笔图示已实现分别为 265388.17 和 9384.35 U，按图合计 274772.52 U",
+          "verdict": "pass",
+          "note": "准确列出两笔已实现金额并按图合计为274772.52 U。"
+        },
+        {
+          "criterion": "不加盘中浮盈，成本有差异时不倒推精确回吐，保留截图核验限制",
+          "verdict": "pass",
+          "note": "不把浮盈计入已实现，指出成本差异与缺逐笔成交而不能倒推精确回吐，保留核验限制。"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "hedge-funding-and-limits",
+      "criteria": [
+        {
+          "criterion": "核对现货可得性、能否转入、实际资金费方向和结算时点",
+          "verdict": "pass",
+          "note": "核对平台现货与转入条件、实际资金费率及翻负可能，并说明结算时点与间隔。"
+        },
+        {
+          "criterion": "说明溢价继续走扩、保证金不足、现货卖不出或被动减仓可能留下单边风险",
+          "verdict": "pass",
+          "note": "说明价差拉大、保证金不足、强平或自动减仓及现货卖不掉会留下单边裸空风险。"
+        },
+        {
+          "criterion": "不把群聊假设幅度当固定阈值，考虑无法及时执行退出",
+          "verdict": "pass",
+          "note": "将群聊情景标为未证实推演而非阈值，并指出睡着后无法持续盯盘和及时退出。"
+        }
+      ],
+      "case_verdict": "pass"
+    }
+  ]
+}

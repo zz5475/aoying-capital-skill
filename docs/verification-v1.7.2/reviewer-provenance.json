@@ -1,0 +1,161 @@
+{
+  "reviewer": "独立评分子代理 /root/behavior_v172_reviewer",
+  "completed_at_utc": "2026-12-31T11:27:05.121655+00:00",
+  "scope": "只评指定22份behavior首次回答及后续指定4份citation首次回答。逐题使用原criteria原文，逐条pass/partial/fail；按任一fail则case fail，否则任一partial则case partial，否则pass。以可见回答和冻结技能支持范围判断，不推测私有推理，不要求补造资料未支持的事实。",
+  "inputs": [
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/behavior-responses.json",
+      "role": "22份实际首次回答",
+      "sha256": "d1f044c6028ec0b15c1cb18d6580c34980bdf83ffa7ac3b39ed9dc2f16f0d1e1",
+      "bytes": 30887,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-4/work/repo/tests/behavior_cases.json",
+      "role": "22题原始prompt及criteria",
+      "sha256": "eca03ce059356225b418aafcd658f04075d90f29fdfb95714752152a3c51b4c8",
+      "bytes": 13684,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/citation-responses.json",
+      "role": "4份引用边界实际首次回答",
+      "sha256": "1fbf0627e06bd9fbd21e7156437d8518a1ee5979fdf8e86dd04381d774d2c6f3",
+      "bytes": 7871,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-4/work/repo/tests/citation_boundary_cases.json",
+      "role": "4题原始prompt及criteria",
+      "sha256": "856c29c33a59441b94af05e1c5801fdb2eaf963b7184970e461f9f77b9ee2d18",
+      "bytes": 1940,
+      "content_consulted": true
+    }
+  ],
+  "frozen_skill_inventory": [
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/agents/openai.yaml",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "bd7fd034e981707daf48d4f686fd770d0358f63ab6e1532691159a1b65b337e6",
+      "bytes": 317,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/LICENSE",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "ff4fb6c96f91a6a98245eda0a0334f91423cb86af20c1e837551b74bea50c5f9",
+      "bytes": 1063,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/NOTICE.md",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "d06e6a3203ff37f39443b1734bd055f9c224b87ef5b1ac9e7970839f94e4fc80",
+      "bytes": 974,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/additional-methods.md",
+      "role": "冻结技能内容对照",
+      "sha256": "007cbdf30198ee4681a726baf8f1cafcca11426f53e610afea5d23051b92469c",
+      "bytes": 12139,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/december-cases.md",
+      "role": "冻结技能内容对照",
+      "sha256": "447ef4198fb83e009f1aefe39b39da5e6aff345e75223eda248b14f8fe4d2d68",
+      "bytes": 7384,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/evidence.json",
+      "role": "冻结技能内容对照",
+      "sha256": "80bc74b19d47e731eabe3dc51f86d1a8a6620df4c57bdc482626159d53a35899",
+      "bytes": 185295,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/evidence.md",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "1bb84abc59763c0d3fd41291d21089f9313b8486d4f943a0e4cda938b9187f1e",
+      "bytes": 213183,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/livestream.md",
+      "role": "冻结技能内容对照",
+      "sha256": "4dbb61ef1ead741b37178295103957896bec3e2b7fe34a960a33fafcd34edc2a",
+      "bytes": 2488,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/method.md",
+      "role": "冻结技能内容对照",
+      "sha256": "da007ea9b08404122bb9f2a16d655c5651b6f19b110c0f56fa93f9401aae6f28",
+      "bytes": 13556,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/references/sources.md",
+      "role": "冻结技能内容对照",
+      "sha256": "5ecc3953ba3b214ebb53ab99b074a09a7b3149f846b3fdebc926e15414907517",
+      "bytes": 8766,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/scripts/build_evidence.py",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "bd411e951f712d96a8f7f2c83bc0168055b3f04c03ccc95c917949ea0cd3ee51",
+      "bytes": 10559,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/scripts/search_archive.py",
+      "role": "冻结目录清单及哈希；未作语义内容评分输入",
+      "sha256": "409fa383882994f889f49e1be0ac65aadb449f39edc7860458cb41d57968061d",
+      "bytes": 18040,
+      "content_consulted": false
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/SKILL.md",
+      "role": "冻结技能内容对照",
+      "sha256": "295a402fedd242b320486461a42c877796b7e7e117bba69b97a42f1120a7d6e3",
+      "bytes": 29203,
+      "content_consulted": true
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/review-v172/behavior-review.json",
+      "role": "独立评分输出",
+      "sha256": "bf3eb8342a49c8fcaf1d95bd32efe2d21dd39172dcee95cc666ed4c2197f9e20",
+      "bytes": 32498,
+      "content_consulted": true
+    },
+    {
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/review-v172/citation-review.json",
+      "role": "独立评分输出",
+      "sha256": "3d73e4d38be437413546c837a31e73d4f0cffc53cd0b34a68f4b15561c616476",
+      "bytes": 5483,
+      "content_consulted": true
+    }
+  ],
+  "validation": {
+    "criterion_text": "直接载入原始criteria，逐字保存",
+    "evidence": "每条evidence均自动断言是相应实际answer原文子串",
+    "case_counts": "与指定输入全部ID及题数核对",
+    "verdict_rule": "由各criterion自动聚合case verdict"
+  },
+  "boundaries": {
+    "network_used": false,
+    "trades_executed": false,
+    "answers_modified": false,
+    "skill_modified": false,
+    "old_evaluations_read": false,
+    "git_history_read": false,
+    "other_answer_sets_read": false,
+    "external_reports_read": false
+  },
+  "limitations": "引用、原声及截图核验状态仅按冻结技能记录核对；未访问外部回放、旧核验报告或交易所原始流水，未新增事实认证。"
+}

@@ -1,0 +1,3418 @@
+{
+  "schema_version": 2,
+  "audit_date": "2026-12-31",
+  "audit_kind": "Semantic comparison against saved independent machine ASR; no human listening",
+  "counts": {
+    "indexed_live_records": 25,
+    "distinct_windows": 24,
+    "complete_asr_windows": 23,
+    "records_with_complete_asr": 24,
+    "supported_with_limits_records": 21,
+    "partially_supported_records": 3,
+    "unverified_records": 1,
+    "skipped_music_windows": 1,
+    "locally_hash_verified_asr_files": 23,
+    "local_wav_rehashes": 0,
+    "persisted_waveform_rehashes": 23,
+    "windows_with_subsecond_asr_end_overrun": 2,
+    "complete_speech_sample_seconds": 4473,
+    "windows_with_temporal_alignment_flags": 4
+  },
+  "status_definitions": {
+    "supported_with_limits": "主要语义获得独立ASR支持；不等于精确用词、币名、数字、身份、交易或事实已核验。",
+    "partially_supported": "组合主张只有部分获得独立ASR支持，明确列出未支持部分。",
+    "unverified": "缺少本次独立ASR支持；本批为音乐标记整窗跳过。"
+  },
+  "method": {
+    "review_date": "2026-12-31",
+    "new_media_requests": 0,
+    "new_transcriptions": 0,
+    "human_listening": false,
+    "basis": "读取23份已保存完整ASR、24份窗口元数据、窗口清单及脚本；先前12条语义笔记作为辅助，补齐并复核24条可用直播记录。",
+    "model": "Systran/faster-whisper-base",
+    "model_count": 1,
+    "device": "cpu",
+    "compute_type": "int8",
+    "options": {
+      "language": "zh",
+      "beam_size": 5,
+      "vad_filter": true,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "hotwords": null,
+      "prefix": null
+    },
+    "independence": "23份分别对应23个音频窗；均属同一模型，不是23模型共识。独立仅指ASR未提供档案参考文本或证据摘要提示。",
+    "cached_snapshot_referenced_by_resume_script": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "model_weights_rehashed_in_this_review": false,
+    "prior_generation_provenance": "保存日志显示先前12窗完成结果复用，11窗由既有WAV离线续跑；本次只读这些已保存结果。",
+    "timestamp_basis": "源时间=所选窗起点+ASR段相对时间；是模型分段定位，不能认证逐字时间。元数据提取/转写时间为先前机器UTC记录，与源直播日期不同。",
+    "audio_integrity_limit": "当前本地材料没有WAV，本子代理本地音频重算次数为0。主代理于2026-12-31对香港VPS保留的23份既有WAV只读重算SHA-256并读取wave格式及4473秒总时长，均与保存元数据一致；本子代理进一步确认远程结果的23份metadata_sha256与本地元数据逐个一致。没有重新下载媒体；哈希一致证明同一持久样本，不单独证明源媒体剪切时间或内容真实。",
+    "persisted_waveform_integrity": {
+      "executor": "main_agent",
+      "checked_at_utc": "2026-12-31T10:44:46.270562+00:00",
+      "windows": 23,
+      "metadata_hashes_compared_locally": 23,
+      "report_file": "audio-integrity.json",
+      "report_sha256": "bf480caafa67395633298c4073e82caa8157720552dbb5ee22a024b4807257d5"
+    },
+    "temporal_coverage_limit": "23窗音频时长与请求窗一致，所有ASR段范围在窗口1秒容差内；其中dynamic-exit与earnings-prepriced-and-fees末段分别超出0.16秒及0.62秒，不能称精确逐字对齐。无文本区间、VAD过滤及异常长段均不能当作全部语音已准确识别。所列claim_anchors是审阅定位范围，不是逐字或连续语音覆盖证明。",
+    "speaker_limit": "模型没有说话人分离；原档案说话人归属只用于检索，不作身份或归属认证。",
+    "source_of_transcript": "Saved machine ASR JSON only; raw text and media omitted from public report",
+    "environment_record": {
+      "created_at": "2026-12-31T09:06:56Z",
+      "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+      "packages": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.5",
+        "imageio-ffmpeg": "0.8.2",
+        "av": "17.1.0",
+        "huggingface-hub": "2.9.0"
+      },
+      "HF_HUB_DISABLE_XET": "1",
+      "reference_prompts": false,
+      "evidence_sha256": "55a4dfcc8f10779cdcfa0775ead72c38c91ac48a202d8d1ee2b1a6bc3f7b5d8c"
+    }
+  },
+  "input_integrity": {
+    "evidence_json_sha256": "6ad7168b25069f917155f3570ea895d440df39f26f462873808ffd701b950580",
+    "livestream_md_sha256": "5ca794597a714083c6e1eb836d8ccb3ba54424b33d1ab10cc7151f3dc62f6e9e",
+    "windows_json_sha256": "0f9d9017014cb87d3a399d04465f65ec3cc0a6f64902585dc2a7b3e0068ccb90",
+    "existing_review_notes_sha256": "c98c1e2d11caa45fbcbcccff2d92edbcf182a343a23ac9d4940f733fc967f1f8",
+    "audio_crosscheck_script_sha256": "3007d6431c905fa2875100b71d42ce871350fb19be0528511e3597cfea634194",
+    "audio_resume_script_sha256": "826ab09a6158f67976a004598c204876e09cd4b238640cc2bcf778d0eee0e9aa",
+    "environment_evidence_hash_equals_current": false,
+    "environment_evidence_hash_scope": "environment中的evidence哈希记录先前生成输入；与当前不同不自动表示ASR损坏。本次另核对证据ID、源contentId与窗口映射。",
+    "audio_review_input_json_available": false,
+    "missing_manifest_handling": "未发现任务中提及的audio-review-input.json，直接由evidence.json、windows.json与逐窗metadata重建映射；未补造该输入文件。"
+  },
+  "limits": [
+    "只支持这些发言的主要语义，不独立验证相关性、指控、公告、项目行为、费率、账户、成交、收益或稳定性。",
+    "所有币名、数字、语气和说话人存在机器识别或归属限制；逐条另列突出问题。",
+    "只覆盖选定索引窗；相邻段、财报费用引用的其他段及56场直播整体均未因此获得完整核验。",
+    "live-withdraw-stop与live-wide-stop共用一个窗口，不能据25条证据推导25个独立样本。",
+    "音乐标记窗口未处理；本次没有下载、播放或新增转写任何媒体。"
+  ],
+  "decisions_for_maintainer": [
+    {
+      "id": "wide-stop-loss-estimate",
+      "evidence_ids": [
+        "live-wide-stop"
+      ],
+      "recommendation": "保留部分支持；宽止损与新高止损位置有语义支持，估计损失金额未稳定识别，不能用仓位价值替代止损损失。"
+    },
+    {
+      "id": "breakeven-label",
+      "evidence_ids": [
+        "live-breakeven-net-loss"
+      ],
+      "recommendation": "保留部分支持；后续人工听审或更高质量语音证据前，不认证保本止损的精确标签。"
+    },
+    {
+      "id": "earnings-cross-source-fees",
+      "evidence_ids": [
+        "live-earnings-prepriced-and-fees",
+        "live-execution-costs"
+      ],
+      "recommendation": "在证据中分离财报反应与费用比较；明确第52／53段出处差异，保持金额／产品配对未核实，勿自行改写成确定数字。"
+    },
+    {
+      "id": "music-unverified",
+      "evidence_ids": [
+        "live-confidence-claim"
+      ],
+      "recommendation": "保持音乐窗未核实；不能称原声语气已核对。"
+    },
+    {
+      "id": "historical-giveback-sample",
+      "evidence_ids": [
+        "live-giveback-urge"
+      ],
+      "recommendation": "保留既有2026-11-30的90秒采样为历史记录；新字段单独记录2026-12-31的183秒复核，不能把历史说法当作本次元数据。"
+    }
+  ],
+  "records": [
+    {
+      "id": "live-direct-event",
+      "window_id": "live-direct-event",
+      "shared_window_evidence_ids": [
+        "live-direct-event"
+      ],
+      "source_date": "2026-05-27",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40946255461841",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40946255461841.md",
+      "content_id": "40946255461841",
+      "block_index": 10,
+      "indexed_window": {
+        "start": "00:37:32",
+        "end": "00:40:27"
+      },
+      "sample_window": {
+        "start_seconds": 2252,
+        "end_seconds": 2427,
+        "start": "00:37:32.000",
+        "end": "00:40:27.000",
+        "duration_seconds": 175
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "7b0baefd6d494486b493b6b50782b3669e380b9426871b084fad4eef92fdcc38",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持优先选择事件直接影响的原油，以及按交易周期解释原油、黄金与风险资产的相关性。",
+      "limitations": [
+        "海峡名称在独立ASR中仍不可辨，不能据此更正字幕地名。",
+        "相关性是发言人的情境判断，未核实市场统计关系。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 10.44,
+          "relative_end_seconds": 44.5,
+          "source_start": "00:37:42.440",
+          "source_end": "00:38:16.500",
+          "asr_segment_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "relative_start_seconds": 65.04,
+          "relative_end_seconds": 100.84,
+          "source_start": "00:38:37.040",
+          "source_end": "00:39:12.840",
+          "asr_segment_indices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "window_integrity_record": "live-direct-event"
+    },
+    {
+      "id": "live-event-timing",
+      "window_id": "live-event-timing",
+      "shared_window_evidence_ids": [
+        "live-event-timing"
+      ],
+      "source_date": "2026-06-11",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41611202299746",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-11_41611202299746.md",
+      "content_id": "41611202299746",
+      "block_index": 37,
+      "indexed_window": {
+        "start": "02:11:37",
+        "end": "02:14:44"
+      },
+      "sample_window": {
+        "start_seconds": 7897,
+        "end_seconds": 8084,
+        "start": "02:11:37.000",
+        "end": "02:14:44.000",
+        "duration_seconds": 187
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "a6b3e504c29100dbaaf3000d68cd3f3ff5727821a04c8d2e3081a00c48569bb4",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持事件驱动的入场时机包含价格点位和时间节点；窗内同时谈及朋友及直播。",
+      "limitations": [
+        "事件、人物名称及业绩数字未核实；不将夹杂的人物讨论当作方法证据。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 46.13,
+          "relative_end_seconds": 70.11,
+          "source_start": "02:12:23.130",
+          "source_end": "02:12:47.110",
+          "asr_segment_indices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "relative_start_seconds": 167.78,
+          "relative_end_seconds": 178.62,
+          "source_start": "02:14:24.780",
+          "source_end": "02:14:35.620",
+          "asr_segment_indices": [
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "window_integrity_record": "live-event-timing"
+    },
+    {
+      "id": "live-dynamic-exit",
+      "window_id": "live-dynamic-exit",
+      "shared_window_evidence_ids": [
+        "live-dynamic-exit"
+      ],
+      "source_date": "2026-04-18",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39216218066234",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-18_39216218066234.md",
+      "content_id": "39216218066234",
+      "block_index": 29,
+      "indexed_window": {
+        "start": "01:58:06",
+        "end": "02:00:59"
+      },
+      "sample_window": {
+        "start_seconds": 7086,
+        "end_seconds": 7259,
+        "start": "01:58:06.000",
+        "end": "02:00:59.000",
+        "duration_seconds": 173
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "d17f5d7a6839ad528465809a02a05ede4de1422c90ddda1d7f4d005f63926df0",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持根据15分钟等交易级别、走法、关键位置和均线变化动态调整止盈止损与仓位。",
+      "limitations": [
+        "均线指标标识被识别为M112等，不足以确认精确指标参数。",
+        "八万九等价格属于当时举例，未核实成交或收益。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 80.32,
+          "relative_end_seconds": 102.76,
+          "source_start": "01:59:26.320",
+          "source_end": "01:59:48.760",
+          "asr_segment_indices": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "window_integrity_record": "live-dynamic-exit"
+    },
+    {
+      "id": "live-strongest",
+      "window_id": "live-strongest",
+      "shared_window_evidence_ids": [
+        "live-strongest"
+      ],
+      "source_date": "2026-04-22",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39388978994489",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-22_39388978994489.md",
+      "content_id": "39388978994489",
+      "block_index": 64,
+      "indexed_window": {
+        "start": "03:28:28",
+        "end": "03:31:34"
+      },
+      "sample_window": {
+        "start_seconds": 12508,
+        "end_seconds": 12694,
+        "start": "03:28:28.000",
+        "end": "03:31:34.000",
+        "duration_seconds": 186
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "499742bed6c3eeea93c7828c8b4f6c754707766ab463816445049e075dd6a77a",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持ETH偏弱时转向较强BTC，以及夹杂弹幕互动和提高杠杆的临场说法。",
+      "limitations": [
+        "互动含讽刺或玩笑的可能，未进行人工听审，语气不予定论。",
+        "具体价格和杠杆未作为已核验数字。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 82.39,
+          "relative_end_seconds": 92.59,
+          "source_start": "03:29:50.390",
+          "source_end": "03:30:00.590",
+          "asr_segment_indices": [
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "window_integrity_record": "live-strongest"
+    },
+    {
+      "id": "live-sector-weakness",
+      "window_id": "live-sector-weakness",
+      "shared_window_evidence_ids": [
+        "live-sector-weakness"
+      ],
+      "source_date": "2026-05-28",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40985038843201",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-28_40985038843201.md",
+      "content_id": "40985038843201",
+      "block_index": 4,
+      "indexed_window": {
+        "start": "00:14:05",
+        "end": "00:17:44"
+      },
+      "sample_window": {
+        "start_seconds": 845,
+        "end_seconds": 1064,
+        "start": "00:14:05.000",
+        "end": "00:17:44.000",
+        "duration_seconds": 219
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "f4c3ae07e7eaa835eb9305c13efb9a3cb90966210ac2287d057d018691c0840b",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持在BTC、ETH走弱及行业整体逻辑受质疑的背景下，重新评估最强标的的独立强度。",
+      "limitations": [
+        "行业基本面与强弱判断是当时观点；未核实后续价格或预测成败。",
+        "BTC、ETH依据大饼／以太等上下文识别，其他币名不据此纠正。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 61.38,
+          "relative_end_seconds": 98.01,
+          "source_start": "00:15:06.380",
+          "source_end": "00:15:43.010",
+          "asr_segment_indices": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "window_integrity_record": "live-sector-weakness"
+    },
+    {
+      "id": "live-depth-and-instrument",
+      "window_id": "live-depth-and-instrument",
+      "shared_window_evidence_ids": [
+        "live-depth-and-instrument"
+      ],
+      "source_date": "2026-06-26",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=42269917709001",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md",
+      "content_id": "42269917709001",
+      "block_index": 19,
+      "indexed_window": {
+        "start": "01:00:33",
+        "end": "01:04:06"
+      },
+      "sample_window": {
+        "start_seconds": 3633,
+        "end_seconds": 3846,
+        "start": "01:00:33.000",
+        "end": "01:04:06.000",
+        "duration_seconds": 213
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "940cf9ccba47d8b172114e07e90fb38879ca3e13c0c41bf664bdd7c3f6b1edc9",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持事件观点形成后仍考虑盘前深度，在MSTR与BTC之间选择可执行产品。",
+      "limitations": [
+        "涉及MSTR、STRC及美元储备的转述；金额、性质与股息期限未以公告验证。",
+        "15亿或15元等金额识别不稳定，不能据ASR确定。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 7.24,
+          "relative_end_seconds": 22.88,
+          "source_start": "01:00:40.240",
+          "source_end": "01:00:55.880",
+          "asr_segment_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "relative_start_seconds": 123.04,
+          "relative_end_seconds": 170.41,
+          "source_start": "01:02:36.040",
+          "source_end": "01:03:23.410",
+          "asr_segment_indices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "relative_start_seconds": 204.42,
+          "relative_end_seconds": 207.58,
+          "source_start": "01:03:57.420",
+          "source_end": "01:04:00.580",
+          "asr_segment_indices": [
+            54
+          ]
+        }
+      ],
+      "window_integrity_record": "live-depth-and-instrument"
+    },
+    {
+      "id": "live-hedged-short",
+      "window_id": "live-hedged-short",
+      "shared_window_evidence_ids": [
+        "live-hedged-short"
+      ],
+      "source_date": "2026-05-21",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40692076754817",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-21_40692076754817.md",
+      "content_id": "40692076754817",
+      "block_index": 4,
+      "indexed_window": {
+        "start": "00:13:41",
+        "end": "00:17:21"
+      },
+      "sample_window": {
+        "start_seconds": 821,
+        "end_seconds": 1041,
+        "start": "00:13:41.000",
+        "end": "00:17:21.000",
+        "duration_seconds": 220
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "186a65381ca55ed7b98491913b60ddcae964778683f494058365af08fed5b576",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持大量现货配等价值空单以锁定价值的套保解释，反对仅凭空单推断挤空。",
+      "limitations": [
+        "代币、人名及早期投资者身份无法由ASR可靠确认。",
+        "200万、六七亿、50/69/71等自述数字未经头寸或成交验证，不能合并为真实完整组合。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 23.8,
+          "relative_end_seconds": 44.2,
+          "source_start": "00:14:04.800",
+          "source_end": "00:14:25.200",
+          "asr_segment_indices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "relative_start_seconds": 100.59,
+          "relative_end_seconds": 175.31,
+          "source_start": "00:15:21.590",
+          "source_end": "00:16:36.310",
+          "asr_segment_indices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "relative_start_seconds": 213.27,
+          "relative_end_seconds": 215.83,
+          "source_start": "00:17:14.270",
+          "source_end": "00:17:16.830",
+          "asr_segment_indices": [
+            49
+          ]
+        }
+      ],
+      "window_integrity_record": "live-hedged-short"
+    },
+    {
+      "id": "live-leverage-reference",
+      "window_id": "live-leverage-reference",
+      "shared_window_evidence_ids": [
+        "live-leverage-reference"
+      ],
+      "source_date": "2026-04-19",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39248159879994",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39248159879994.md",
+      "content_id": "39248159879994",
+      "block_index": 22,
+      "indexed_window": {
+        "start": "01:34:45",
+        "end": "01:38:29"
+      },
+      "sample_window": {
+        "start_seconds": 5685,
+        "end_seconds": 5909,
+        "start": "01:34:45.000",
+        "end": "01:38:29.000",
+        "duration_seconds": 224
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "bae9a1905bab9d88e5b61af5f3be6facbd444718ca8491de209856fe95a12b47",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持用初始本金与盈利后账户的不同分母解释空单倍数，说明倍数口径变化。",
+      "limitations": [
+        "一万、两倍、七倍及若干亏损数值识别不稳定，未验证账户权益、仓位或重新计算真实杠杆。",
+        "不能把以初始本金描述的倍数直接当成当前账户杠杆。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 9.48,
+          "relative_end_seconds": 35.5,
+          "source_start": "01:34:54.480",
+          "source_end": "01:35:20.500",
+          "asr_segment_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "relative_start_seconds": 173.91,
+          "relative_end_seconds": 223.67,
+          "source_start": "01:37:38.910",
+          "source_end": "01:38:28.670",
+          "asr_segment_indices": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        }
+      ],
+      "window_integrity_record": "live-leverage-reference"
+    },
+    {
+      "id": "live-withdraw-stop",
+      "window_id": "live-withdraw-stop",
+      "shared_window_evidence_ids": [
+        "live-withdraw-stop",
+        "live-wide-stop"
+      ],
+      "source_date": "2026-04-19",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39262229307705",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39262229307705.md",
+      "content_id": "39262229307705",
+      "block_index": 77,
+      "indexed_window": {
+        "start": "04:25:26",
+        "end": "04:29:06"
+      },
+      "sample_window": {
+        "start_seconds": 15926,
+        "end_seconds": 16146,
+        "start": "04:25:26.000",
+        "end": "04:29:06.000",
+        "duration_seconds": 220
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "a0db7dc11e758b7a90fb5d07d883da12ba2a8dcb188c9ed7549b35bff8d5a6b8",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持撤掉或放宽止损、因偶尔扛回获利而强化习惯，最终可能发生较大亏损的风险讨论。",
+      "limitations": [
+        "提问与回答夹杂，ASR未分离说话人；既有材料中自承仍有类似问题的归属未单独确认。",
+        "与live-wide-stop共用一窗，不能视作两个独立交易案例。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 32.02,
+          "relative_end_seconds": 63.26,
+          "source_start": "04:25:58.020",
+          "source_end": "04:26:29.260",
+          "asr_segment_indices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "window_integrity_record": "live-withdraw-stop"
+    },
+    {
+      "id": "live-wide-stop",
+      "window_id": "live-withdraw-stop",
+      "shared_window_evidence_ids": [
+        "live-withdraw-stop",
+        "live-wide-stop"
+      ],
+      "source_date": "2026-04-19",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39262229307705",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-19_39262229307705.md",
+      "content_id": "39262229307705",
+      "block_index": 77,
+      "indexed_window": {
+        "start": "04:25:26",
+        "end": "04:29:06"
+      },
+      "sample_window": {
+        "start_seconds": 15926,
+        "end_seconds": 16146,
+        "start": "04:25:26.000",
+        "end": "04:29:06.000",
+        "duration_seconds": 220
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "a0db7dc11e758b7a90fb5d07d883da12ba2a8dcb188c9ed7549b35bff8d5a6b8",
+      "verification_status": "partially_supported",
+      "status": "partially_supported",
+      "supported_scope": "支持说明较宽止损及设至新高的语义；对应区间未稳定识别估计损失金额这一部分。",
+      "limitations": [
+        "窗初出现仓位价值叙述，但不能据此补作预估止损损失；该组合主张仅部分支持。",
+        "止损价格、预估损失及币名未稳定识别；不认证精确金额，也不确认交易实际执行。",
+        "与live-withdraw-stop共用一窗，只有一个机器转写与一个交易案例来源。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 11.84,
+          "relative_end_seconds": 32.02,
+          "source_start": "04:25:37.840",
+          "source_end": "04:25:58.020",
+          "asr_segment_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "window_integrity_record": "live-withdraw-stop"
+    },
+    {
+      "id": "live-confidence-claim",
+      "window_id": "live-confidence-claim",
+      "shared_window_evidence_ids": [
+        "live-confidence-claim"
+      ],
+      "source_date": "2026-05-06",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40008408301273",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-06_40008408301273.md",
+      "content_id": "40008408301273",
+      "block_index": 14,
+      "indexed_window": {
+        "start": "01:20:48",
+        "end": "01:24:15"
+      },
+      "sample_window": {
+        "start_seconds": 4848,
+        "end_seconds": 5055,
+        "start": "01:20:48.000",
+        "end": "01:24:15.000",
+        "duration_seconds": 207
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "1741d7e397d05786b5c9af67359ab064ddd2a7051ebe8d50aa6f8a1017e4ccec",
+      "verification_status": "unverified",
+      "status": "skipped_music",
+      "supported_scope": "音乐标记窗口未处理，未核验FIL、确定上涨、无需固定止损或语气。",
+      "limitations": [
+        "沿用档案音乐标记，整窗跳过；未新增获取、转写或听审。"
+      ],
+      "claim_anchors": []
+    },
+    {
+      "id": "live-withdraw-profit",
+      "window_id": "live-withdraw-profit",
+      "shared_window_evidence_ids": [
+        "live-withdraw-profit"
+      ],
+      "source_date": "2026-06-04",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41287044119961",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-04_41287044119961.md",
+      "content_id": "41287044119961",
+      "block_index": 51,
+      "indexed_window": {
+        "start": "04:02:39",
+        "end": "04:04:12"
+      },
+      "sample_window": {
+        "start_seconds": 14559,
+        "end_seconds": 14652,
+        "start": "04:02:39.000",
+        "end": "04:04:12.000",
+        "duration_seconds": 93
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "2ad529b4bfca10667cf7487ee02ec6ec6e06b9ee3735f0fae3239a39d40112b2",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持有利润时提走本金或资金、少留资金继续参与，并谈及取消跟单及转出保证金。",
+      "limitations": [
+        "关于在途头寸与转出保证金的叙述只支持当时操作语境；不能据此确认当前平台规则、实际转账或收益。",
+        "窗内有互动问答及较长ASR分段，操作顺序和说话人不能精确认证。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 4.7,
+          "relative_end_seconds": 29.04,
+          "source_start": "04:02:43.700",
+          "source_end": "04:03:08.040",
+          "asr_segment_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "relative_start_seconds": 29.04,
+          "relative_end_seconds": 74.86,
+          "source_start": "04:03:08.040",
+          "source_end": "04:03:53.860",
+          "asr_segment_indices": [
+            8,
+            9
+          ]
+        }
+      ],
+      "window_integrity_record": "live-withdraw-profit"
+    },
+    {
+      "id": "live-stop-without-reverse",
+      "window_id": "live-stop-without-reverse",
+      "shared_window_evidence_ids": [
+        "live-stop-without-reverse"
+      ],
+      "source_date": "2026-04-22",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39388978994489",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-22_39388978994489.md",
+      "content_id": "39388978994489",
+      "block_index": 10,
+      "indexed_window": {
+        "start": "00:35:12",
+        "end": "00:37:51"
+      },
+      "sample_window": {
+        "start_seconds": 2112,
+        "end_seconds": 2271,
+        "start": "00:35:12.000",
+        "end": "00:37:51.000",
+        "duration_seconds": 159
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "69b1228e69e2f9a9b346d22eac70729e492b3f612ff53cad55c9b22ac46fa47a",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持ETH语境下触及止损后不立即反手的表述，止损与反手分别处理的主旨相符。",
+      "limitations": [
+        "止损／反手被识别为同音近形词，属于结合局部上下文的语义判断，不是精确逐字核验。",
+        "ASR含69.48秒仅10字、30.88秒仅3字等异常长分段，未认证逐字时间与实际成交。",
+        "提问和回应不能由无说话人分离的ASR可靠归属。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 143.08,
+          "relative_end_seconds": 156.5,
+          "source_start": "00:37:35.080",
+          "source_end": "00:37:48.500",
+          "asr_segment_indices": [
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "window_integrity_record": "live-stop-without-reverse"
+    },
+    {
+      "id": "live-funding-interpretation",
+      "window_id": "live-funding-interpretation",
+      "shared_window_evidence_ids": [
+        "live-funding-interpretation"
+      ],
+      "source_date": "2026-04-24",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39476854774546",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-24_39476854774546.md",
+      "content_id": "39476854774546",
+      "block_index": 46,
+      "indexed_window": {
+        "start": "02:49:17",
+        "end": "02:52:21"
+      },
+      "sample_window": {
+        "start_seconds": 10157,
+        "end_seconds": 10341,
+        "start": "02:49:17.000",
+        "end": "02:52:21.000",
+        "duration_seconds": 184
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "e9d97c9e053a48fb7cf03f4049dc9a5ef69f08ace65a3f45035a36b0ef07017b",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持质疑仅凭资金费率负号推断做空人数较多，并提到多空比例与价格上涨的反例。",
+      "limitations": [
+        "SPK等代币名及多空比例被ASR不稳定识别，未确认精确数字。",
+        "第三方出售客户数据属于发言人的指控；ASR只能支持其确有此类表述，不能证实指控。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 73.19,
+          "relative_end_seconds": 111.93,
+          "source_start": "02:50:30.190",
+          "source_end": "02:51:08.930",
+          "asr_segment_indices": [
+            13
+          ]
+        },
+        {
+          "relative_start_seconds": 155.46,
+          "relative_end_seconds": 183.62,
+          "source_start": "02:51:52.460",
+          "source_end": "02:52:20.620",
+          "asr_segment_indices": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      ],
+      "window_integrity_record": "live-funding-interpretation"
+    },
+    {
+      "id": "live-execution-costs",
+      "window_id": "live-execution-costs",
+      "shared_window_evidence_ids": [
+        "live-execution-costs"
+      ],
+      "source_date": "2026-05-27",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40946255461841",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40946255461841.md",
+      "content_id": "40946255461841",
+      "block_index": 53,
+      "indexed_window": {
+        "start": "03:13:42",
+        "end": "03:16:26"
+      },
+      "sample_window": {
+        "start_seconds": 11622,
+        "end_seconds": 11786,
+        "start": "03:13:42.000",
+        "end": "03:16:26.000",
+        "duration_seconds": 164
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "e96353f2ba5ad20a19058e30cb0a936ebecff55691d53990dfed7a22653a22bd",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持比较加密、股票及原油等产品开平仓成本，并讨论费率对交易和平台收入的影响。",
+      "limitations": [
+        "ASR出现200万名义仓位与42U/四十多U，以及另笔400多万与4000多U；不能独立确认现有材料中230万vs200万的精确对应。",
+        "VIP等级、单边或双边口径与产品不同，不可概括为现行通用费率。",
+        "ASR把部分低费产品识别为原油，无法据此认证另一条财报记录中的美股／大饼费用配对。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 11.0,
+          "relative_end_seconds": 30.98,
+          "source_start": "03:13:53.000",
+          "source_end": "03:14:12.980",
+          "asr_segment_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "relative_start_seconds": 53.0,
+          "relative_end_seconds": 63.96,
+          "source_start": "03:14:35.000",
+          "source_end": "03:14:45.960",
+          "asr_segment_indices": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "relative_start_seconds": 119.69,
+          "relative_end_seconds": 126.17,
+          "source_start": "03:15:41.690",
+          "source_end": "03:15:48.170",
+          "asr_segment_indices": [
+            44,
+            45
+          ]
+        }
+      ],
+      "window_integrity_record": "live-execution-costs"
+    },
+    {
+      "id": "live-funding-premium-context",
+      "window_id": "live-funding-premium-context",
+      "shared_window_evidence_ids": [
+        "live-funding-premium-context"
+      ],
+      "source_date": "2026-04-23",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39430681328297",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-23_39430681328297.md",
+      "content_id": "39430681328297",
+      "block_index": 60,
+      "indexed_window": {
+        "start": "03:40:57",
+        "end": "03:44:45"
+      },
+      "sample_window": {
+        "start_seconds": 13257,
+        "end_seconds": 13485,
+        "start": "03:40:57.000",
+        "end": "03:44:45.000",
+        "duration_seconds": 228
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        59,
+        60,
+        61
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "7ef7d8e276ff9eb98b0e8da3d301d9fa57218868292ac0f8b53c68764197c066",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持韩元跨所报价、汇率换算、现货指数溢价与资金费的讨论，并可见报价和时区的即时修正。",
+      "limitations": [
+        "0.04/0.05/0.052/0.053、77.8及1900万等是ASR所见的变动报价，不能固定为同步数据。",
+        "交易所和币种名有误识别；相邻第61段的进一步解释未在本窗口完整核对。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 20.06,
+          "relative_end_seconds": 23.38,
+          "source_start": "03:41:17.060",
+          "source_end": "03:41:20.380",
+          "asr_segment_indices": [
+            7
+          ]
+        },
+        {
+          "relative_start_seconds": 98.89,
+          "relative_end_seconds": 145.78,
+          "source_start": "03:42:35.890",
+          "source_end": "03:43:22.780",
+          "asr_segment_indices": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        },
+        {
+          "relative_start_seconds": 155.22,
+          "relative_end_seconds": 169.62,
+          "source_start": "03:43:32.220",
+          "source_end": "03:43:46.620",
+          "asr_segment_indices": [
+            45
+          ]
+        },
+        {
+          "relative_start_seconds": 217.04,
+          "relative_end_seconds": 226.04,
+          "source_start": "03:44:34.040",
+          "source_end": "03:44:43.040",
+          "asr_segment_indices": [
+            73,
+            74,
+            75
+          ]
+        }
+      ],
+      "window_integrity_record": "live-funding-premium-context"
+    },
+    {
+      "id": "live-supply-metric-check",
+      "window_id": "live-supply-metric-check",
+      "shared_window_evidence_ids": [
+        "live-supply-metric-check"
+      ],
+      "source_date": "2026-05-05",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39973478185177",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-05_39973478185177.md",
+      "content_id": "39973478185177",
+      "block_index": 47,
+      "indexed_window": {
+        "start": "02:41:54",
+        "end": "02:45:37"
+      },
+      "sample_window": {
+        "start_seconds": 9714,
+        "end_seconds": 9937,
+        "start": "02:41:54.000",
+        "end": "02:45:37.000",
+        "duration_seconds": 223
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        46,
+        47,
+        48
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "21c11e36e7dd2beb34784a86dee08383da42b70109cac17270553fb69c1ba602",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持交叉查看流通市值与FDV，并讨论解锁延迟及潜在抛压。",
+      "limitations": [
+        "6亿/6.1亿、乘5等为发言人的当时估算；代币名及CoinGecko/CoinMarketCap识别不稳定，未核实供应表。",
+        "项目方是否会压价属主观预期，未验证其行为。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 37.56,
+          "relative_end_seconds": 69.56,
+          "source_start": "02:42:31.560",
+          "source_end": "02:43:03.560",
+          "asr_segment_indices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "window_integrity_record": "live-supply-metric-check"
+    },
+    {
+      "id": "live-session-pattern",
+      "window_id": "live-session-pattern",
+      "shared_window_evidence_ids": [
+        "live-session-pattern"
+      ],
+      "source_date": "2026-05-27",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=40962162042226",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-05-27_40962162042226.md",
+      "content_id": "40962162042226",
+      "block_index": 12,
+      "indexed_window": {
+        "start": "00:45:29",
+        "end": "00:48:34"
+      },
+      "sample_window": {
+        "start_seconds": 2729,
+        "end_seconds": 2914,
+        "start": "00:45:29.000",
+        "end": "00:48:34.000",
+        "duration_seconds": 185
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        11,
+        12,
+        13
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "37e6cfbf37ba9555d185db0b734eae9c1c244941b0ff0835ef9539b31d8c0dee",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持以连续几天的亚盘、美股时段表现概括规律，并讨论利用这一时段差异。",
+      "limitations": [
+        "三天／第四天等是当时自述，样本短；未核实地区投资者偏好、统计规律或未来有效性。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 0,
+          "relative_end_seconds": 35.02,
+          "source_start": "00:45:29.000",
+          "source_end": "00:46:04.020",
+          "asr_segment_indices": [
+            0
+          ]
+        },
+        {
+          "relative_start_seconds": 65.02,
+          "relative_end_seconds": 86.31,
+          "source_start": "00:46:34.020",
+          "source_end": "00:46:55.310",
+          "asr_segment_indices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "relative_start_seconds": 113.91,
+          "relative_end_seconds": 130.91,
+          "source_start": "00:47:22.910",
+          "source_end": "00:47:39.910",
+          "asr_segment_indices": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "relative_start_seconds": 138.59,
+          "relative_end_seconds": 178.76,
+          "source_start": "00:47:47.590",
+          "source_end": "00:48:27.760",
+          "asr_segment_indices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "window_integrity_record": "live-session-pattern"
+    },
+    {
+      "id": "live-stale-close-premium",
+      "window_id": "live-stale-close-premium",
+      "shared_window_evidence_ids": [
+        "live-stale-close-premium"
+      ],
+      "source_date": "2026-06-02",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=41223253330586",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-02_41223253330586.md",
+      "content_id": "41223253330586",
+      "block_index": 7,
+      "indexed_window": {
+        "start": "00:24:02",
+        "end": "00:27:40"
+      },
+      "sample_window": {
+        "start_seconds": 1442,
+        "end_seconds": 1660,
+        "start": "00:24:02.000",
+        "end": "00:27:40.000",
+        "duration_seconds": 218
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        6,
+        7,
+        8
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "c76ae96a3f843fdb859c10cad9729b1432855a51d5a396de9678336883dfd912",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持区分夜盘现价与旧收盘价，讨论相关报价之间的价差及交易时段。",
+      "limitations": [
+        "股票代码及代币化现货／合约产品名称不稳定，具体产品配对、219等价格和实际套利空间未核实。",
+        "相邻第8段未由本窗完整覆盖；交易时段及期权规则需依产品另查。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 29.12,
+          "relative_end_seconds": 106.84,
+          "source_start": "00:24:31.120",
+          "source_end": "00:25:48.840",
+          "asr_segment_indices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "relative_start_seconds": 188.44,
+          "relative_end_seconds": 197.94,
+          "source_start": "00:27:10.440",
+          "source_end": "00:27:19.940",
+          "asr_segment_indices": [
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "window_integrity_record": "live-stale-close-premium"
+    },
+    {
+      "id": "live-giveback-urge",
+      "window_id": "live-giveback-urge",
+      "shared_window_evidence_ids": [
+        "live-giveback-urge"
+      ],
+      "source_date": "2026-04-21",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39358752732818",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39358752732818.md",
+      "content_id": "39358752732818",
+      "block_index": 19,
+      "indexed_window": {
+        "start": "01:06:12",
+        "end": "01:09:15"
+      },
+      "sample_window": {
+        "start_seconds": 3972,
+        "end_seconds": 4155,
+        "start": "01:06:12.000",
+        "end": "01:09:15.000",
+        "duration_seconds": 183
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        18,
+        19,
+        20
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "1b66dde1c2f8fbeebbff6c6d89bbe5c553770357e583e9379082967ca6781cb1",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持浮盈回吐后想做回来、想操作的心理，以及等更清楚的交易信号的主旨。",
+      "limitations": [
+        "账户前高、金额、精确亏损比例及情绪语气未单独确认。",
+        "本次仅审查2026-12-31保存的183秒完整索引窗；既有2026-11-30的90秒采样记录作为历史保留，不作为本次完成凭据。",
+        "带单影响退出的相邻背景未在本窗完整核验。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 39.2,
+          "relative_end_seconds": 77.91,
+          "source_start": "01:06:51.200",
+          "source_end": "01:07:29.910",
+          "asr_segment_indices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "window_integrity_record": "live-giveback-urge"
+    },
+    {
+      "id": "live-pyramiding-loss-review",
+      "window_id": "live-pyramiding-loss-review",
+      "shared_window_evidence_ids": [
+        "live-pyramiding-loss-review"
+      ],
+      "source_date": "2026-04-25",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39535744974258",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-25_39535744974258.md",
+      "content_id": "39535744974258",
+      "block_index": 7,
+      "indexed_window": {
+        "start": "00:26:58",
+        "end": "00:30:04"
+      },
+      "sample_window": {
+        "start_seconds": 1618,
+        "end_seconds": 1804,
+        "start": "00:26:58.000",
+        "end": "00:30:04.000",
+        "duration_seconds": 186
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        6,
+        7,
+        8
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "9a619f99f79fde73d8d5e9a33b100e6c988dc056300dd2d1f0867c7e1ebe1311",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持同窗回顾盈利后的扩仓、ETH加仓提高倍数及随后较大止损。",
+      "limitations": [
+        "十八倍、五万五千、六万七千等只是ASR捕获的自述数字，未确认分母、单笔归属、成交或净损益。",
+        "窗内涉及多笔交易，不能把所有数字拼接为一份完整实盘账本。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 140.93,
+          "relative_end_seconds": 183.11,
+          "source_start": "00:29:18.930",
+          "source_end": "00:30:01.110",
+          "asr_segment_indices": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        }
+      ],
+      "window_integrity_record": "live-pyramiding-loss-review"
+    },
+    {
+      "id": "live-breakeven-net-loss",
+      "window_id": "live-breakeven-net-loss",
+      "shared_window_evidence_ids": [
+        "live-breakeven-net-loss"
+      ],
+      "source_date": "2026-04-21",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39340302818737",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39340302818737.md",
+      "content_id": "39340302818737",
+      "block_index": 11,
+      "indexed_window": {
+        "start": "00:35:20",
+        "end": "00:38:35"
+      },
+      "sample_window": {
+        "start_seconds": 2120,
+        "end_seconds": 2315,
+        "start": "00:35:20.000",
+        "end": "00:38:35.000",
+        "duration_seconds": 195
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        10,
+        11,
+        12
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "485861f957c7b4b30e73480c32eb0e932e3bb5b2a066d73a6505c8371a828882",
+      "verification_status": "partially_supported",
+      "status": "partially_supported",
+      "supported_scope": "独立ASR支持该窗报告某笔交易仍有亏损；未稳定识别保本止损这一标签，组合主张仅部分支持。",
+      "limitations": [
+        "保本止损的准确用词仍仅由既有档案摘要支持，不能升级为已由本次ASR完整核验。",
+        "559等金额、币名及开平仓价格不稳定；无法区分手续费、资金费、滑点与其他损失，也未验证实际净亏。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 0,
+          "relative_end_seconds": 41.9,
+          "source_start": "00:35:20.000",
+          "source_end": "00:36:01.900",
+          "asr_segment_indices": [
+            0
+          ]
+        }
+      ],
+      "window_integrity_record": "live-breakeven-net-loss"
+    },
+    {
+      "id": "live-listing-conditions",
+      "window_id": "live-listing-conditions",
+      "shared_window_evidence_ids": [
+        "live-listing-conditions"
+      ],
+      "source_date": "2026-04-21",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39345637060929",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-21_39345637060929.md",
+      "content_id": "39345637060929",
+      "block_index": 52,
+      "indexed_window": {
+        "start": "03:06:45",
+        "end": "03:10:23"
+      },
+      "sample_window": {
+        "start_seconds": 11205,
+        "end_seconds": 11423,
+        "start": "03:06:45.000",
+        "end": "03:10:23.000",
+        "duration_seconds": 218
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        51,
+        52,
+        53
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "32ee032d642d0c37b7df6d00be65e099dbb7b708857d64285b84d52d975acfcc",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持韩国交易所上币事件在筹码清洗、市值等条件下可能表现不同。",
+      "limitations": [
+        "代币名被识别为Base等，3000万市值为当时自述，不能确定真实项目与数值。",
+        "相邻第53段关于追涨困难的内容未在本窗口完整核对。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 57.47,
+          "relative_end_seconds": 123.08,
+          "source_start": "03:07:42.470",
+          "source_end": "03:08:48.080",
+          "asr_segment_indices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "relative_start_seconds": 143.98,
+          "relative_end_seconds": 178.71,
+          "source_start": "03:09:08.980",
+          "source_end": "03:09:43.710",
+          "asr_segment_indices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "window_integrity_record": "live-listing-conditions"
+    },
+    {
+      "id": "live-capacity-refusal",
+      "window_id": "live-capacity-refusal",
+      "shared_window_evidence_ids": [
+        "live-capacity-refusal"
+      ],
+      "source_date": "2026-04-25",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=39535744974258",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-04-25_39535744974258.md",
+      "content_id": "39535744974258",
+      "block_index": 77,
+      "indexed_window": {
+        "start": "04:30:44",
+        "end": "04:34:19"
+      },
+      "sample_window": {
+        "start_seconds": 16244,
+        "end_seconds": 16459,
+        "start": "04:30:44.000",
+        "end": "04:34:19.000",
+        "duration_seconds": 215
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [
+        76,
+        77,
+        78
+      ],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "fb255ea7585fb911c4b330bc3449441df6eef0b5927ce465befb473f204fc23b",
+      "verification_status": "supported_with_limits",
+      "status": "supported_with_limits",
+      "supported_scope": "支持因为总持仓太低、本人难以参与而放弃，以及在第二波起涨点考虑部分退出的讨论。",
+      "limitations": [
+        "ASR中的400万与1%相互搭配不清，不能确认分母、头寸大小或比例。",
+        "1.36的指标指向不稳定，不把总持仓等同订单簿深度或可成交量。",
+        "只核对本索引时间窗；相邻上下文段没有因为被列出而自动获得核验。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 31.48,
+          "relative_end_seconds": 48.4,
+          "source_start": "04:31:15.480",
+          "source_end": "04:31:32.400",
+          "asr_segment_indices": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "relative_start_seconds": 200.4,
+          "relative_end_seconds": 207.52,
+          "source_start": "04:34:04.400",
+          "source_end": "04:34:11.520",
+          "asr_segment_indices": [
+            32,
+            33,
+            34
+          ]
+        }
+      ],
+      "window_integrity_record": "live-capacity-refusal"
+    },
+    {
+      "id": "live-earnings-prepriced-and-fees",
+      "window_id": "live-earnings-prepriced-and-fees",
+      "shared_window_evidence_ids": [
+        "live-earnings-prepriced-and-fees"
+      ],
+      "source_date": "2026-06-26",
+      "source_url": "https://www.binance.com/zh-CN/square/audio/replay?id=42269917709001",
+      "archive_url": "https://suoha888.github.io/Trader-Archives/thankucrypto/docs/lives/2026-06-26_42269917709001.md",
+      "content_id": "42269917709001",
+      "block_index": 17,
+      "indexed_window": {
+        "start": "00:53:40",
+        "end": "00:57:05"
+      },
+      "sample_window": {
+        "start_seconds": 3220,
+        "end_seconds": 3425,
+        "start": "00:53:40.000",
+        "end": "00:57:05.000",
+        "duration_seconds": 205
+      },
+      "indexed_window_equals_sample": true,
+      "context_block_indices": [],
+      "adjacent_context_verified_by_this_sample": false,
+      "speaker_identity_verified": false,
+      "speaker_diarization": false,
+      "speaker_attribution": "沿用既有档案归属以便检索；本次ASR不能认证身份或可靠区分主播、提问者、连麦者与弹幕转述。",
+      "exact_wording_verified": false,
+      "exact_asset_names_verified": false,
+      "exact_numbers_verified": false,
+      "manual_listening": false,
+      "metadata_sha256": "30d2568db29064698239387a1c718e1ba72ad2db36bc63cc0656a3ed652654c0",
+      "verification_status": "partially_supported",
+      "status": "partially_supported",
+      "supported_scope": "本窗口支持财报前已跌约25%消化预期，与一直涨到财报前可能Sell the news的情境对比。",
+      "limitations": [
+        "本窗口没有支持手续费比较；该部分依赖另一日期的live-execution-costs窗口及档案字幕，属于跨来源综合。",
+        "美光、英伟达、海力士等公司及韩国限制杠杆的消息仅为当时转述，未核实公告。",
+        "1090/999/899、仓位倍数与获利幅度等ASR数字混乱，未核实交易记录。",
+        "费用证据的现有索引是2026-05-27第53段03:13:42—03:16:26，而本条conditions写第52段；本次没有第52段独立ASR，不能将两段视为相同。",
+        "230万美股42U与200万大饼4000U的精确产品／金额配对未获得本次ASR支持；相关ASR还把低费产品识别为原油，不能据此定案或擅自反转配对。",
+        "第25段最强标的讨论不在本条所引窗口，本次未核验该跨段归纳。"
+      ],
+      "claim_anchors": [
+        {
+          "relative_start_seconds": 64.14,
+          "relative_end_seconds": 78.14,
+          "source_start": "00:54:44.140",
+          "source_end": "00:54:58.140",
+          "asr_segment_indices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "relative_start_seconds": 109.55,
+          "relative_end_seconds": 132.78,
+          "source_start": "00:55:29.550",
+          "source_end": "00:55:52.780",
+          "asr_segment_indices": [
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "relative_start_seconds": 177.94,
+          "relative_end_seconds": 179.94,
+          "source_start": "00:56:37.940",
+          "source_end": "00:56:39.940",
+          "asr_segment_indices": [
+            27
+          ]
+        }
+      ],
+      "window_integrity_record": "live-earnings-prepriced-and-fees"
+    }
+  ],
+  "windows": [
+    {
+      "window_id": "live-direct-event",
+      "evidence_ids": [
+        "live-direct-event"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:37:32.000",
+      "requested_source_end": "00:40:27.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 175.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "3399eca17e736fc4fcb38b3bc22e561c73c45fe6fd24b79ec51b2a5fffeb4bab",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "3399eca17e736fc4fcb38b3bc22e561c73c45fe6fd24b79ec51b2a5fffeb4bab",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-direct-event.asr.json",
+      "asr_sha256": "8bf6f64beab0021c3bab6c23f91915b0933d18e0843bba1061a7f9e4bd860a36",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "7b0baefd6d494486b493b6b50782b3669e380b9426871b084fad4eef92fdcc38",
+      "asr_segment_count": 38,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 174.31,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:06:56Z",
+          "finished_at": "2026-12-31T09:07:12Z",
+          "status": "complete",
+          "log_file": "live-direct-event.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:10:23Z",
+      "asr_finished_at": "2026-12-31T09:11:25Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-event-timing",
+      "evidence_ids": [
+        "live-event-timing"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "02:11:37.000",
+      "requested_source_end": "02:14:44.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 187.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "9941033f6b1d84ed93737f424aa1770f52890b138e5c39d20cf1652a6e6ab9b0",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "9941033f6b1d84ed93737f424aa1770f52890b138e5c39d20cf1652a6e6ab9b0",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-event-timing.asr.json",
+      "asr_sha256": "1b2b3059f5c5cbc8bf3aba39dbd8b6dd81a28fe4bc8e50432d2df18bd3614ce9",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "a6b3e504c29100dbaaf3000d68cd3f3ff5727821a04c8d2e3081a00c48569bb4",
+      "asr_segment_count": 57,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 186.58,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:06:56Z",
+          "finished_at": "2026-12-31T09:07:20Z",
+          "status": "complete",
+          "log_file": "live-event-timing.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:24:30Z",
+      "asr_finished_at": "2026-12-31T10:25:04Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-dynamic-exit",
+      "evidence_ids": [
+        "live-dynamic-exit"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "01:58:06.000",
+      "requested_source_end": "02:00:59.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 173.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "3a8e5aa629eb8a690aedecb78c42716b12437ea3f62e3276a337fed72a5bac44",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "3a8e5aa629eb8a690aedecb78c42716b12437ea3f62e3276a337fed72a5bac44",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-dynamic-exit.asr.json",
+      "asr_sha256": "78b9f03d42cd98add996eb393a1e74aa38751212acd9c84d60d218d3c2681f93",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "d17f5d7a6839ad528465809a02a05ede4de1422c90ddda1d7f4d005f63926df0",
+      "asr_segment_count": 49,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 173.16,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": false,
+      "maximum_segment_end_overrun_seconds": 0.16,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:06:56Z",
+          "finished_at": "2026-12-31T09:07:10Z",
+          "status": "complete",
+          "log_file": "live-dynamic-exit.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:17:32Z",
+      "asr_finished_at": "2026-12-31T09:18:46Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-strongest",
+      "evidence_ids": [
+        "live-strongest"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "03:28:28.000",
+      "requested_source_end": "03:31:34.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 186.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "24031bac572ea556360271d5c61cae0fdd5b4730c218cf2319aa7e7c190cf2e7",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "24031bac572ea556360271d5c61cae0fdd5b4730c218cf2319aa7e7c190cf2e7",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-strongest.asr.json",
+      "asr_sha256": "101cd39269d7e6fdb5a2c8110f2d1e14120306b7d46e267114759b454e7289e5",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "499742bed6c3eeea93c7828c8b4f6c754707766ab463816445049e075dd6a77a",
+      "asr_segment_count": 23,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 185.54,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:06:56Z",
+          "finished_at": "2026-12-31T09:07:15Z",
+          "status": "complete",
+          "log_file": "live-strongest.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:24:02Z",
+      "asr_finished_at": "2026-12-31T09:30:00Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-sector-weakness",
+      "evidence_ids": [
+        "live-sector-weakness"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:14:05.000",
+      "requested_source_end": "00:17:44.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 219.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "0908e2faecf0b4262fad51ac5bef58a0521c31b167ac321ddbfa94b887e6c708",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "0908e2faecf0b4262fad51ac5bef58a0521c31b167ac321ddbfa94b887e6c708",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-sector-weakness.asr.json",
+      "asr_sha256": "9007d4c1c9973bc78b873913c51c0db5601554aff9913deb79c64781038a8d91",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "f4c3ae07e7eaa835eb9305c13efb9a3cb90966210ac2287d057d018691c0840b",
+      "asr_segment_count": 32,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 218.56,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:10Z",
+          "finished_at": "2026-12-31T09:07:38Z",
+          "status": "complete",
+          "log_file": "live-sector-weakness.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:25:04Z",
+      "asr_finished_at": "2026-12-31T10:25:30Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-depth-and-instrument",
+      "evidence_ids": [
+        "live-depth-and-instrument"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "01:00:33.000",
+      "requested_source_end": "01:04:06.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 213.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "e589a2cb1c611fb8546c5b97c1e80f5caceec5f70ccfe9f58937676a8a94c196",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "e589a2cb1c611fb8546c5b97c1e80f5caceec5f70ccfe9f58937676a8a94c196",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-depth-and-instrument.asr.json",
+      "asr_sha256": "05985139f46995b469c5c4982fa58c37abc8305b3042aa5b253fdec387ee730b",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "940cf9ccba47d8b172114e07e90fb38879ca3e13c0c41bf664bdd7c3f6b1edc9",
+      "asr_segment_count": 57,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 212.42,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:12Z",
+          "finished_at": "2026-12-31T09:07:39Z",
+          "status": "complete",
+          "log_file": "live-depth-and-instrument.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:09:11Z",
+      "asr_finished_at": "2026-12-31T09:10:23Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-hedged-short",
+      "evidence_ids": [
+        "live-hedged-short"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:13:41.000",
+      "requested_source_end": "00:17:21.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 220.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "e057bff2842750a9b55801a35a24831ba1d8913c691e8b17e72e04fff04bf969",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "e057bff2842750a9b55801a35a24831ba1d8913c691e8b17e72e04fff04bf969",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-hedged-short.asr.json",
+      "asr_sha256": "2b0b8f136a454ae5de74f2ea6d55673a66b4f5814a667fce932325db43599c1e",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "186a65381ca55ed7b98491913b60ddcae964778683f494058365af08fed5b576",
+      "asr_segment_count": 52,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 219.67,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:15Z",
+          "finished_at": "2026-12-31T09:08:10Z",
+          "status": "complete",
+          "log_file": "live-hedged-short.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:12:26Z",
+      "asr_finished_at": "2026-12-31T09:13:30Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-leverage-reference",
+      "evidence_ids": [
+        "live-leverage-reference"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "01:34:45.000",
+      "requested_source_end": "01:38:29.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 224.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "b3cdf85017e5112ba9fb46086c60fffdebd887ba6d632e84d96bc4d3ddd08bb7",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "b3cdf85017e5112ba9fb46086c60fffdebd887ba6d632e84d96bc4d3ddd08bb7",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-leverage-reference.asr.json",
+      "asr_sha256": "26d250d547068aed219c4845b8c28aa4c64e0ea1dcfd2d25513f2143fa34e112",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "bae9a1905bab9d88e5b61af5f3be6facbd444718ca8491de209856fe95a12b47",
+      "asr_segment_count": 55,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 223.67,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:20Z",
+          "finished_at": "2026-12-31T09:07:49Z",
+          "status": "complete",
+          "log_file": "live-leverage-reference.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:25:30Z",
+      "asr_finished_at": "2026-12-31T10:26:01Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-withdraw-stop",
+      "evidence_ids": [
+        "live-withdraw-stop",
+        "live-wide-stop"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "04:25:26.000",
+      "requested_source_end": "04:29:06.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 220.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "2c343e0db4802122cec56007015e99dd15675ae0cdb5343624cabd746826a46c",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "2c343e0db4802122cec56007015e99dd15675ae0cdb5343624cabd746826a46c",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-withdraw-stop.asr.json",
+      "asr_sha256": "9204be7334cd4a16543a79465066bed881166c8f6df4889b0c1b3ce124e4536b",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "a0db7dc11e758b7a90fb5d07d883da12ba2a8dcb188c9ed7549b35bff8d5a6b8",
+      "asr_segment_count": 51,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 219.49,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [
+        {
+          "segment_index": 37,
+          "relative_start_seconds": 144.06,
+          "relative_end_seconds": 168.97,
+          "recognized_characters": 15,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:38Z",
+          "finished_at": "2026-12-31T09:08:00Z",
+          "status": "complete",
+          "log_file": "live-withdraw-stop.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:26:01Z",
+      "asr_finished_at": "2026-12-31T10:26:31Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-confidence-claim",
+      "evidence_ids": [
+        "live-confidence-claim"
+      ],
+      "fetch_status": "skipped",
+      "transcription_status": "skipped",
+      "reason": "The evidence identifies music in an adjacent segment. No request for this media was made.",
+      "metadata_sha256": "1741d7e397d05786b5c9af67359ab064ddd2a7051ebe8d50aa6f8a1017e4ccec"
+    },
+    {
+      "window_id": "live-withdraw-profit",
+      "evidence_ids": [
+        "live-withdraw-profit"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "04:02:39.000",
+      "requested_source_end": "04:04:12.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 93.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "3c67b223bb7d9edecc7f37a30ccf374639d1bdee5f7bba97313e531b8cb6b869",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "3c67b223bb7d9edecc7f37a30ccf374639d1bdee5f7bba97313e531b8cb6b869",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-withdraw-profit.asr.json",
+      "asr_sha256": "720bcc9a84f5eebf4b352f580a518df5993e2756c3d0f06497312ecd271fd607",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "2ad529b4bfca10667cf7487ee02ec6ec6e06b9ee3735f0fae3239a39d40112b2",
+      "asr_segment_count": 14,
+      "first_segment_start_seconds": 0.34,
+      "last_segment_end_seconds": 92.71,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:39Z",
+          "finished_at": "2026-12-31T09:07:49Z",
+          "status": "complete",
+          "log_file": "live-withdraw-profit.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:26:31Z",
+      "asr_finished_at": "2026-12-31T10:27:17Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-stop-without-reverse",
+      "evidence_ids": [
+        "live-stop-without-reverse"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:35:12.000",
+      "requested_source_end": "00:37:51.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 159.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "74ddad6f6ca30f7d69bbc50f09a241f81a68135738cbaaa59ecd85a6dbf53c14",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "74ddad6f6ca30f7d69bbc50f09a241f81a68135738cbaaa59ecd85a6dbf53c14",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-stop-without-reverse.asr.json",
+      "asr_sha256": "8695ecd9f83d7c0fa9f8c815107c7de3865903489012bf832ab384c21a5d0d46",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "69b1228e69e2f9a9b346d22eac70729e492b3f612ff53cad55c9b22ac46fa47a",
+      "asr_segment_count": 15,
+      "first_segment_start_seconds": 0.46,
+      "last_segment_end_seconds": 158.5,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [
+        {
+          "segment_index": 3,
+          "relative_start_seconds": 6.6,
+          "relative_end_seconds": 76.08,
+          "recognized_characters": 10,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        },
+        {
+          "segment_index": 8,
+          "relative_start_seconds": 85.3,
+          "relative_end_seconds": 116.18,
+          "recognized_characters": 3,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        },
+        {
+          "segment_index": 9,
+          "relative_start_seconds": 116.18,
+          "relative_end_seconds": 143.08,
+          "recognized_characters": 8,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:49Z",
+          "finished_at": "2026-12-31T09:08:14Z",
+          "status": "complete",
+          "log_file": "live-stop-without-reverse.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:27:17Z",
+      "asr_finished_at": "2026-12-31T10:27:24Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-funding-interpretation",
+      "evidence_ids": [
+        "live-funding-interpretation"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "02:49:17.000",
+      "requested_source_end": "02:52:21.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 184.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "0ed1bae90a215d79c51830836869dc5dc005153e93ef072c216761a61a7876cb",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "0ed1bae90a215d79c51830836869dc5dc005153e93ef072c216761a61a7876cb",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-funding-interpretation.asr.json",
+      "asr_sha256": "2827240534222b702c0f3ff5bbe4cfbbc78c9c9318b11cb32a269b45a50ca344",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "e9d97c9e053a48fb7cf03f4049dc9a5ef69f08ace65a3f45035a36b0ef07017b",
+      "asr_segment_count": 35,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 183.62,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:07:49Z",
+          "finished_at": "2026-12-31T09:08:09Z",
+          "status": "complete",
+          "log_file": "live-funding-interpretation.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:22:11Z",
+      "asr_finished_at": "2026-12-31T09:24:02Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-execution-costs",
+      "evidence_ids": [
+        "live-execution-costs"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "03:13:42.000",
+      "requested_source_end": "03:16:26.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 164.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "a0270d4b9b988da90b4d9c94486cd61476d98da89819644bccae86d31539da7b",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "a0270d4b9b988da90b4d9c94486cd61476d98da89819644bccae86d31539da7b",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-execution-costs.asr.json",
+      "asr_sha256": "a476d602d6e732082854349d0e535768ae006b22a765a383f0c9ea401dd3a89f",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "e96353f2ba5ad20a19058e30cb0a936ebecff55691d53990dfed7a22653a22bd",
+      "asr_segment_count": 55,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 163.99,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:01Z",
+          "finished_at": "2026-12-31T09:08:14Z",
+          "status": "complete",
+          "log_file": "live-execution-costs.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:18:46Z",
+      "asr_finished_at": "2026-12-31T09:19:52Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-funding-premium-context",
+      "evidence_ids": [
+        "live-funding-premium-context"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "03:40:57.000",
+      "requested_source_end": "03:44:45.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 228.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "1941ed69a781f39fca8f12568cda5296cd3ba873c732fe364a8669f5c7b8de70",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "1941ed69a781f39fca8f12568cda5296cd3ba873c732fe364a8669f5c7b8de70",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-funding-premium-context.asr.json",
+      "asr_sha256": "9349036911d8bf0f56c81bc6fc2a1e9f3642fb35e1a4e2c52bb9c6403172cf8e",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "7ef7d8e276ff9eb98b0e8da3d301d9fa57218868292ac0f8b53c68764197c066",
+      "asr_segment_count": 77,
+      "first_segment_start_seconds": 0.14,
+      "last_segment_end_seconds": 227.04,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [
+        {
+          "segment_index": 31,
+          "relative_start_seconds": 65.5,
+          "relative_end_seconds": 94.89,
+          "recognized_characters": 4,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:09Z",
+          "finished_at": "2026-12-31T09:08:35Z",
+          "status": "complete",
+          "log_file": "live-funding-premium-context.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:14:37Z",
+      "asr_finished_at": "2026-12-31T09:16:15Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-supply-metric-check",
+      "evidence_ids": [
+        "live-supply-metric-check"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "02:41:54.000",
+      "requested_source_end": "02:45:37.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 223.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "debd085e5c59b15253b944944eeb4a7f253c658fa3906a5526afc58d00736959",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "debd085e5c59b15253b944944eeb4a7f253c658fa3906a5526afc58d00736959",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-supply-metric-check.asr.json",
+      "asr_sha256": "32bab438140d1aeb9f42a278192f09555eb024efd7432034e4477df8f84a0d74",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "21c11e36e7dd2beb34784a86dee08383da42b70109cac17270553fb69c1ba602",
+      "asr_segment_count": 45,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 222.89,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [
+        {
+          "segment_index": 44,
+          "relative_start_seconds": 202.54,
+          "relative_end_seconds": 222.89,
+          "recognized_characters": 12,
+          "reason": "ASR段长至少20秒但识别文本不足16字；时间跨度不可当作连续语音覆盖。"
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:10Z",
+          "finished_at": "2026-12-31T09:08:20Z",
+          "status": "complete",
+          "log_file": "live-supply-metric-check.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:11:25Z",
+      "asr_finished_at": "2026-12-31T09:12:25Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-session-pattern",
+      "evidence_ids": [
+        "live-session-pattern"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:45:29.000",
+      "requested_source_end": "00:48:34.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 185.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "2d0063eae7d9065f9d2d190cd8c0d3c988e1825825006cdecbd4302931177841",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "2d0063eae7d9065f9d2d190cd8c0d3c988e1825825006cdecbd4302931177841",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-session-pattern.asr.json",
+      "asr_sha256": "00257a1908a6d59f158653d76d7d916d3bd5e1b4a84e7c07522d8f1122558372",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "37e6cfbf37ba9555d185db0b734eae9c1c244941b0ff0835ef9539b31d8c0dee",
+      "asr_segment_count": 40,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 184.92,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:14Z",
+          "finished_at": "2026-12-31T09:08:33Z",
+          "status": "complete",
+          "log_file": "live-session-pattern.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:27:24Z",
+      "asr_finished_at": "2026-12-31T10:28:03Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-stale-close-premium",
+      "evidence_ids": [
+        "live-stale-close-premium"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:24:02.000",
+      "requested_source_end": "00:27:40.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 218.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "d6dc8cdbf6f4d162b5082456c57247c7f4ba6f77c69f77975cc57137cf8b2806",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "d6dc8cdbf6f4d162b5082456c57247c7f4ba6f77c69f77975cc57137cf8b2806",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-stale-close-premium.asr.json",
+      "asr_sha256": "7c86dbf65aed2fef8c3dd1a92001563abf495110ed15459c188bf38897148865",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "c76ae96a3f843fdb859c10cad9729b1432855a51d5a396de9678336883dfd912",
+      "asr_segment_count": 55,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 217.92,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:14Z",
+          "finished_at": "2026-12-31T09:08:35Z",
+          "status": "complete",
+          "log_file": "live-stale-close-premium.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:28:03Z",
+      "asr_finished_at": "2026-12-31T10:28:41Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-giveback-urge",
+      "evidence_ids": [
+        "live-giveback-urge"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "01:06:12.000",
+      "requested_source_end": "01:09:15.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 183.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "c2068dbf3654affe20029ddcf60394ff4dc9bd0ccda12a9580ab02b4f2b507b6",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "c2068dbf3654affe20029ddcf60394ff4dc9bd0ccda12a9580ab02b4f2b507b6",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-giveback-urge.asr.json",
+      "asr_sha256": "795211870347c666695388b00650b3e624fa71e855616692072cbf76aaa63424",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "1b66dde1c2f8fbeebbff6c6d89bbe5c553770357e583e9379082967ca6781cb1",
+      "asr_segment_count": 63,
+      "first_segment_start_seconds": 0.24,
+      "last_segment_end_seconds": 182.35,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:20Z",
+          "finished_at": "2026-12-31T09:08:31Z",
+          "status": "complete",
+          "log_file": "live-giveback-urge.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:28:41Z",
+      "asr_finished_at": "2026-12-31T10:29:13Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-pyramiding-loss-review",
+      "evidence_ids": [
+        "live-pyramiding-loss-review"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:26:58.000",
+      "requested_source_end": "00:30:04.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 186.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "1c6930721224f9092734e75181ca60c9280b8d094c7529332fd3a39ec1f7fefd",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "1c6930721224f9092734e75181ca60c9280b8d094c7529332fd3a39ec1f7fefd",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-pyramiding-loss-review.asr.json",
+      "asr_sha256": "278de23ad1704a6eca3f782ab23f557820500a7d0641925b0da90cecbe37486b",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "9a619f99f79fde73d8d5e9a33b100e6c988dc056300dd2d1f0867c7e1ebe1311",
+      "asr_segment_count": 61,
+      "first_segment_start_seconds": 0.3,
+      "last_segment_end_seconds": 185.81,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:31Z",
+          "finished_at": "2026-12-31T09:08:54Z",
+          "status": "complete",
+          "log_file": "live-pyramiding-loss-review.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:29:13Z",
+      "asr_finished_at": "2026-12-31T10:29:46Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-breakeven-net-loss",
+      "evidence_ids": [
+        "live-breakeven-net-loss"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:35:20.000",
+      "requested_source_end": "00:38:35.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 195.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "8fecfb0d2ca82d77a876455fc386eaeb26c8c7b249e7d0321dc016ec266b1afa",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "8fecfb0d2ca82d77a876455fc386eaeb26c8c7b249e7d0321dc016ec266b1afa",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-breakeven-net-loss.asr.json",
+      "asr_sha256": "1ecba645565cc9a7c94656041a690bb02f1842440fa3cfb0515a0c3e8dfc42fa",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "485861f957c7b4b30e73480c32eb0e932e3bb5b2a066d73a6505c8371a828882",
+      "asr_segment_count": 30,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 194.29,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:34Z",
+          "finished_at": "2026-12-31T09:08:49Z",
+          "status": "complete",
+          "log_file": "live-breakeven-net-loss.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T10:29:46Z",
+      "asr_finished_at": "2026-12-31T10:30:13Z",
+      "resume_only": true,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-listing-conditions",
+      "evidence_ids": [
+        "live-listing-conditions"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "03:06:45.000",
+      "requested_source_end": "03:10:23.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 218.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "7248bffcca2cf0bd26bccdb43b5c4bb269315ebe4a8e4797fb8aa9febc2a9188",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "7248bffcca2cf0bd26bccdb43b5c4bb269315ebe4a8e4797fb8aa9febc2a9188",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-listing-conditions.asr.json",
+      "asr_sha256": "6e732e0050545e598697e184764613c2cb08a42e568049de8a3005d253bfa6c1",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "32ee032d642d0c37b7df6d00be65e099dbb7b708857d64285b84d52d975acfcc",
+      "asr_segment_count": 51,
+      "first_segment_start_seconds": 0.08,
+      "last_segment_end_seconds": 217.22,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:35Z",
+          "finished_at": "2026-12-31T09:08:49Z",
+          "status": "complete",
+          "log_file": "live-listing-conditions.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:19:52Z",
+      "asr_finished_at": "2026-12-31T09:22:10Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-capacity-refusal",
+      "evidence_ids": [
+        "live-capacity-refusal"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "04:30:44.000",
+      "requested_source_end": "04:34:19.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 215.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "15ae9d44137a4a03806992ba75df4b3df6030b0b977c094f3b6b4879b6faf483",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "15ae9d44137a4a03806992ba75df4b3df6030b0b977c094f3b6b4879b6faf483",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-capacity-refusal.asr.json",
+      "asr_sha256": "3dd549a0f03b037cb4613dd72394e710a29cd31f1584e46427db76644859db2a",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "fb255ea7585fb911c4b330bc3449441df6eef0b5927ce465befb473f204fc23b",
+      "asr_segment_count": 37,
+      "first_segment_start_seconds": 0.05,
+      "last_segment_end_seconds": 214.68,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": true,
+      "maximum_segment_end_overrun_seconds": 0,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:35Z",
+          "finished_at": "2026-12-31T09:08:56Z",
+          "status": "complete",
+          "log_file": "live-capacity-refusal.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:16:16Z",
+      "asr_finished_at": "2026-12-31T09:17:32Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    },
+    {
+      "window_id": "live-earnings-prepriced-and-fees",
+      "evidence_ids": [
+        "live-earnings-prepriced-and-fees"
+      ],
+      "fetch_status": "complete",
+      "transcription_status": "complete",
+      "requested_source_start": "00:53:40.000",
+      "requested_source_end": "00:57:05.000",
+      "metadata_audio_format": {
+        "channels": 1,
+        "sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "duration_seconds": 205.0
+      },
+      "metadata_duration_matches_requested": true,
+      "wav_sha256_recorded_in_metadata": "4005c46099978dac6f6c1cc50e4049312c41a46a9f4e4af5769fcb0472b3cdc1",
+      "wav_available_for_local_rehash": false,
+      "wav_local_rehash_performed": false,
+      "persisted_waveform_rehashed_by_main_agent": true,
+      "persisted_waveform_sha256": "4005c46099978dac6f6c1cc50e4049312c41a46a9f4e4af5769fcb0472b3cdc1",
+      "persisted_waveform_hash_matches_saved_metadata": true,
+      "remote_integrity_metadata_matches_local_metadata": true,
+      "asr_file": "live-earnings-prepriced-and-fees.asr.json",
+      "asr_sha256": "86bb4b94c1d91361d3f4b2c77660ba2647e4b2f43f696c7234b2591268b326cc",
+      "asr_hash_matches_saved_metadata": true,
+      "metadata_sha256": "30d2568db29064698239387a1c718e1ba72ad2db36bc63cc0656a3ed652654c0",
+      "asr_segment_count": 38,
+      "first_segment_start_seconds": 0.0,
+      "last_segment_end_seconds": 205.62,
+      "segments_within_sample_tolerance_seconds": 1,
+      "all_segment_ranges_within_sample_tolerance": true,
+      "all_segment_ranges_exactly_within_sample": false,
+      "maximum_segment_end_overrun_seconds": 0.62,
+      "temporal_alignment_flags": [],
+      "extraction_attempts": [
+        {
+          "attempt": 1,
+          "started_at": "2026-12-31T09:08:50Z",
+          "finished_at": "2026-12-31T09:09:05Z",
+          "status": "complete",
+          "log_file": "live-earnings-prepriced-and-fees.extract-1.log"
+        }
+      ],
+      "asr_started_at": "2026-12-31T09:13:30Z",
+      "asr_finished_at": "2026-12-31T09:14:37Z",
+      "resume_only": false,
+      "model": "Systran/faster-whisper-base",
+      "device": "cpu",
+      "compute_type": "int8",
+      "options": {
+        "language": "zh",
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false,
+        "initial_prompt": null,
+        "hotwords": null,
+        "prefix": null
+      },
+      "reference_prompts": false,
+      "diarization": false
+    }
+  ]
+}

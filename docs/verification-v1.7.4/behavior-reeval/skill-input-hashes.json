@@ -1,0 +1,67 @@
+[
+  {
+    "path": "agents/openai.yaml",
+    "bytes": 317,
+    "sha256": "bd7fd034e981707daf48d4f686fd770d0358f63ab6e1532691159a1b65b337e6"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1063,
+    "sha256": "ff4fb6c96f91a6a98245eda0a0334f91423cb86af20c1e837551b74bea50c5f9"
+  },
+  {
+    "path": "NOTICE.md",
+    "bytes": 974,
+    "sha256": "d06e6a3203ff37f39443b1734bd055f9c224b87ef5b1ac9e7970839f94e4fc80"
+  },
+  {
+    "path": "references/additional-methods.md",
+    "bytes": 12145,
+    "sha256": "0cf6f2d678adc679ae8df2642dc089053a7b5e5de59bafd54e9c51197bfb7eae"
+  },
+  {
+    "path": "references/december-cases.md",
+    "bytes": 7427,
+    "sha256": "d88ab89c072e6820948aff4195813c4f763591a3a21d25b30563a954c27ad585"
+  },
+  {
+    "path": "references/evidence.json",
+    "bytes": 185682,
+    "sha256": "3ded925cd2f4222baebcf1b364c0d38597d9dbd10a797e9c4dc0faa9907fe6ca"
+  },
+  {
+    "path": "references/evidence.md",
+    "bytes": 213585,
+    "sha256": "89a92f05ace90832c0e5c20bca0a5ac53c9d8f523c3c4877edaecb4c2616b8d5"
+  },
+  {
+    "path": "references/livestream.md",
+    "bytes": 2856,
+    "sha256": "8dd4f909655690935db718ba5a95f16d66781d1caaac3569e70349827fa09d8f"
+  },
+  {
+    "path": "references/method.md",
+    "bytes": 13632,
+    "sha256": "f0e5468b850f42c8ee5213455b8da41a2fefff37eb7853767296862fd20d7139"
+  },
+  {
+    "path": "references/sources.md",
+    "bytes": 8961,
+    "sha256": "2d6a31b28664c4e84c782274d8f53baeaccb0058b170fbb85ea3021bdece7b84"
+  },
+  {
+    "path": "scripts/build_evidence.py",
+    "bytes": 10641,
+    "sha256": "19c165624844451973fa6dc691a5894e9381ff9b624b1b6a7ab55caf7b5a1292"
+  },
+  {
+    "path": "scripts/search_archive.py",
+    "bytes": 18040,
+    "sha256": "409fa383882994f889f49e1be0ac65aadb449f39edc7860458cb41d57968061d"
+  },
+  {
+    "path": "SKILL.md",
+    "bytes": 30895,
+    "sha256": "a97f55136b4361c11d47f996b2914b27c020052bdbb80c3331d3652e63ce6536"
+  }
+]

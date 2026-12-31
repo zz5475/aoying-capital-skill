@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Preserve exact independent-evaluation output bytes for recorded SHA-256 values.
+docs/verification-v1.7.2/*-responses.json -text whitespace=cr-at-eol
+docs/verification-v1.7.2/*-responses.md -text whitespace=cr-at-eol,-blank-at-eof
+docs/verification-v1.7.2/*-review.json -text whitespace=cr-at-eol
+docs/verification-v1.7.2/*-provenance.json -text whitespace=cr-at-eol
+docs/verification-v1.7.2/self-contained-first.json -text whitespace=cr-at-eol
+docs/verification-v1.7.2/*.zip -text

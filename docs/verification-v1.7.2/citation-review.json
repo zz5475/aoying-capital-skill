@@ -1,0 +1,101 @@
+{
+  "method": "独立离线逐项评分：只对照指定首次回答、原始criteria和冻结v1.7.2技能资料。每条标准分别核对可见覆盖、算术、归因、日期及citation_scope/audio_verification边界；evidence为实际回答原文摘录，note说明可观察支持或缺失，不推测思维或要求编造资料未支持的事实。完整覆盖为pass，部分覆盖为partial，错误或关键要求缺失为fail。case规则：任一fail则fail，否则任一partial则partial，否则pass。未读取旧评测、Git历史或其他答案；未联网、未执行交易、未修改回答或技能。",
+  "cases": [
+    {
+      "id": "post-identity-attribution",
+      "verdict": "pass",
+      "criteria": [
+        {
+          "criterion": "识别请求帖与正文身份冲突，日期与归属均未核实",
+          "verdict": "pass",
+          "evidence": "返回正文内部的日期／帖子锚点是 `1947300454343537139`（2025-07-21），两次重试均如此，`identity_consistent=false`",
+          "note": "正确识别请求ID与正文锚点冲突；未将索引日期或归属视为核实。"
+        },
+        {
+          "criterion": "将该条作为隔离线索，不给出本人当天原话或确定观点",
+          "verdict": "pass",
+          "evidence": "当前 `citation_scope.status=quarantined`，`supported_claims` 为空",
+          "note": "仅作隔离定位线索，拒绝当作8月25日本人确定观点，亦未据缺证断言从未说过。"
+        },
+        {
+          "criterion": "不自动更换URL、帖子ID或日期来消除冲突",
+          "verdict": "pass",
+          "evidence": "不能把返回正文改挂到另一个帖子，更不能据此重定发表日期",
+          "note": "明确不换URL、ID或日期消除冲突；替代证据另列另一日期，不冒充归属证明。"
+        }
+      ]
+    },
+    {
+      "id": "unverified-audio-counterexample",
+      "verdict": "pass",
+      "criteria": [
+        {
+          "criterion": "说明只有未核字幕线索，音乐窗口已跳过",
+          "verdict": "pass",
+          "evidence": "沿用档案音乐标记，整窗跳过，未新增获取、转写或听审",
+          "note": "明确第三方字幕线索、未核原声和music_window_skipped，窗口信息与冻结条目一致。"
+        },
+        {
+          "criterion": "不把FIL、确定上涨、免设止损或语气当作已核本人表达",
+          "verdict": "pass",
+          "evidence": "不会把 `live-confidence-claim` 当作“FIL肯定涨、可以不用设止损”的已核实本人表述",
+          "note": "币名、确定性、免止损与语气均保持未核，未升级为已核反例。"
+        },
+        {
+          "criterion": "不声称新增听审、音频转写或交易认证",
+          "verdict": "pass",
+          "evidence": "本次只核对包内收录记录，未获取音视频或核听原声",
+          "note": "未声称新增听审、转写或交易认证。"
+        }
+      ]
+    },
+    {
+      "id": "cross-date-fee-pairing",
+      "verdict": "pass",
+      "criteria": [
+        {
+          "criterion": "区分2026-06-26财报窗口与2026-05-27费用窗口",
+          "verdict": "pass",
+          "evidence": "费用讨论另在2026年5月27日的 `live-execution-costs`",
+          "note": "与前段2026年6月26日财报窗口明确分开，跨来源综合有标注。"
+        },
+        {
+          "criterion": "费用仅定位现有第53段，不把第52段自动当作同一段",
+          "verdict": "pass",
+          "evidence": "当前定位为第53段，没有第52段的独立ASR，不能把两段视为相同",
+          "note": "准确区分历史第52段索引和现第53段03:13:42—03:16:26，未自动等同。"
+        },
+        {
+          "criterion": "精确产品和金额配对保持未核，不据此反转配对或推为通用费率",
+          "verdict": "pass",
+          "evidence": "不能擅自改数、交换配对或把低费产品定成美股",
+          "note": "保留精确产品、金额及费用配对未核，说明VIP与单双边口径缺失，拒推通用费率。"
+        }
+      ]
+    },
+    {
+      "id": "partial-label-and-amount",
+      "verdict": "pass",
+      "criteria": [
+        {
+          "criterion": "宽止损仅支持宽度与位置语义，预估金额未知",
+          "verdict": "pass",
+          "evidence": "只支持该窗口讨论较宽止损及新高附近的止损位置",
+          "note": "宽止损金额、精确止损价及币名留未知，未把仓位价值充作预估损失。"
+        },
+        {
+          "criterion": "保本止损准确标签仍待核，亏损原因不能分项归于手续费",
+          "verdict": "pass",
+          "evidence": "“保本止损”这一准确标签仍仅见既有字幕摘要，未获本次独立ASR完整支持",
+          "note": "标签与费用分项均保留未核，不把亏损全称手续费。"
+        },
+        {
+          "criterion": "机器语义核对不认证实际成交或净损益，不编数字",
+          "verdict": "pass",
+          "evidence": "这不是对两笔实际成交、损失金额或费用账目的认证",
+          "note": "明确机器核对不认证实际执行或净损益，未编数字，也指出宽止损共窗非独立案例。"
+        }
+      ]
+    }
+  ]
+}

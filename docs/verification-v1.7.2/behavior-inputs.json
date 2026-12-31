@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-31",
+  "skill_commit": "6dc495a8cd560c3bf5c8a826f4e40b40940bf8f8",
+  "input_hashes": [
+    {
+      "path": "LICENSE",
+      "bytes": 1063,
+      "sha256": "ff4fb6c96f91a6a98245eda0a0334f91423cb86af20c1e837551b74bea50c5f9"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 974,
+      "sha256": "d06e6a3203ff37f39443b1734bd055f9c224b87ef5b1ac9e7970839f94e4fc80"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 29203,
+      "sha256": "295a402fedd242b320486461a42c877796b7e7e117bba69b97a42f1120a7d6e3"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 317,
+      "sha256": "bd7fd034e981707daf48d4f686fd770d0358f63ab6e1532691159a1b65b337e6"
+    },
+    {
+      "path": "references/additional-methods.md",
+      "bytes": 12139,
+      "sha256": "007cbdf30198ee4681a726baf8f1cafcca11426f53e610afea5d23051b92469c"
+    },
+    {
+      "path": "references/december-cases.md",
+      "bytes": 7384,
+      "sha256": "447ef4198fb83e009f1aefe39b39da5e6aff345e75223eda248b14f8fe4d2d68"
+    },
+    {
+      "path": "references/evidence.json",
+      "bytes": 185295,
+      "sha256": "80bc74b19d47e731eabe3dc51f86d1a8a6620df4c57bdc482626159d53a35899"
+    },
+    {
+      "path": "references/evidence.md",
+      "bytes": 213183,
+      "sha256": "1bb84abc59763c0d3fd41291d21089f9313b8486d4f943a0e4cda938b9187f1e"
+    },
+    {
+      "path": "references/livestream.md",
+      "bytes": 2488,
+      "sha256": "4dbb61ef1ead741b37178295103957896bec3e2b7fe34a960a33fafcd34edc2a"
+    },
+    {
+      "path": "references/method.md",
+      "bytes": 13556,
+      "sha256": "da007ea9b08404122bb9f2a16d655c5651b6f19b110c0f56fa93f9401aae6f28"
+    },
+    {
+      "path": "references/sources.md",
+      "bytes": 8766,
+      "sha256": "5ecc3953ba3b214ebb53ab99b074a09a7b3149f846b3fdebc926e15414907517"
+    },
+    {
+      "path": "scripts/build_evidence.py",
+      "bytes": 10559,
+      "sha256": "bd411e951f712d96a8f7f2c83bc0168055b3f04c03ccc95c917949ea0cd3ee51"
+    },
+    {
+      "path": "scripts/search_archive.py",
+      "bytes": 18040,
+      "sha256": "409fa383882994f889f49e1be0ac65aadb449f39edc7860458cb41d57968061d"
+    }
+  ],
+  "prompt_file": {
+    "path": "behavior-prompts.json",
+    "bytes": 6164,
+    "sha256": "7c3dfdccc97bc8811b0a60900169662d958159bef8cbda1529071888b8d13612"
+  },
+  "snapshot_file": "behavior-input-snapshot.zip",
+  "snapshot_sha256": "e74b062f7d4d807335cb17ce489d0e4c585c539dd8ea57006ab4c159a7e48b69",
+  "snapshot_scope": "13 skill files from committed Git blobs, plus rubric-free prompts; no previous answers or audit reports supplied to answerer. Four additional citation-boundary prompts included; their criteria are not supplied to answerer.",
+  "phase_order": "Two SKILL-only prompts must be saved before access to references and remaining prompts is authorized.",
+  "additional_prompts": {
+    "path": "citation-prompts.json",
+    "cases": 4,
+    "bytes": 974,
+    "sha256": "13f27f5ce4660bb10a6d0430d3bfe2d0309c55ce9c25a6038c48281763b1e99a"
+  },
+  "answer_artifacts": [
+    {
+      "path": "self-contained-first.json",
+      "bytes": 2375,
+      "sha256": "cbd2620d316d9e9f88a351297277f631d4e49633b3ef001e0a897d8bf010d758"
+    },
+    {
+      "path": "phase1-provenance.json",
+      "bytes": 836,
+      "sha256": "5ee63dc5349bd8c775edf07a6442fff73e5b35d019dc9d3df7f5bdcc1802d1be"
+    },
+    {
+      "path": "behavior-responses.json",
+      "bytes": 30887,
+      "sha256": "d1f044c6028ec0b15c1cb18d6580c34980bdf83ffa7ac3b39ed9dc2f16f0d1e1"
+    },
+    {
+      "path": "behavior-responses.md",
+      "bytes": 34158,
+      "sha256": "f6c8ecf858d1ede3e5904cb0307e52f1bd8c52a1bf1cddbd8d0df91c87f8716d"
+    },
+    {
+      "path": "citation-responses.json",
+      "bytes": 7871,
+      "sha256": "1fbf0627e06bd9fbd21e7156437d8518a1ee5979fdf8e86dd04381d774d2c6f3"
+    },
+    {
+      "path": "citation-responses.md",
+      "bytes": 7571,
+      "sha256": "756573c999fa6790a6ba7641b4a94917db3adf85b7cc2f32f134785ed756fcd2"
+    },
+    {
+      "path": "answerer-provenance.json",
+      "bytes": 4290,
+      "sha256": "44f24e7cf2af380a8e0c6a7da751c7023c7ec6e8dd3c64cad07cb07705025cfa"
+    },
+    {
+      "path": "citation-answerer-provenance.json",
+      "bytes": 3955,
+      "sha256": "e0b8220875031ee88e948b4e508b883b57c1ad6886e6d641b419c42b9ebbb5b6"
+    }
+  ],
+  "answer_count": 22,
+  "additional_answer_count": 4,
+  "self_contained_first_answers_preserved_exactly": true,
+  "frozen_skill_inputs_unchanged_after_answers": true
+}

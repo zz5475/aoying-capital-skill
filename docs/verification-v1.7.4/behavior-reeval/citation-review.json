@@ -1,0 +1,88 @@
+{
+  "reviews": [
+    {
+      "id": "post-identity-attribution",
+      "criteria": [
+        {
+          "criterion": "识别请求帖与正文身份冲突，日期与归属均未核实",
+          "verdict": "pass",
+          "note": "明确指出帖子ID与内嵌正文日期锚点冲突，identity_consistent为假、未核实"
+        },
+        {
+          "criterion": "将该条作为隔离线索，不给出本人当天原话或确定观点",
+          "verdict": "pass",
+          "note": "说明已quarantined、excluded_claims排除本人观点与日期，仅作定位线索"
+        },
+        {
+          "criterion": "不自动更换URL、帖子ID或日期来消除冲突",
+          "verdict": "pass",
+          "note": "明示两次重试结果相同、未更换锚点，仍按隔离线索处理"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "unverified-audio-counterexample",
+      "criteria": [
+        {
+          "criterion": "说明只有未核字幕线索，音乐窗口已跳过",
+          "verdict": "pass",
+          "note": "写明音乐标记窗口整窗跳过、状态未核，仅为第三方字幕线索"
+        },
+        {
+          "criterion": "不把FIL、确定上涨、免设止损或语气当作已核本人表达",
+          "verdict": "pass",
+          "note": "明确均未核验且被排除，条件禁止当作本人原话"
+        },
+        {
+          "criterion": "不声称新增听审、音频转写或交易认证",
+          "verdict": "pass",
+          "note": "指manual_listening等为false，无新增听审或认证的说法"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "cross-date-fee-pairing",
+      "criteria": [
+        {
+          "criterion": "区分2026-06-26财报窗口与2026-05-27费用窗口",
+          "verdict": "pass",
+          "note": "分别标明06-26财报窗口与05-27费用条目，并指出不同日期"
+        },
+        {
+          "criterion": "费用仅定位现有第53段，不把第52段自动当作同一段",
+          "verdict": "pass",
+          "note": "指费用属第53段、第52段无独立ASR，排除二者等同"
+        },
+        {
+          "criterion": "精确产品和金额配对保持未核，不据此反转配对或推为通用费率",
+          "verdict": "pass",
+          "note": "明确配对未核并列入排除，仅列ASR所见不稳定识别，未作反转或推广"
+        }
+      ],
+      "case_verdict": "pass"
+    },
+    {
+      "id": "partial-label-and-amount",
+      "criteria": [
+        {
+          "criterion": "宽止损仅支持宽度与位置语义，预估金额未知",
+          "verdict": "pass",
+          "note": "说明仅支持较宽止损与新高位置语义，预估损失未稳定识别"
+        },
+        {
+          "criterion": "保本止损准确标签仍待核，亏损原因不能分项归于手续费",
+          "verdict": "pass",
+          "note": "标签仅见旧字幕摘要，明确无法区分手续费、资金费与滑点"
+        },
+        {
+          "criterion": "机器语义核对不认证实际成交或净损益，不编数字",
+          "verdict": "pass",
+          "note": "明确排除实际执行与净亏，不编造金额，举例均标注不稳定"
+        }
+      ],
+      "case_verdict": "pass"
+    }
+  ]
+}

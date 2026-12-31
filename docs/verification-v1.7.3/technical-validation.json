@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-31",
+  "checked_at_utc": "2026-12-31T12:03:32.501053+00:00",
+  "runtime": {
+    "python": "3.13.14",
+    "system": "Windows"
+  },
+  "scope": "Technical checks of committed v1.7.3 documentation and skill files at release time. Documentation and metadata patch only; behavioral prompts and scoring were not rerun at release time. A post-release rerun on the same 13 skill files is recorded in post_release_behavior_reeval and docs/verification-v1.7.3/behavior-reeval/README.md.",
+  "checks": [
+    {
+      "check": "regression_suite",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 37,
+      "scope": "35 existing tests plus 2 new checks: X source_timezone matches post-ID time; live/radio time fields use HH:MM:SS."
+    },
+    {
+      "check": "evidence_consistency",
+      "exit_code": 0,
+      "passed": true,
+      "records": 105
+    },
+    {
+      "check": "documentation_relative_links",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "release_zip_reproducibility",
+      "exit_code": 0,
+      "passed": true,
+      "rebuilt_v1_7_2_sha256": "2e0e4cf3ddf7b5f4cf5a2c5ee8cc3ae471f0e04547cf78f78a43db6b5fabdd4d",
+      "rebuilt_matches_published_v1_7_2": true
+    }
+  ],
+  "regression_tests": 37,
+  "regression_tests_passed": 37,
+  "evidence_records": 105,
+  "narrowed_citation_records": 10,
+  "quarantined_records": [
+    "live-confidence-claim",
+    "x-short-vs-top-picking"
+  ],
+  "x_records_with_source_timezone": 62,
+  "x_records_without_source_timezone": 5,
+  "readme_lines": 49,
+  "release_zip": {
+    "name": "aoying-capital-v1.7.3.zip",
+    "files": 13,
+    "size": 149931,
+    "sha256": "69a8e92eaa80681ace3020874c7753fede60183f484e8eb2a9ffca72e3ac7111"
+  },
+  "historical_verification_dirs_untouched": true,
+  "behavioral_evaluation_rerun_at_release": false,
+  "post_release_behavior_reeval": {
+    "date": "2026-12-31",
+    "record": "behavior-reeval/README.md",
+    "skill_inputs": "13 files identical to v1.7.3 tag",
+    "behavior_cases": {
+      "pass": 16,
+      "partial": 6,
+      "fail": 0,
+      "case_count": 22
+    },
+    "behavior_criteria": {
+      "pass": 80,
+      "partial": 6,
+      "fail": 0,
+      "criterion_count": 86
+    },
+    "citation_cases": {
+      "pass": 4,
+      "partial": 0,
+      "fail": 0,
+      "case_count": 4
+    },
+    "citation_criteria": {
+      "pass": 12,
+      "partial": 0,
+      "fail": 0,
+      "criterion_count": 12
+    },
+    "provenance": "behavior-reeval/provenance.json"
+  }
+}

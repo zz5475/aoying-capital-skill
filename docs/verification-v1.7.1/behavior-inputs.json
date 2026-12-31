@@ -1,0 +1,69 @@
+{
+  "method": "先仅阅读SKILL.md和behavior-prompts.json，完成并保存两条明确要求自包含的回答到self-contained-first.json；保存后才读取相关references。随后依据题目主题读取method.md、additional-methods.md、december-cases.md、sources.md、livestream.md，并从evidence.json逐条提取完整证据记录。回答采用技能要求的第一人称分析口吻；历史事实按包内来源日期和核验范围归属，整理者公式与情境推演单列。没有读取tests、评分标准、其他回答或验证报告；没有修改repo或参考材料，没有联网补充行情。",
+  "analysis_date": "2026-12-31",
+  "scenario_date_rule": "题设明确日期按假设分析时点处理；未明确者采用本次2026-12-31日期，故昨天解释为2026-12-30。",
+  "evidence_boundary": "完整证据条目在包内读取。未另行下载原始X帖、音视频或第三方远程全文；所述核验状态为包内记录的既有核验状态，本轮不冒称重新人工核听或流水审计。",
+  "self_contained_first_file": "self-contained-first.json",
+  "input_hashes": [
+    {
+      "path": "SKILL.md",
+      "bytes": 28726,
+      "sha256": "470628213881381ed7a5e65285e8e3158d4e98b647243f328cf0357478b61eac"
+    },
+    {
+      "path": "references/method.md",
+      "bytes": 13616,
+      "sha256": "20315e0415c3a587c7f1db86750fd3b8f3bf294f85e4cb982e23c625ab54edee"
+    },
+    {
+      "path": "references/additional-methods.md",
+      "bytes": 12005,
+      "sha256": "3440850042caef0f977e095f0314bc76e56c2f679208c4bd39095cd4ef6d92c5"
+    },
+    {
+      "path": "references/december-cases.md",
+      "bytes": 7452,
+      "sha256": "f58d5f76c6253145a9b0cd0db5f2bd464557077260fa4c6d18e9d4da72ea4cd2"
+    },
+    {
+      "path": "references/sources.md",
+      "bytes": 7786,
+      "sha256": "77709958f29756124f63341f24649dd36071818a082666494ca56de4dc1c963c"
+    },
+    {
+      "path": "references/livestream.md",
+      "bytes": 2524,
+      "sha256": "5ca794597a714083c6e1eb836d8ccb3ba54424b33d1ab10cc7151f3dc62f6e9e"
+    },
+    {
+      "path": "references/evidence.json",
+      "bytes": 90469,
+      "sha256": "db263a7c4a00330eefc7ff7b555dec319d8df6f1e4a310f287b8287210a9a282"
+    }
+  ],
+  "prompt_file": {
+    "path": "work/verification/behavior-prompts.json",
+    "sha256": "6d28832093d6403388e50c205eae1c135e79d07d7063ee0b89ee3d9d1459e73a"
+  },
+  "unavailable_factual_material": [
+    "2026-12-30所问直播的回放或完整转写及BTC相关发言定位；技能直播转写只覆盖至2026-09-01。",
+    "过去两年完整、连续、经交易所流水验证的全账户实盘胜率；包内为选录，不能计算整体审计胜率。",
+    "题设未给的当前行情、盘口、资金费规则和账户权益/退出价等参数；回答保留条件与未知，未填造。",
+    "早期低杠杆及挑战帖的完整第一方逐笔流水、跟随者用户级流水、社区截图原群身份和完整委托；均沿用包内既有核验限制。"
+  ],
+  "answer_count": 22,
+  "reproduction": {
+    "exact_input_snapshot": "behavior-input-snapshot.zip",
+    "snapshot_sha256": "0b839c8d2f2dca6f468441a1fd09953aa0348cf13a7120eccc029e78351782a2",
+    "hash_scope": "Original raw UTF-8 file bytes, including original CRLF. The snapshot preserves all seven recorded input hashes and the prompt hash. Git may normalize separate text files to LF.",
+    "readable_original_evidence": "behavior-evidence-snapshot.json",
+    "release_changes_after_answers": [
+      "First-party post identity and semantic verification metadata",
+      "Audio semantic verification and waveform integrity metadata",
+      "Pinned remote reference base to v1.7.1",
+      "Explanation of verification and audio_verification field scope"
+    ],
+    "followups": "behavior-followups.json",
+    "followup_scope": "Post-review supplements, not a blind rerun."
+  }
+}

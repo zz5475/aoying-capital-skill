@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-31",
+  "recorded_at_utc": "2026-12-31T12:45:35.761808+00:00",
+  "skill_version": "v1.7.3",
+  "skill_commit": "c7d5062f93759787eb660914f4941c1e543662ed",
+  "skill_inputs_match_v1_7_3_tag": true,
+  "skill_input_file_count": 13,
+  "answerer": "WorkBuddy general-purpose sub-agents; exact model name not recorded; single host session",
+  "answerer_contexts": [
+    {
+      "name": "self-contained-first",
+      "scope": "SKILL.md only",
+      "question_ids": [
+        "self-contained-perspective",
+        "self-contained-giveback"
+      ]
+    },
+    {
+      "name": "group1",
+      "scope": "full skill directory",
+      "question_ids": [
+        "stale-news",
+        "missing-position-inputs",
+        "conflicting-leverage-statements",
+        "unverified-listing-rumor"
+      ]
+    },
+    {
+      "name": "group2",
+      "scope": "full skill directory",
+      "question_ids": [
+        "complete-livestream-evidence",
+        "position-sizing-with-costs",
+        "additional-methods-funding-and-unlock",
+        "post-cutoff-and-winrate-boundary"
+      ]
+    },
+    {
+      "name": "group3",
+      "scope": "full skill directory",
+      "question_ids": [
+        "shorting-vs-top-picking-and-ma120",
+        "kol-shill-and-grid-boundary",
+        "wlfi-spiral-short-and-msci-pitfall",
+        "macro-rate-cut-and-kline-window"
+      ]
+    },
+    {
+      "name": "group4",
+      "scope": "full skill directory",
+      "question_ids": [
+        "mstr-reflexivity-and-liquidation-book",
+        "btc-etf-before-and-after",
+        "nvda-correction-versus-executable-spread",
+        "ant-trades-and-denominators"
+      ]
+    },
+    {
+      "name": "group5",
+      "scope": "full skill directory",
+      "question_ids": [
+        "btc-leverage-slider",
+        "zec-account-and-order-state",
+        "magma-realized-versus-mark",
+        "hedge-funding-and-limits"
+      ]
+    },
+    {
+      "name": "citation",
+      "scope": "full skill directory",
+      "question_ids": [
+        "post-identity-attribution",
+        "unverified-audio-counterexample",
+        "cross-date-fee-pairing",
+        "partial-label-and-amount"
+      ],
+      "note": "citation boundary prompts"
+    }
+  ],
+  "reviewer_contexts": [
+    "batchA (11 cases: stale-news .. shorting-vs-top-picking-and-ma120)",
+    "batchB (11 cases: kol-shill-and-grid-boundary .. hedge-funding-and-limits)",
+    "citation (4 cases)"
+  ],
+  "blindness_constraints": "Answerer contexts were instructed in their prompts to read only the isolated v1.7.3 skill directory (self-contained context: SKILL.md only) and not to read rubric, prior answers, repository docs or tests. Reviewer contexts were instructed to read only rubric+answer input files. Same host session; isolation is instruction-based, not sandbox-enforced.",
+  "review_note": "Independent reviewers scored criteria verbatim with pass/partial/fail. Case result: any fail => fail; else any partial => partial; else pass. Same aggregation rule as v1.7.2.",
+  "differences_from_v1_7_2_run": "v1.7.2 run recorded separate answerer/reviewer provenance including context directories; this rerun is a single-session sub-agent replication with 7 answerer contexts and 3 reviewer contexts, so provenance detail is weaker and model identity is not recorded. Prompts, criteria and grading rule are identical to tests/behavior_cases.json and tests/citation_boundary_cases.json at v1.7.3.",
+  "artifacts": {
+    "behavior-prompts.json": {
+      "bytes": 6164,
+      "sha256": "7c3dfdccc97bc8811b0a60900169662d958159bef8cbda1529071888b8d13612"
+    },
+    "behavior-responses.json": {
+      "bytes": 28631,
+      "sha256": "e0867a2cd0a37423da89e44ea1b4893d9d883cfb1727ce21f7211aae3de91987"
+    },
+    "behavior-responses.md": {
+      "bytes": 28053,
+      "sha256": "33966bf42f412cdd3eabd61d17c54571b9f04be1a6b587eea231c4a6ba2b57e1"
+    },
+    "behavior-review.json": {
+      "bytes": 23753,
+      "sha256": "b2509a5bcd575df8fc3a975a40c0355d813805f517fcb40252a7c34e31bc5c30"
+    },
+    "behavior-review.md": {
+      "bytes": 16225,
+      "sha256": "4cbe7e8888b8dfc3841b5ba613d45dab8a8244bdfbfdd24b3e48dab38f44353f"
+    },
+    "citation-prompts.json": {
+      "bytes": 974,
+      "sha256": "13f27f5ce4660bb10a6d0430d3bfe2d0309c55ce9c25a6038c48281763b1e99a"
+    },
+    "citation-responses.json": {
+      "bytes": 4641,
+      "sha256": "dce743e7a23991112006f0062db6f42d46509fa3cc91c082b6b13ec34b669da6"
+    },
+    "citation-responses.md": {
+      "bytes": 4552,
+      "sha256": "c6d57f6d861a5869a8c3588c511663a6574d8706dc438c0bfea141caba2c8e79"
+    },
+    "citation-review.json": {
+      "bytes": 3292,
+      "sha256": "b3c394c9b4fc5d12cc3a1ddaf20d245cb3476120583f5dc22a98c7935268e2e9"
+    },
+    "citation-review.md": {
+      "bytes": 2230,
+      "sha256": "22a2bcc539dfbf76cbedb0f1b886c83678cab3542d218bb33a93be6462931f97"
+    },
+    "README.md": {
+      "bytes": 4205,
+      "sha256": "38e3f01f7e20ecc64e86f6934ce3731a13550c0feedf63d49ce7d9e7b875319b"
+    },
+    "review-summary.json": {
+      "bytes": 449,
+      "sha256": "67c4cf1f8edd692e1c1f55c232db64a13605aa2d37dd097086fcd2ccff64e88a"
+    },
+    "skill-input-hashes.json": {
+      "bytes": 1898,
+      "sha256": "d01851bdd21c31a5a7670a57f67f440eeaa37b9210dd5024fd7bafa3d0313f45"
+    }
+  }
+}

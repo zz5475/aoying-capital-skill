@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-31",
+  "checked_at_utc": "2026-12-31T11:15:18.982771+00:00",
+  "runtime": {
+    "python": "3.11.9",
+    "system": "Windows"
+  },
+  "checks": [
+    {
+      "check": "regression_suite",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 35,
+      "scope": "Observed after source and test edits, before freezing identical committed skill inputs; not rerun without code changes."
+    },
+    {
+      "check": "evidence_consistency",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "skill_format",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "offline_quarantine",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "offline_partial",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "remote_search",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "new_answer_documentation_relative_links",
+      "exit_code": 0,
+      "passed": true,
+      "scope": "One targeted documentation test after adding answer artifacts; the full unchanged suite was not repeated."
+    }
+  ],
+  "regression_tests": 35,
+  "regression_tests_passed": 35,
+  "evidence_records": 105,
+  "narrowed_citation_records": 10,
+  "quarantined_records": [
+    "live-confidence-claim",
+    "x-short-vs-top-picking"
+  ],
+  "readme_lines": 49,
+  "old_reports_unchanged_from_v171": true,
+  "snapshot_skill_files_match_committed_git_blobs": 13,
+  "snapshot_prompt_files_verified": 2,
+  "live_remote_search": {
+    "complete": true,
+    "datasets": [
+      {
+        "platform": "x_full",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/thankucrypto_tweets.json",
+        "rows": 3623,
+        "sha256": "b9ccf94e5c6bb92a900d3a756fb8078d1c3980b38afac7b8af9b77d87a2d48ec",
+        "source_date_min": "2021-12-02 10:03",
+        "source_date_max": "2026-12-19 04:54",
+        "unique_rows": 3623,
+        "timezone": "UTC"
+      },
+      {
+        "platform": "x",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/platforms/01_x_twitter/x_tweets_curated_3420.jsonl",
+        "rows": 3420,
+        "sha256": "478a0d98e9d954d57e1839bf04fe596d50ef4106aff4ea3d4ce21a8489b6268a",
+        "source_date_min": "2021-12-02 10:03",
+        "source_date_max": "2026-11-13 14:08",
+        "unique_rows": 10,
+        "timezone": "UTC"
+      },
+      {
+        "platform": "x_replay",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/trades/data/seasons/s3/trades.json",
+        "rows": 100,
+        "sha256": "d3f6b4a602dd4b3001d3e747d5b0e69f75e9f66ffddab51194e6b91b9649dcc6",
+        "source_date_min": "2026-11-25 18:21",
+        "source_date_max": "2026-12-11 02:09",
+        "unique_rows": 16,
+        "timezone": "UTC"
+      },
+      {
+        "platform": "x_supplement",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/platforms/01_x_twitter/x_tweets_supplement_recovered.jsonl",
+        "rows": 62,
+        "sha256": "18077ddb94cd9a2a4f77f441b18b8500066d63f7aeef05aa17887842eb16450d",
+        "source_date_min": "2023-08-20 12:32",
+        "source_date_max": "2026-09-06 13:30",
+        "unique_rows": 62,
+        "timezone": "UTC"
+      },
+      {
+        "platform": "live",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/platforms/04_binance_square_lives/binance_lives_transcripts_3337_blocks.jsonl",
+        "rows": 3337,
+        "sha256": "290a2ad0ba4b40f97f6e423aa7fec2fe6f0157777736f588188c3b9896afa50c",
+        "source_date_min": "2026-04-18",
+        "source_date_max": "2026-09-01"
+      },
+      {
+        "platform": "weibo",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/platforms/02_weibo/weibo_exclusive_943.jsonl",
+        "rows": 943,
+        "sha256": "5cb8683d736e9ebac0249ff662e2d9e808798a41f120a7e3e7ca2a3929eb314a",
+        "source_date_min": "2022-05-15 00:01",
+        "source_date_max": "2025-05-16 20:23"
+      },
+      {
+        "platform": "interviews",
+        "url": "https://suoha888.github.io/Trader-Archives/thankucrypto/data/platforms/03_interviews/interviews_4_units.jsonl",
+        "rows": 4,
+        "sha256": "971134dd573c0127b33136392dc8a19dffa6297bdf301f97674864a7554a10fd",
+        "source_date_min": "2025-06-24",
+        "source_date_max": "2025-10-13"
+      }
+    ],
+    "errors": []
+  },
+  "scope": "Technical checks of committed skill inputs; behavioral review and downloadable package validation are recorded separately."
+}

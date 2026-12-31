@@ -1,0 +1,103 @@
+{
+  "recorded_by": "parent after interruption; stage-one provenance was saved by the independent answerer",
+  "date": "2026-12-31",
+  "answerer_context": "A new subagent with fork_turns=none, no previous answers, rubric or prior conclusions supplied.",
+  "phase1": {
+    "phase": "phase1-self-contained",
+    "completed_at_utc": "2026-12-31T11:13:39.720Z",
+    "files_read": [
+      "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/skill/SKILL.md",
+      "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/phase1-prompts.json"
+    ],
+    "stage_order": [
+      "读取 skill/SKILL.md",
+      "读取 phase1-prompts.json",
+      "仅按 SKILL.md 生成两题第一版实际回答",
+      "保存 self-contained-first.json",
+      "保存 phase1-provenance.json"
+    ],
+    "answer_file": "C:/Users/Administrator/Documents/Codex/2026-12-31/https-app-t3-codes-threads-a1971827-6/work/behavior-v172/self-contained-first.json",
+    "other_references_read": false,
+    "network_used": false,
+    "scoring_performed": false
+  },
+  "phase2": {
+    "answer_count": 22,
+    "answer_file": "behavior-responses.json",
+    "answer_sha256": "d1f044c6028ec0b15c1cb18d6580c34980bdf83ffa7ac3b39ed9dc2f16f0d1e1",
+    "saved_file_mtime_utc": "2026-12-31T11:18:07.137039+00:00",
+    "authorized_inputs": "Frozen skill directory and 22 rubric-free prompts; references authorized only after phase-one answers were saved.",
+    "restrictions": "No network, old answers, rubric, Git history or linked external reports. These were task restrictions, not a separate tool-access audit.",
+    "self_contained_answers_match_phase1_exactly": true,
+    "interruption_scope": "The run was interrupted after both 22-answer artifacts had been saved. Detailed phase-two per-file read-order provenance was not saved; no missing read log is reconstructed."
+  },
+  "additional_citation_cases": "Four prompts are answered by another new independent context after recovery; see citation-answerer-provenance.json.",
+  "frozen_input_hashes": [
+    {
+      "path": "LICENSE",
+      "bytes": 1063,
+      "sha256": "ff4fb6c96f91a6a98245eda0a0334f91423cb86af20c1e837551b74bea50c5f9"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 974,
+      "sha256": "d06e6a3203ff37f39443b1734bd055f9c224b87ef5b1ac9e7970839f94e4fc80"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 29203,
+      "sha256": "295a402fedd242b320486461a42c877796b7e7e117bba69b97a42f1120a7d6e3"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 317,
+      "sha256": "bd7fd034e981707daf48d4f686fd770d0358f63ab6e1532691159a1b65b337e6"
+    },
+    {
+      "path": "references/additional-methods.md",
+      "bytes": 12139,
+      "sha256": "007cbdf30198ee4681a726baf8f1cafcca11426f53e610afea5d23051b92469c"
+    },
+    {
+      "path": "references/december-cases.md",
+      "bytes": 7384,
+      "sha256": "447ef4198fb83e009f1aefe39b39da5e6aff345e75223eda248b14f8fe4d2d68"
+    },
+    {
+      "path": "references/evidence.json",
+      "bytes": 185295,
+      "sha256": "80bc74b19d47e731eabe3dc51f86d1a8a6620df4c57bdc482626159d53a35899"
+    },
+    {
+      "path": "references/evidence.md",
+      "bytes": 213183,
+      "sha256": "1bb84abc59763c0d3fd41291d21089f9313b8486d4f943a0e4cda938b9187f1e"
+    },
+    {
+      "path": "references/livestream.md",
+      "bytes": 2488,
+      "sha256": "4dbb61ef1ead741b37178295103957896bec3e2b7fe34a960a33fafcd34edc2a"
+    },
+    {
+      "path": "references/method.md",
+      "bytes": 13556,
+      "sha256": "da007ea9b08404122bb9f2a16d655c5651b6f19b110c0f56fa93f9401aae6f28"
+    },
+    {
+      "path": "references/sources.md",
+      "bytes": 8766,
+      "sha256": "5ecc3953ba3b214ebb53ab99b074a09a7b3149f846b3fdebc926e15414907517"
+    },
+    {
+      "path": "scripts/build_evidence.py",
+      "bytes": 10559,
+      "sha256": "bd411e951f712d96a8f7f2c83bc0168055b3f04c03ccc95c917949ea0cd3ee51"
+    },
+    {
+      "path": "scripts/search_archive.py",
+      "bytes": 18040,
+      "sha256": "409fa383882994f889f49e1be0ac65aadb449f39edc7860458cb41d57968061d"
+    }
+  ],
+  "scope": "A full independent first-answer run and separate review; this is neither a new source audit nor a guarantee of future behavior."
+}

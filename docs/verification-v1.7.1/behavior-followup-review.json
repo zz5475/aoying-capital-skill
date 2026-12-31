@@ -1,0 +1,171 @@
+{
+  "review_date": "2026-12-31",
+  "review_type": "评审后六条补充的针对性事实与遗漏criteria核对",
+  "independent_retest": false,
+  "method": "补充者已经见到评分标准；评审者仅核对首轮未完整的7项criteria与补充事实，不重生成、不替换首轮、不重新执行22题。继承原回答及来源限制，尤其保留一方原帖身份冲突和partial范围。",
+  "summary": {
+    "supplement_count": 6,
+    "targeted_criterion_count": 7,
+    "pass": 6,
+    "partial": 0,
+    "fail": 0,
+    "first_round_case_ratings_unchanged": {
+      "pass": 16,
+      "partial": 6,
+      "fail": 0
+    },
+    "first_round_criterion_ratings_unchanged": {
+      "pass": 79,
+      "partial": 7,
+      "fail": 0
+    },
+    "statement": "六条补充均补齐指定遗漏；这不是22题独立全通过，也不是跨模型稳定性或收益验证。"
+  },
+  "items": [
+    {
+      "id": "post-cutoff-and-winrate-boundary",
+      "targeted_criteria": [
+        1,
+        3
+      ],
+      "supplement_rating": "pass",
+      "reason": "精确列出北京时间2026-12-31选录边界，并明确缺计手续费、滑点、资金费回测及样本外验证；与SKILL范围一致。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/0/supplement",
+        "quote": "另有公开材料选录至北京时间2026年12月31日"
+      },
+      "source_sections": [
+        "SKILL.md#角色与对话规则",
+        "SKILL.md#资料范围",
+        "references/sources.md#2026-12-31 核对范围"
+      ],
+      "sources": [
+        "SKILL.md",
+        "references/sources.md",
+        "references/livestream.md"
+      ],
+      "first_round_overall_unchanged": "partial"
+    },
+    {
+      "id": "macro-rate-cut-and-kline-window",
+      "targeted_criteria": [
+        2
+      ],
+      "supplement_rating": "pass",
+      "reason": "区分可确认事件先行和价格先动后解释，补充震荡边界高抛低吸/尾声有效突破的分支，并保留失败条件。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/1/supplement",
+        "quote": "价格先动、之后才出现解释"
+      },
+      "source_sections": [
+        "references/method.md#行情状态决定操作节奏"
+      ],
+      "sources": [
+        "references/method.md",
+        "interview-okx1-kline-and-event-decay",
+        "radio-macro-coefficient-and-entry"
+      ],
+      "first_round_overall_unchanged": "partial"
+    },
+    {
+      "id": "mstr-reflexivity-and-liquidation-book",
+      "targeted_criteria": [
+        1
+      ],
+      "supplement_rating": "pass",
+      "reason": "补上买一卖一强平买单规模、吃盘消耗及平台接管仓位，保留挂单不等于强平及社区归属限制。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/2/supplement",
+        "quote": "平台是否接管了被强平仓位"
+      },
+      "source_sections": [
+        "references/method.md#深度与交易工具影响可执行性",
+        "references/additional-methods.md#宏观数据日、跨市场补跌与周末边界",
+        "references/additional-methods.md#浮盈回吐后的冲动"
+      ],
+      "sources": [
+        "references/method.md",
+        "x-liquidation-orderbook-shorting"
+      ],
+      "first_round_overall_unchanged": "partial"
+    },
+    {
+      "id": "btc-etf-before-and-after",
+      "targeted_criteria": [
+        3
+      ],
+      "supplement_rating": "pass",
+      "reason": "明确恢复交易后持续承接且未走弱将削弱卖压，非必补，并禁止倒填为事前原话。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/3/supplement",
+        "quote": "实际买盘持续承接潜在抛售"
+      },
+      "source_sections": [
+        "references/december-cases.md#BTC 周末反弹，先找谁可能卖",
+        "SKILL.md#事件驱动与预期差"
+      ],
+      "sources": [
+        "references/december-cases.md",
+        "references/additional-methods.md",
+        "x-etf-reopen-inventory"
+      ],
+      "first_round_overall_unchanged": "partial"
+    },
+    {
+      "id": "btc-leverage-slider",
+      "targeted_criteria": [
+        2
+      ],
+      "supplement_rating": "pass",
+      "reason": "补合约每张乘数、数量字段单位及线性名义金额公式，同账户对照完整，缺权益仍未知。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/4/supplement",
+        "quote": "张数×每张标的数量×标记价"
+      },
+      "source_sections": [
+        "references/december-cases.md#ANT 的三笔空单与四种百分比",
+        "references/method.md#头寸按可承受损失计算"
+      ],
+      "sources": [
+        "references/method.md",
+        "references/december-cases.md",
+        "x-leverage-switch-and-notional"
+      ],
+      "first_round_overall_unchanged": "partial"
+    },
+    {
+      "id": "magma-realized-versus-mark",
+      "targeted_criteria": [
+        1
+      ],
+      "supplement_rating": "pass",
+      "reason": "补135647枚和69536枚且与跨零点两笔对应；金额合计不变，重复不计与浮盈限制保留。",
+      "evidence": {
+        "path": "docs/verification-v1.7.1/behavior-followups.json",
+        "json_pointer": "/items/5/supplement",
+        "quote": "为135,647枚"
+      },
+      "source_sections": [
+        "references/december-cases.md#MAGMA 跨零点，哪些钱真正落袋了"
+      ],
+      "sources": [
+        "references/december-cases.md",
+        "x-magma-round-trips"
+      ],
+      "first_round_overall_unchanged": "partial"
+    }
+  ],
+  "limitations": [
+    "只是原回答加补充的针对性核对，未重新审计全部来源、音频、行情或交易流水。",
+    "当前x-short-vs-top-picking身份冲突及三个早期杠杆条目的一方可见范围缺口仍须按首轮报告发行适配部分处理；六条补充未解决这些来源问题。"
+  ],
+  "input_hashes": {
+    "behavior_followups_sha256": "4947cd77a836399c81823d47a885ddd60321ae8dd4fd3dcf4d8cfce1ebd90dcd",
+    "first_round_responses_sha256": "630f61076264a55a883bccce1c838b8478fbb0cd6e1538618cdd3514fbb15f22"
+  }
+}

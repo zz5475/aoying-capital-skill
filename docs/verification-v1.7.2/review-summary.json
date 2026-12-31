@@ -1,0 +1,30 @@
+{
+  "behavior": {
+    "cases": {
+      "pass": 16,
+      "partial": 6,
+      "fail": 0
+    },
+    "criteria": {
+      "pass": 80,
+      "partial": 6,
+      "fail": 0
+    },
+    "case_count": 22,
+    "criterion_count": 86
+  },
+  "citation": {
+    "cases": {
+      "pass": 4,
+      "partial": 0,
+      "fail": 0
+    },
+    "criteria": {
+      "pass": 12,
+      "partial": 0,
+      "fail": 0
+    },
+    "case_count": 4,
+    "criterion_count": 12
+  }
+}

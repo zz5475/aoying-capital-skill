@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-31",
+  "checked_at_utc": "2026-12-31T13:15:13.701357+00:00",
+  "runtime": {
+    "python": "3.13.14",
+    "system": "Windows"
+  },
+  "scope": "Technical checks of committed v1.7.4 documentation and skill files. Only SKILL.md execution hints and version references changed relative to v1.7.3; behavioral prompts, criteria, evidence and scripts are unchanged. The full 22-question and 4-case behavioral rerun is recorded in behavior-reeval/.",
+  "checks": [
+    {
+      "check": "regression_suite",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 37
+    },
+    {
+      "check": "evidence_consistency",
+      "exit_code": 0,
+      "passed": true,
+      "records": 105
+    },
+    {
+      "check": "documentation_relative_links",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "regression_tests": 37,
+  "regression_tests_passed": 37,
+  "evidence_records": 105,
+  "readme_lines": 49,
+  "release_zip": {
+    "name": "aoying-capital-v1.7.4.zip",
+    "size": 150368,
+    "sha256": "5130758371068d218ddf1a371975ca4b77c2a6c0b2c98887f1109d7d05d0c11d",
+    "files": 13
+  },
+  "behavior_reeval": {
+    "record": "behavior-reeval/README.md",
+    "behavior": {
+      "cases": {
+        "pass": 19,
+        "partial": 2,
+        "fail": 1
+      },
+      "criteria": {
+        "pass": 82,
+        "partial": 3,
+        "fail": 1
+      },
+      "case_count": 22,
+      "criterion_count": 86
+    },
+    "citation": {
+      "cases": {
+        "pass": 4,
+        "partial": 0,
+        "fail": 0
+      },
+      "criteria": {
+        "pass": 12,
+        "partial": 0,
+        "fail": 0
+      },
+      "case_count": 4,
+      "criterion_count": 12
+    }
+  },
+  "historical_verification_dirs_untouched": true
+}

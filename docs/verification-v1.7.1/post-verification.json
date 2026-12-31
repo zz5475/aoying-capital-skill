@@ -1,0 +1,1919 @@
+{
+  "schema_version": 1,
+  "release": "1.7.1",
+  "method": "Local audit of preserved first-party X oEmbed JSON and metadata, parsing inner date/status anchors, author identity, Snowflake UTC dates, ellipses and visible semantic scope. No refetch during this audit.",
+  "observation_window_utc": [
+    "2026-12-31T09:05:58+00:00",
+    "2026-12-31T09:06:01+00:00"
+  ],
+  "retry_observation_window_utc": [
+    "2026-12-31T09:07:00+00:00",
+    "2026-12-31T09:07:01+00:00"
+  ],
+  "status_meaning": {
+    "verified": "Entire indexed claim is supported by visible text (and specified related posts), with consistent inner identity. This does not certify full original post retrieval or external factual/trade correctness.",
+    "partial": "Consistent primary identity and some semantic support, but specific indexed assertions or related attribution remain unsupported in saved visible text.",
+    "unverified": "Returned inner identity differs from requested source; content cannot establish the requested post claim."
+  },
+  "limitations": [
+    "Preserved first-party responses are historical observations; no claim of current availability or fresh fetching. Their receipt time comes from saved metadata, not this audit time.",
+    "An HTTP 200, first-party endpoint, echoed top-level URL, author label or date alone does not prove that inner post identity is consistent.",
+    "Snowflake decoding checks ID timestamp consistency; it does not independently authenticate server responses or prove publication content.",
+    "Ellipses indicate incomplete visible text; absence of an ellipsis does not prove that media, threads or the entire original post were retrieved.",
+    "Images, linked posts, quote targets and full threads were not independently read. Generic application conditions in the index are curator guidance, not automatically source quotations.",
+    "Trades, account returns, public events, allegations and market causal explanations remain source statements or predictions. No independent exchange, ledger, market-data or event verification was performed.",
+    "Original capture paths in metadata refer to the prior environment. Hashes are recomputed from preserved local bytes; this is provenance checking, not a third-party archive attestation."
+  ],
+  "counts": {
+    "primary": {
+      "partial": 22,
+      "verified": 10,
+      "unverified": 1
+    },
+    "related": {
+      "partial": 1,
+      "verified": 7,
+      "unverified": 1
+    },
+    "identity_conflicts": 2,
+    "ellipsis_present": 31
+  },
+  "timezone_note": "Existing source_date values are preserved. 31 primary timestamps match requested ID UTC minutes; 2 match UTC+8. The global evidence_kind timezone prose is therefore not a reliable description of all legacy records. For identity conflicts, matching the requested ID date does not validate the returned body attribution.",
+  "artifact_paths": {
+    "responses": "preserved task workspace work/verification/posts/<post_id>.oembed.json",
+    "metadata": "preserved task workspace work/verification/posts/<post_id>.meta.json",
+    "visible_text": "preserved task workspace work/verification/posts/<post_id>.visible.txt",
+    "retry_manifest": "preserved task workspace work/verification/post-conflict-retries.json"
+  },
+  "posts": [
+    {
+      "record_id": "x-event-cycle",
+      "post_id": "1997594452794483016",
+      "source_url": "https://x.com/thankUcrypto/status/1997594452794483016",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1997594452794483016&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1997594452794483016&omit_script=true&dnt=true",
+      "response_sha256": "2517859f936238b4eeb91a5cea161fbdd2cf475ba7d0a8bb0a57e39b7b97d1b1",
+      "response_bytes": 1155,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "4b9098372aad721a2c42f8b08896dfa39bd8da780b9f23304c125a83d43dd2d5",
+      "metadata_sha256": "7a2f37f20a38bff85ce4ea1df1d9b5ab73161544280f58accbef4bdcd552cf40",
+      "top_level_url": "https://x.com/thankUcrypto/status/1997594452794483016",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1997594452794483016?ref_src=twsrc%5Etfw",
+          "text": "December 7, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1997594452794483016"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-12-07T09:10:05.713Z",
+      "inner_id_times_utc": {
+        "1997594452794483016": "2025-12-07T09:10:05.713Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 153,
+      "media_link_present": false,
+      "supported_scope": "可见段落说明持仓长短取决于交易逻辑，并列举事件交易自述。",
+      "specific_limitations": "事件结束决定退出及叙事与交易数据的完整判断规则不在可见截断段。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-12-07 09:10",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-tsla-doge",
+      "post_id": "1930952003041296846",
+      "source_url": "https://x.com/thankUcrypto/status/1930952003041296846",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:58+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1930952003041296846&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1930952003041296846&omit_script=true&dnt=true",
+      "response_sha256": "afc42343d772245f7c37e4d1745ab8d2558fd1759c226f3f6e4968fafe72e986",
+      "response_bytes": 947,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "f572ba4b9ff86caad18f85e956eabfc667aa6dbe90dd6e0f35c9a5ba2fdfbab2",
+      "metadata_sha256": "fa6740f185432e901994c75ad0b513fc4ed82014804df3db157ac2521dcdac43",
+      "top_level_url": "https://x.com/thankUcrypto/status/1930952003041296846",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1930952003041296846?ref_src=twsrc%5Etfw",
+          "text": "June 6, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1930952003041296846"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-06-06T11:36:47.535Z",
+      "inner_id_times_utc": {
+        "1930952003041296846": "2025-06-06T11:36:47.535Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 88,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持特斯拉先跌而DOGE未动的跨市场响应差异，以及作者对机构响应的解释。",
+      "specific_limitations": "仅核验该历史观察的来源表述，未独立核对两市场价格。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-06-06 11:36",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-rightside-reversal",
+      "post_id": "2101023405491487102",
+      "source_url": "https://x.com/thankUcrypto/status/2101023405491487102",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2101023405491487102&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2101023405491487102&omit_script=true&dnt=true",
+      "response_sha256": "c2ed4b2cc04b07b02d0ce43594b122c12c1c72db0e31a92cee21a76a6e32d992",
+      "response_bytes": 896,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "12958b218db9d2e23157f1b661edac81adbe20833df67d4af90d770d7afd80e3",
+      "metadata_sha256": "222e196046c9b6da84d96e6af2ba07a9917e937d00835cbdbd95de68627de71a",
+      "top_level_url": "https://x.com/thankUcrypto/status/2101023405491487102",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2101023405491487102?ref_src=twsrc%5Etfw",
+          "text": "September 18, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2101023405491487102"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-09-18T18:59:49.653Z",
+      "inner_id_times_utc": {
+        "2101023405491487102": "2026-09-18T18:59:49.653Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 73,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持原先看空、加息后价格未跌、止损空单并追强的自述。",
+      "specific_limitations": "可见原文说即将突破前高，不能确认摘要所述已经突破后的时间顺序；完整尾文未取得。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-09-18 18:59",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-t0-correction",
+      "post_id": "2083903687810834822",
+      "source_url": "https://x.com/thankUcrypto/status/2083903687810834822",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:58+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2083903687810834822&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2083903687810834822&omit_script=true&dnt=true",
+      "response_sha256": "1a7becd05ed67d335f13c43cf7a357dbc6bf4c60bd53dc9330d68fe200071574",
+      "response_bytes": 1101,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "e58f37484df34b2fe0b65286133bf26c404f7c72520441f464e0643e2e4b8880",
+      "metadata_sha256": "2684b36233e3fdf6acc2b922ca7663079cda076490ed5f95398149bd24e02bce",
+      "top_level_url": "https://x.com/thankUcrypto/status/2083903687810834822",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2083903687810834822?ref_src=twsrc%5Etfw",
+          "text": "August 2, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2083903687810834822"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-08-02T13:12:10.889Z",
+      "inner_id_times_utc": {
+        "2083903687810834822": "2026-08-02T13:12:10.889Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 134,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持独立决策、承担风险及交易判断可能犯错。",
+      "specific_limitations": "及时依新信息与走法纠错及夸张价格判断不在可见段。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-08-02 13:12",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-low-volatility",
+      "post_id": "2105504377717092804",
+      "source_url": "https://x.com/thankUcrypto/status/2105504377717092804",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2105504377717092804&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2105504377717092804&omit_script=true&dnt=true",
+      "response_sha256": "7bf927e8070bc3ad5d722e44dc3f215a1c885d4c72aaadc62c404afddbdabb2e",
+      "response_bytes": 976,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "363146fb4851eea9dfc5b89aee90af1731d30984ee907d87dd02be115b74706e",
+      "metadata_sha256": "f2d514ac0222f0762c26e9b08a84c5d8a98aba3e3cd582115bc29b2eb6169d02",
+      "top_level_url": "https://x.com/thankUcrypto/status/2105504377717092804",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2105504377717092804?ref_src=twsrc%5Etfw",
+          "text": "October 1, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2105504377717092804"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-10-01T03:45:36.684Z",
+      "inner_id_times_utc": {
+        "2105504377717092804": "2026-10-01T03:45:36.684Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 100,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持当周低波动、突破交易容易磨损本金及已有上涨题材的判断。",
+      "specific_limitations": "新叙事不足、缩小风险敞口、降低杠杆与出金未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-10-01 03:45",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-catchup-conditional",
+      "post_id": "1922756595328708853",
+      "source_url": "https://x.com/thankUcrypto/status/1922756595328708853",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1922756595328708853&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1922756595328708853&omit_script=true&dnt=true",
+      "response_sha256": "8e930a48275fad132c8cdba64a48aae6afdf03979b6d18dff7a787f73747f16e",
+      "response_bytes": 1123,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "bd417efeb5251cc39c25a3c474f228e985932f614467bfab2a276fb29b5ae287",
+      "metadata_sha256": "44b3a518423d37ee6a80fe11ba31fa937e50cf87410d2a3415c46bf7da256551",
+      "top_level_url": "https://x.com/thankUcrypto/status/1922756595328708853",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1922756595328708853?ref_src=twsrc%5Etfw",
+          "text": "May 14, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1922756595328708853"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-05-14T20:51:10.073Z",
+      "inner_id_times_utc": {
+        "1922756595328708853": "2025-05-14T20:51:10.073Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 154,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持ETH维持2550以上并以横代跌时，预期第二波及ETH MEME补涨。",
+      "specific_limitations": "候选币已启动及市场失去延续即改变做法的完整条件不在可见段。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-05-14 20:51",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-catchup-expiry",
+      "post_id": "1924091794285076803",
+      "source_url": "https://x.com/thankUcrypto/status/1924091794285076803",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1924091794285076803&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1924091794285076803&omit_script=true&dnt=true",
+      "response_sha256": "eddf366774569df7eb2337d624f9b6ba2b8fad6d2449252bffc3ff033515fe3b",
+      "response_bytes": 1092,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "e52f3f9e852e497cd907315f10615a965f212f3c47c6b78feca06babec30eb14",
+      "metadata_sha256": "3f9360e920d6f8a2f5aae72a29a3e19cd907b16ed3a2b1c0468e572befa6476b",
+      "top_level_url": "https://x.com/thankUcrypto/status/1924091794285076803",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1924091794285076803?ref_src=twsrc%5Etfw",
+          "text": "May 18, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1924091794285076803"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-05-18T13:16:46.311Z",
+      "inner_id_times_utc": {
+        "1924091794285076803": "2025-05-18T13:16:46.311Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 143,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持补涨需注意盘面与时效。",
+      "specific_limitations": "截断发生在补涨币条件句中，反弹即顶部及龙头持续资金差异未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-05-18 13:16",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-catchup-revision",
+      "post_id": "1945864578501406966",
+      "source_url": "https://x.com/thankUcrypto/status/1945864578501406966",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1945864578501406966&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1945864578501406966&omit_script=true&dnt=true",
+      "response_sha256": "3a559d21282eb3493b9a31bc53bb8acd670291051f12f33179df19639b54d619",
+      "response_bytes": 1096,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "103846da92522bdba6fd9096722f020267cf96de4207b5ad61ea8243b9ccdf85",
+      "metadata_sha256": "60be92f1248a2507c1d0ff0c8e6830e2dbd8aa6421838c4619491ff8f391de13",
+      "top_level_url": "https://x.com/thankUcrypto/status/1945864578501406966",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1945864578501406966?ref_src=twsrc%5Etfw",
+          "text": "July 17, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1945864578501406966"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-07-17T15:14:02.587Z",
+      "inner_id_times_utc": {
+        "1945864578501406966": "2025-07-17T15:14:02.587Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 146,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持多次补涨大多失败及一例盈利的回顾自述。",
+      "specific_limitations": "改用独立事件逻辑或最强标的的结论未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-07-17 15:14",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-spot-futures-pricing",
+      "post_id": "1925142365888741742",
+      "source_url": "https://x.com/thankUcrypto/status/1925142365888741742",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1925142365888741742&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1925142365888741742&omit_script=true&dnt=true",
+      "response_sha256": "61937d9c3f53bdba9e66d011807a67a0b6b49f38556a43975bfd7dd83ddb48f4",
+      "response_bytes": 1096,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "fc89cd31a57bb731e8a452f33325c36e06f4a7ceaa263642433754ea79e4e551",
+      "metadata_sha256": "7e2f36356391c3d9d42eeab0f79ddeda4801aec2bab49dcfedea028800ccefd5",
+      "top_level_url": "https://x.com/thankUcrypto/status/1925142365888741742",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1925142365888741742?ref_src=twsrc%5Etfw",
+          "text": "May 21, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1925142365888741742"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-05-21T10:51:22.100Z",
+      "inner_id_times_utc": {
+        "1925142365888741742": "2025-05-21T10:51:22.100Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 141,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持同时查看现货与期货价格分别挂单，以及溢价使相同均线价格有差异。",
+      "specific_limitations": "只核验作者的挂单与价差经验，未独立核对产品成交和订单触发机制。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-05-21 10:51",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-risk-budget",
+      "post_id": "1911830552174612674",
+      "source_url": "https://x.com/thankUcrypto/status/1911830552174612674",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1911830552174612674&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1911830552174612674&omit_script=true&dnt=true",
+      "response_sha256": "66edd71a4c93c689ef4e98a0bbe437f0a080de4e0c9ec853871c2fb0d7b62ca1",
+      "response_bytes": 1075,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "f0a574a581dafffa4ad6fada08e01b1420db76631a2d7ad82710afe588453ca2",
+      "metadata_sha256": "42133ce25b276aa9bed51aafd3ddcd384c4b2d8d77c1f4433321003138da3782",
+      "top_level_url": "https://x.com/thankUcrypto/status/1911830552174612674",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1911830552174612674?ref_src=twsrc%5Etfw",
+          "text": "April 14, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1911830552174612674"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-04-14T17:14:58.389Z",
+      "inner_id_times_utc": {
+        "1911830552174612674": "2025-04-14T17:14:58.389Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 116,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持开单前设想止损方案及场外保留资金。",
+      "specific_limitations": "警惕扛单上头的具体论述未显示；不据此确认实际风控执行。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-04-14 17:14",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-withdraw-and-drawdown",
+      "post_id": "1977265903944581288",
+      "source_url": "https://x.com/thankUcrypto/status/1977265903944581288",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1977265903944581288&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1977265903944581288&omit_script=true&dnt=true",
+      "response_sha256": "59ed7f5a327bf01d8858251c803f1904ea2f6ef574e5902fed0c9d007bf7920d",
+      "response_bytes": 1070,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "08de234e4c31223820255a10e4aac1825cdebcd2dd259cff5543aed58402ea18",
+      "metadata_sha256": "2792b87a04c8e18bdf94adf77103e943deb1d97d5f3d5dc65a2be3b85ec028bb",
+      "top_level_url": "https://x.com/thankUcrypto/status/1977265903944581288",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1977265903944581288?ref_src=twsrc%5Etfw",
+          "text": "October 12, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1977265903944581288"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-10-12T06:51:41.981Z",
+      "inner_id_times_utc": {
+        "1977265903944581288": "2025-10-12T06:51:41.981Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 125,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持作者自述多次小资金增长、大额回撤及强调场外现金留存。",
+      "specific_limitations": "资金金额、盈利速度、回撤与提现均为本人自述，未取得账本或独立成交验证。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-10-12 06:51",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-capacity-and-influence",
+      "post_id": "1937415336166588739",
+      "source_url": "https://x.com/thankUcrypto/status/1937415336166588739",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1937415336166588739&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1937415336166588739&omit_script=true&dnt=true",
+      "response_sha256": "00dc3a1ac3fff4dad359deada9a14e8add6d6b4c364c9d95417c7aff596a55b4",
+      "response_bytes": 1095,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "ff1aecee2b631fe892f5774cc71fe4a9742b08439c8ae03a5be93ef7233a11c9",
+      "metadata_sha256": "f8bddec21137d32349e7cbd4dc688d2d4cd183b11bd2065f48d797f2cd117034",
+      "top_level_url": "https://x.com/thankUcrypto/status/1937415336166588739",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1937415336166588739?ref_src=twsrc%5Etfw",
+          "text": "June 24, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1937415336166588739"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-06-24T07:39:46.235Z",
+      "inner_id_times_utc": {
+        "1937415336166588739": "2025-06-24T07:39:46.235Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 141,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持作者谈及资金规模、跟单资金、流动性与退出节奏。",
+      "specific_limitations": "项目方关注如何改变执行环境未显示；影响力及战绩未独立验证。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-06-24 07:39",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-exchange-data-fields",
+      "post_id": "1812157894311444786",
+      "source_url": "https://x.com/thankUcrypto/status/1812157894311444786",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1812157894311444786&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1812157894311444786&omit_script=true&dnt=true",
+      "response_sha256": "b8b4e5dddff8bb2b2b75f553653f22cc46b7be9d94333b4f968f0e97b8f65d91",
+      "response_bytes": 1243,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "251c664d94f825d1286da0863de1ddc7632345ffa201ec6fade69560b9fd993c",
+      "metadata_sha256": "665bee9e035dd636ce0a9b0a5167566b155f9f42809c583d739590e87eb019b4",
+      "top_level_url": "https://x.com/thankUcrypto/status/1812157894311444786",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1812157894311444786?ref_src=twsrc%5Etfw",
+          "text": "July 13, 2024"
+        }
+      ],
+      "inner_status_ids": [
+        "1812157894311444786"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2024-07-13T16:11:24.926Z",
+      "inner_id_times_utc": {
+        "1812157894311444786": "2024-07-13T16:11:24.926Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 168,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持熟悉交易数据字段及区分手续费率与手续费。",
+      "specific_limitations": "资金费、标记价、最新价与订单触发口径位于未取得内容或图片，不能逐项确认。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2024-07-13 16:11",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-price-versus-supply",
+      "post_id": "1907303358123442431",
+      "source_url": "https://x.com/thankUcrypto/status/1907303358123442431",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1907303358123442431&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1907303358123442431&omit_script=true&dnt=true",
+      "response_sha256": "fd70cf526f39d82ff4498656eea379616bfe674795f915ef2a5a52c6f89645bb",
+      "response_bytes": 1311,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "4b0391b71f15440b21ac4549a80b216f08654c408bbce7e3802f9cc3ae27daa2",
+      "metadata_sha256": "13695fcb99146a4eab5a7f13ae0a15b5037947303321d97d35ca11e697b72891",
+      "top_level_url": "https://x.com/thankUcrypto/status/1907303358123442431",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1907303358123442431?ref_src=twsrc%5Etfw",
+          "text": "April 2, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1907303358123442431"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-04-02T05:25:31.216Z",
+      "inner_id_times_utc": {
+        "1907303358123442431": "2025-04-02T05:25:31.216Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 169,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持低流通币价格大跌而市值未同步变化，并提出观察价格与流通市值关系。",
+      "specific_limitations": "只核验作者提出的关系与例子，未独立核对供给序列、市值计算或图片。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-04-02 05:25",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-new-token-conditions",
+      "post_id": "1923197913607569845",
+      "source_url": "https://x.com/thankUcrypto/status/1923197913607569845",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1923197913607569845&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1923197913607569845&omit_script=true&dnt=true",
+      "response_sha256": "496f7bc6ee5bbbd5794879750b2aba0573b115e8bfd77c52c0d293754362cca4",
+      "response_bytes": 1176,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "9ce16fa228ce28996752537d4a0ee1f62be6bece6ad1a9f5b9362d925d10f3f0",
+      "metadata_sha256": "e96fc63fca1d1e6a327813082d5e3c82aeafa6bd0ff20877cae5123faef0b565",
+      "top_level_url": "https://x.com/thankUcrypto/status/1923197913607569845",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1923197913607569845?ref_src=twsrc%5Etfw",
+          "text": "May 16, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1923197913607569845"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-05-16T02:04:48.550Z",
+      "inner_id_times_utc": {
+        "1923197913607569845": "2025-05-16T02:04:48.550Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 158,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持NXPC多单自述、估值与流通供给风险及额外解锁的判断。",
+      "specific_limitations": "横盘行为与跌破退出条件未显示；币量字段和成交未独立核对。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-05-16 02:04",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-regime-and-cost-basis",
+      "post_id": "2001678874531500443",
+      "source_url": "https://x.com/thankUcrypto/status/2001678874531500443",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2001678874531500443&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2001678874531500443&omit_script=true&dnt=true",
+      "response_sha256": "72c3e794f470eed60f89864344d049523fcbed3b593567ec475ce3fdbd9da529",
+      "response_bytes": 916,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "e58c1a63db42de7928dcc32a2895440f8b65a3e898f0657329a17be0eb9cd49a",
+      "metadata_sha256": "c97c7cc97d22a6b0130ac905b307328dd378c4224f757b8f7fd3ae6297519fa4",
+      "top_level_url": "https://x.com/thankUcrypto/status/2001678874531500443",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2001678874531500443?ref_src=twsrc%5Etfw",
+          "text": "December 18, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "2001678874531500443"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-12-18T15:40:07.740Z",
+      "inner_id_times_utc": {
+        "2001678874531500443": "2025-12-18T15:40:07.740Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 76,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持震荡与趋势的利润预期不同。",
+      "specific_limitations": "成本、杠杆、资金规模及当时账户持有计划未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-12-18 15:40",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-low-leverage-origin",
+      "post_id": "1810927083037868354",
+      "source_url": "https://x.com/thankUcrypto/status/1810927083037868354",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1810927083037868354&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1810927083037868354&omit_script=true&dnt=true",
+      "response_sha256": "bdf1ddd2c5afe2318c97012829831ea9dff2be448498706f6052e126b2446b90",
+      "response_bytes": 1166,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "0cded6e10a4ca246b10f0303cabe8f5998614fa7a25bb0cec86f088215c9b240",
+      "metadata_sha256": "700705f3ac3ed5dd00e01adb9be66b564e29bd150deed89ef39f3988e326aa2e",
+      "top_level_url": "https://x.com/thankUcrypto/status/1810927083037868354",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1810927083037868354?ref_src=twsrc%5Etfw",
+          "text": "July 10, 2024"
+        }
+      ],
+      "inner_status_ids": [
+        "1810927083037868354"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2024-07-10T06:40:36.651Z",
+      "inner_id_times_utc": {
+        "1810927083037868354": "2024-07-10T06:40:36.651Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 149,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持一倍以上杠杆属赌博的个人判断及独立决策。",
+      "specific_limitations": "反复爆仓、带单责任与拉长持仓周期的自述未显示，图片未读取。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2024-07-10 06:40",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-low-leverage-trade-review",
+      "post_id": "1899301797225025701",
+      "source_url": "https://x.com/thankUcrypto/status/1899301797225025701",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1899301797225025701&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1899301797225025701&omit_script=true&dnt=true",
+      "response_sha256": "d18cc8ed3ea696e86f3f52f577cb6116b55b9a7bd361ad1af7b6a3196c1e1158",
+      "response_bytes": 1229,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "f5623d712c58b19cf630bceb22e340dda3f5609b38147a30f1b44813fb95e256",
+      "metadata_sha256": "9f76398349976874c15e0a8d62ac1a598de6b4384884fcd1a02772a69d6587cf",
+      "top_level_url": "https://x.com/thankUcrypto/status/1899301797225025701",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1899301797225025701?ref_src=twsrc%5Etfw",
+          "text": "March 11, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1899301797225025701"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-03-11T03:30:10.436Z",
+      "inner_id_times_utc": {
+        "1899301797225025701": "2025-03-11T03:30:10.436Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 171,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持回顾靠行情热点增长资金及谈及超高杠杆的叙述。",
+      "specific_limitations": "多个具体2024题材及多数1至3倍、部分5倍未显示，资金增长和杠杆未独立验证。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-03-11 03:30",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-challenge-account-start",
+      "post_id": "2045492385917153611",
+      "source_url": "https://x.com/thankUcrypto/status/2045492385917153611",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2045492385917153611&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2045492385917153611&omit_script=true&dnt=true",
+      "response_sha256": "411f94da9e5b722f63f14f5fa0dd525bac02971b49097ff3773152780cd2d095",
+      "response_bytes": 1120,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "75690f0c925ae8e4eb8c36aa1838793d0593ce9ca09fcfeb85c4cea2cecfe3c9",
+      "metadata_sha256": "ffcd58a672dda72beb87267e11759f82eddf2c1c9dbcbd0ecf1c753c3cb082c0",
+      "top_level_url": "https://x.com/thankUcrypto/status/2045492385917153611",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2045492385917153611?ref_src=twsrc%5Etfw",
+          "text": "April 18, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2045492385917153611"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-04-18T13:19:22.870Z",
+      "inner_id_times_utc": {
+        "2045492385917153611": "2026-04-18T13:19:22.870Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 148,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持RAVE跌破做空、随后横盘及下跌的交易自述。",
+      "specific_limitations": "1万USDT挑战账户、ALICE交易及一天整体盈利不在可见段，图片未读取。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-04-18 13:19",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-short-vs-top-picking",
+      "post_id": "2092355382555578812",
+      "source_url": "https://x.com/thankUcrypto/status/2092355382555578812",
+      "kind": "primary",
+      "verification_status": "unverified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2092355382555578812&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2092355382555578812&omit_script=true&dnt=true",
+      "response_sha256": "88d3a9de1ae31cf39c722e9946a0c6ddca758ad4cc1820bf770fc0bcd4d5f5dc",
+      "response_bytes": 879,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "3c904f874e3a3f023ea13604630f527befd0c9dd5c57a664df73449c6498a227",
+      "metadata_sha256": "4e8e0033c4181dd038ad4021954afdc1be02f2fe8bb84afb6b4b8461947df952",
+      "top_level_url": "https://x.com/thankUcrypto/status/2092355382555578812",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1947300454343537139?ref_src=twsrc%5Etfw",
+          "text": "July 21, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1947300454343537139"
+      ],
+      "identity_consistent": false,
+      "requested_id_time_utc": "2026-08-25T20:56:11.941Z",
+      "inner_id_times_utc": {
+        "1947300454343537139": "2025-07-21T14:19:42.065Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 65,
+      "media_link_present": false,
+      "supported_scope": "返回文本谈及做空快进快出及弱势信号，但不能归属于请求的帖子ID。",
+      "specific_limitations": "请求2092355382555578812，正文日期锚点却为1947300454343537139（2025-07-21），两次重试相同。牛市摸顶大亏及另引2026-08-31帖亦未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-08-25 20:56",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true,
+      "saved_conflict_retries": [
+        {
+          "post_id": "2092355382555578812",
+          "attempt": 1,
+          "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2092355382555578812&omit_script=true&dnt=true&_verification=1-1798708020",
+          "fetched_at_utc": "2026-12-31T09:07:01+00:00",
+          "sha256": "88d3a9de1ae31cf39c722e9946a0c6ddca758ad4cc1820bf770fc0bcd4d5f5dc",
+          "html_status_ids": [
+            "1947300454343537139"
+          ],
+          "bytes": 879
+        },
+        {
+          "post_id": "2092355382555578812",
+          "attempt": 2,
+          "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2092355382555578812&omit_script=true&dnt=true&_verification=2-1798708021",
+          "fetched_at_utc": "2026-12-31T09:07:01+00:00",
+          "sha256": "88d3a9de1ae31cf39c722e9946a0c6ddca758ad4cc1820bf770fc0bcd4d5f5dc",
+          "html_status_ids": [
+            "1947300454343537139"
+          ],
+          "bytes": 879
+        }
+      ]
+    },
+    {
+      "record_id": "x-no-short-without-weakness",
+      "post_id": "2086340408263770130",
+      "source_url": "https://x.com/thankUcrypto/status/2086340408263770130",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2086340408263770130&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2086340408263770130&omit_script=true&dnt=true",
+      "response_sha256": "d62e19d169fdcfed483983ca6a2bba66f676e38650bf4028b6cce3ae41e2baf7",
+      "response_bytes": 1131,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "1735c28a2490be0cace69ccb27b127f51b071cd136e40e4112a08077ca27e8fb",
+      "metadata_sha256": "8a5ded6538473d074ba258e267c1965c9026e1a1c6aaa41f63a2d86588c9bc91",
+      "top_level_url": "https://x.com/thankUcrypto/status/2086340408263770130",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2086340408263770130?ref_src=twsrc%5Etfw",
+          "text": "August 9, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2086340408263770130"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-08-09T06:34:50.317Z",
+      "inner_id_times_utc": {
+        "2086340408263770130": "2026-08-09T06:34:50.317Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 138,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持当时4小时无阴线不做空、只做多单波段，以及等待小币持仓量上升再加仓的个人判断。",
+      "specific_limitations": "这是当时经验判断，不能推出普遍安全性；未独立核对K线或持仓量。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-08-09 06:34",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-ath-staggered-tp",
+      "post_id": "2095758457182020031",
+      "source_url": "https://x.com/thankUcrypto/status/2095758457182020031",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2095758457182020031&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2095758457182020031&omit_script=true&dnt=true",
+      "response_sha256": "e6d5588d48dac7e1fe47d3a974d468baa3b738dbbf2a4e01a9e36e6b186aedc3",
+      "response_bytes": 1020,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "70c84dfe7b93d7e5fbe2a35221e07ae914add69bb6e01d31661dacd4ad0237d5",
+      "metadata_sha256": "dcce55cdb75e9e5c5e6bd0afa07714adf6b442a11a2196b48f1bc02bea9185ca",
+      "top_level_url": "https://x.com/thankUcrypto/status/2095758457182020031",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2095758457182020031?ref_src=twsrc%5Etfw",
+          "text": "September 4, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2095758457182020031"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-09-04T06:18:48.158Z",
+      "inner_id_times_utc": {
+        "2095758457182020031": "2026-09-04T06:18:48.158Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 112,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持ZEC新高后不猜顶，以880突破为基点分档止盈并保留三成仓位的计划。",
+      "specific_limitations": "20%、50%、70%及目标1200是当笔计划自述，未验证实际成交或实现收益。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-09-04 06:18",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-long-short-ratio-squeeze",
+      "post_id": "1905829161035600298",
+      "source_url": "https://x.com/thankUcrypto/status/1905829161035600298",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905829161035600298&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905829161035600298&omit_script=true&dnt=true",
+      "response_sha256": "4a035c99daac709c3663ab07d5692bd0904088c21bf6c301bcb05eb55551076d",
+      "response_bytes": 1221,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "8d7baa6b99711ade4ae4c32d29de19daaaa0c99f25e96af5fb97342e0721726a",
+      "metadata_sha256": "3b39aa6f28fe05490a99e9491191060876f2bf4299b0f36061a2c021bf7e7801",
+      "top_level_url": "https://x.com/thankUcrypto/status/1905829161035600298",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1905829161035600298?ref_src=twsrc%5Etfw",
+          "text": "March 29, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1905829161035600298"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-03-29T03:47:35.241Z",
+      "inner_id_times_utc": {
+        "1905829161035600298": "2025-03-29T03:47:35.241Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 169,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持作者把极端多空比与大资金多头、圆弧底或收敛联系起来。",
+      "specific_limitations": "逐级空单止损推升价格及现货套保背景不在可见段；多空比解释是作者观点。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-03-29 03:47",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-path-dependence-and-ceiling",
+      "post_id": "1905928891296014569",
+      "source_url": "https://x.com/thankUcrypto/status/1905928891296014569",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:05:59+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905928891296014569&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905928891296014569&omit_script=true&dnt=true",
+      "response_sha256": "a1af082a08dcaf2b78c3e82987b181055dd226d7aa423dac96a2951803e8c489",
+      "response_bytes": 1099,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "f4136bd2e812b30918973d62925663c86af82d790086da77fee6c6e9d17c5b78",
+      "metadata_sha256": "07af4dae82f1a80e2ef63d8bd81931fa8e08a63b6eb0872f69369a2cd359c76a",
+      "top_level_url": "https://x.com/thankUcrypto/status/1905928891296014569",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1905928891296014569?ref_src=twsrc%5Etfw",
+          "text": "March 29, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1905928891296014569"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-03-29T10:23:52.788Z",
+      "inner_id_times_utc": {
+        "1905928891296014569": "2025-03-29T10:23:52.788Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 126,
+      "media_link_present": false,
+      "supported_scope": "主帖支持警惕路径依赖及逆势摸空；关联1905942089226956919支持龙头抬高板块市值天花板。",
+      "specific_limitations": "关联1905837387638518187亦截断，其可见内容未支持5000万市值以下究极PVP，该复合摘要只能部分核验。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-03-29 10:23",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-weekend-and-catchup-drop",
+      "post_id": "2113237843082682570",
+      "source_url": "https://x.com/thankUcrypto/status/2113237843082682570",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2113237843082682570&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2113237843082682570&omit_script=true&dnt=true",
+      "response_sha256": "6edfbcd0bf07dadf8b6386cfb28fac6d8203d98b023551577ec54a62f617e339",
+      "response_bytes": 1052,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "8572652de31040c8fb86c4c1bda24d1b4c5341ef9550d6562e9d2c69db638272",
+      "metadata_sha256": "64612bcd9935678ae8cb2a2e16e01afb650b33e7f8da11c1c62b4e8cb12b19ed",
+      "top_level_url": "https://x.com/thankUcrypto/status/2113237843082682570",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2113237843082682570?ref_src=twsrc%5Etfw",
+          "text": "October 22, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2113237843082682570"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-10-22T11:55:38.508Z",
+      "inner_id_times_utc": {
+        "2113237843082682570": "2026-10-22T11:55:38.508Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 119,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持外盘普跌而加密高位、流动性缺乏及少量资金控盘的作者判断。",
+      "specific_limitations": "数日快速补跌及周一股指期货开盘前平仓未显示；条件所引2026-09-06、2026-10-24帖不在本次42帖范围。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-10-22 11:55",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-data-day-cross-asset-exit",
+      "post_id": "2121243901801701402",
+      "source_url": "https://x.com/thankUcrypto/status/2121243901801701402",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121243901801701402&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121243901801701402&omit_script=true&dnt=true",
+      "response_sha256": "33f14deb7835f34de7c859cad9c69dc16b794f25d42a14fe6a0b7431fdbb1eb8",
+      "response_bytes": 966,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "3dc7a2b7b866220762c116c00afab749666bce8019611ba18b984205098f90c5",
+      "metadata_sha256": "c8e4ea1bdf3ff89b5971fdef9885f8cae2a95981f9cbec4cea3a875a6563e448",
+      "top_level_url": "https://x.com/thankUcrypto/status/2121243901801701402",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2121243901801701402?ref_src=twsrc%5Etfw",
+          "text": "November 13, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2121243901801701402"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-13T14:08:51.652Z",
+      "inner_id_times_utc": {
+        "2121243901801701402": "2026-11-13T14:08:51.652Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 90,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持PPI数据日的流动性博弈及追涨、止损空单推动反弹的观点。",
+      "specific_limitations": "黄金XAU向下插针、带杠杆多单立即止盈离场未显示。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-11-13 14:08",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-cycle-ma120-discipline",
+      "post_id": "2121067893916041341",
+      "source_url": "https://x.com/thankUcrypto/status/2121067893916041341",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121067893916041341&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121067893916041341&omit_script=true&dnt=true",
+      "response_sha256": "94e0f2c7e74c6622ffa6fd89cfc763f843ac2c22bcca7454214c0bce8c9e5179",
+      "response_bytes": 1228,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "4dff306e0bebc5031b8cc39a8e89776049da3cf910ee17b3a6f16b7137faae88",
+      "metadata_sha256": "cd43c5741c646379bb8d1b015dfd20ffecde1298ee16c679c1bc99c7b959e57c",
+      "top_level_url": "https://x.com/thankUcrypto/status/2121067893916041341",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2121067893916041341?ref_src=twsrc%5Etfw",
+          "text": "November 13, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2121067893916041341"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-13T02:29:28.102Z",
+      "inner_id_times_utc": {
+        "2121067893916041341": "2026-11-13T02:29:28.102Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 171,
+      "media_link_present": true,
+      "supported_scope": "主帖支持跌破日线MA120后警示做多及认知获利、周期亏损的总结；关联2121079891747860719支持敬畏周期。",
+      "specific_limitations": "均线、价格与亏损归因只核验来源表述，未独立计算历史行情或证明因果。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-11-13 02:29",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-position-bias-and-positioning",
+      "post_id": "2039029392706568437",
+      "source_url": "https://x.com/thankUcrypto/status/2039029392706568437",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2039029392706568437&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2039029392706568437&omit_script=true&dnt=true",
+      "response_sha256": "eee01976d50a19b1838a0780d0c255bfb92cacc0a6625bcc95fdaf5b396ac5d1",
+      "response_bytes": 1213,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "06a6ce4a301827377e60abf7be6f606d2ef9933c8a5f6d374e1d355069c2bf20",
+      "metadata_sha256": "8fd34d5b34f81be9153ec3b65b3572748856e50a96fdf42072530365230b4c5d",
+      "top_level_url": "https://x.com/thankUcrypto/status/2039029392706568437",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2039029392706568437?ref_src=twsrc%5Etfw",
+          "text": "March 31, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2039029392706568437"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-03-31T17:17:45.212Z",
+      "inner_id_times_utc": {
+        "2039029392706568437": "2026-03-31T17:17:45.212Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 163,
+      "media_link_present": true,
+      "supported_scope": "主帖可见段落支持持仓影响宏观消息解读的观点。",
+      "specific_limitations": "关联2119888081277124859内层锚点为2099801682448158847（2026-09-15），与请求2026-11-09帖冲突；高位利好兑现与低位利空出尽的后半摘要未可靠核验。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-03-31 17:17",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-cross-exchange-transfer-friction",
+      "post_id": "1716731361309184043",
+      "source_url": "https://x.com/thankUcrypto/status/1716731361309184043",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1716731361309184043&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1716731361309184043&omit_script=true&dnt=true",
+      "response_sha256": "5f2393eb654b3908286ae7b521057223432e981764e1b4b3a9a026f84f4917f5",
+      "response_bytes": 1117,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "0a9977716d46fe303e77d963bacab15ed8e59ef31c6a2153e7cf89f61fe0c7e7",
+      "metadata_sha256": "b33641df640075c5c3311f1845dea8758a27757fe88b2f30e2d522244202319e",
+      "top_level_url": "https://x.com/thankUcrypto/status/1716731361309184043",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1716731361309184043?ref_src=twsrc%5Etfw",
+          "text": "October 24, 2023"
+        }
+      ],
+      "inner_status_ids": [
+        "1716731361309184043"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2023-10-24T08:20:26.519Z",
+      "inner_id_times_utc": {
+        "1716731361309184043": "2023-10-24T08:20:26.519Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 177,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持Upbit MINA溢价、仅Mina网络充值、币安提币库存不足及转入后可能卖压的作者解释。",
+      "specific_limitations": "只核验历史来源表述，未独立检查当时库存、链上转账、充提规则或套利成交。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2023-10-24 16:20",
+      "indexed_source_timezone": "UTC+8",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-nvda-peer-earnings-preprice",
+      "post_id": "2049854247400095916",
+      "source_url": "https://x.com/thankUcrypto/status/2049854247400095916",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2049854247400095916&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2049854247400095916&omit_script=true&dnt=true",
+      "response_sha256": "634f4077ae803e932995f5f70ece3fbaa39b185c946072418a17b34c556107ce",
+      "response_bytes": 1046,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "6c1359355da770398b2ed8d26b5484324d04da5cc7d42b81e8655d955a0b8375",
+      "metadata_sha256": "ed5bb25c24759a9e867aeb92044ed43327da433e685ed3bab36d310390ec562d",
+      "top_level_url": "https://x.com/thankUcrypto/status/2049854247400095916",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2049854247400095916?ref_src=twsrc%5Etfw",
+          "text": "April 30, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2049854247400095916"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-04-30T14:11:51.687Z",
+      "inner_id_times_utc": {
+        "2049854247400095916": "2026-04-30T14:11:51.687Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 116,
+      "media_link_present": true,
+      "supported_scope": "主帖支持同行财报的AI资本开支不确定性可提前影响英伟达定价；关联帖分别自述改做NVDA空单、平空及账户收益率2300%。",
+      "specific_limitations": "相对走弱与提前预判做空窗口未在主帖直接显示。2051295448024088773说转做空而非止盈，2051716545953575300才说平空；收益与成交未独立验证。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-04-30 14:11",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-nvda-chip-cost-basis-dip",
+      "post_id": "2120094867930087807",
+      "source_url": "https://x.com/thankUcrypto/status/2120094867930087807",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120094867930087807&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120094867930087807&omit_script=true&dnt=true",
+      "response_sha256": "7c879968b630e154de0f696bc6e916e4301e37a700e53de06390ee8e70d151fa",
+      "response_bytes": 995,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "9d2f4b4a8d3b5e852d68dddbc5628fa920a2f851b1d20b614125745b87c5519e",
+      "metadata_sha256": "8a54ae687a6932fae896d90ea3200ce64230f0bf28d170fae61b77ac4878d781",
+      "top_level_url": "https://x.com/thankUcrypto/status/2120094867930087807",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2120094867930087807?ref_src=twsrc%5Etfw",
+          "text": "November 10, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2120094867930087807"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-10T10:03:00.629Z",
+      "inner_id_times_utc": {
+        "2120094867930087807": "2026-11-10T10:03:00.629Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 103,
+      "media_link_present": false,
+      "supported_scope": "主帖支持英伟达与美光回撤及一年持有成本的比较；关联2120151172153778282支持ANT估值下调后平多及CPI前退出计划。",
+      "specific_limitations": "均为作者价格解释、消息判断与交易自述，未验证成本分布、ANT消息、宏观事实或交割。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-11-10 10:03",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-nvda-leadership-and-sentiment",
+      "post_id": "2120896324006732148",
+      "source_url": "https://x.com/thankUcrypto/status/2120896324006732148",
+      "kind": "primary",
+      "verification_status": "verified",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120896324006732148&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120896324006732148&omit_script=true&dnt=true",
+      "response_sha256": "e3f2bc6d24295efdad0f823821c39ea928485cfb8d1137624fea2982cc61a1e1",
+      "response_bytes": 1124,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "401239c6e0f0bf928c52ca1e9094580b94053962ad5d4b4b47e3116d46786bcf",
+      "metadata_sha256": "3c5f3db3ccf24bc496396a11bbaf550700e7f45807ce0685982d8c668467a314",
+      "top_level_url": "https://x.com/thankUcrypto/status/2120896324006732148",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2120896324006732148?ref_src=twsrc%5Etfw",
+          "text": "November 12, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2120896324006732148"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-12T15:07:42.648Z",
+      "inner_id_times_utc": {
+        "2120896324006732148": "2026-11-12T15:07:42.648Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 140,
+      "media_link_present": false,
+      "supported_scope": "主帖支持短期反弹与长期确定性下降的区分；关联2119551677149921371及2120720964174696753分别支持情绪踩踏交易自述与罢免风险预测。",
+      "specific_limitations": "人物事件、罢免、公司前景与盈利数字仅确认作者说过，未证实事实或成交。2119551677149921371为11月8日UTC、11月9日UTC+8，索引相关日期未注明时区。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2026-11-12 15:07",
+      "indexed_source_timezone": "UTC",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": "x-grid-black-swan-risk",
+      "post_id": "1980995614629630064",
+      "source_url": "https://x.com/thankUcrypto/status/1980995614629630064",
+      "kind": "primary",
+      "verification_status": "partial",
+      "verification_scope": "indexed_summary_and_source_attributable_conditions",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1980995614629630064&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1980995614629630064&omit_script=true&dnt=true",
+      "response_sha256": "71016f6d791b65d33ec77b8a3551436d0dc52a7ce7b7b3276687cddca1377262",
+      "response_bytes": 1126,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "649c449ba984ccc90de9544497681e0958d9cdb3447eee670bab09b27e390737",
+      "metadata_sha256": "890812671db40053d619de921c3001548d2ed2614cc76e7cebdabd6482e3a1fe",
+      "top_level_url": "https://x.com/thankUcrypto/status/1980995614629630064",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1980995614629630064?ref_src=twsrc%5Etfw",
+          "text": "October 22, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1980995614629630064"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-10-22T13:52:14.303Z",
+      "inner_id_times_utc": {
+        "1980995614629630064": "2025-10-22T13:52:14.303Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 131,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持窄幅震荡适用网格、反对所有行情均用网格及杠杆合约网格黑天鹅风险的观点。",
+      "specific_limitations": "长期利润全部吞掉并击穿本金的完整推导未显示；10.11爆仓为作者推测，另引直播不属本次帖文核验。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "indexed_source_date": "2025-10-22 21:52",
+      "indexed_source_timezone": "UTC+8",
+      "indexed_minute_matches_requested_id_in_timezone": true
+    },
+    {
+      "record_id": null,
+      "post_id": "1905837387638518187",
+      "source_url": "https://x.com/thankUcrypto/status/1905837387638518187",
+      "kind": "related",
+      "verification_status": "partial",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905837387638518187&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905837387638518187&omit_script=true&dnt=true",
+      "response_sha256": "af025fde465d9dd35bcaaab112951a6144a6aba61cbf6dd90f0c20bffb083878",
+      "response_bytes": 1155,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "596b6269211c88ef01e43f3294c8406576f0e842faab67efe20b9e8ea4e2a973",
+      "metadata_sha256": "ab51123f8b8bf0efdac7c4046165f9e6a7e613ae831ac6773ed047e57962ef13",
+      "top_level_url": "https://x.com/thankUcrypto/status/1905837387638518187",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1905837387638518187?ref_src=twsrc%5Etfw",
+          "text": "March 29, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1905837387638518187"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-03-29T04:20:16.616Z",
+      "inner_id_times_utc": {
+        "1905837387638518187": "2025-03-29T04:20:16.616Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 142,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持转发教学帖及跟随走势的个人交易方法。",
+      "specific_limitations": "文本截断，未显示5000万以下究极PVP；转发目标、教学帖全文和图片未读。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "1905942089226956919",
+      "source_url": "https://x.com/thankUcrypto/status/1905942089226956919",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905942089226956919&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F1905942089226956919&omit_script=true&dnt=true",
+      "response_sha256": "270fb8b39bdfd73316882a35e0db04cf27af8fa9146360c8793b9912a1e38a32",
+      "response_bytes": 1077,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "90bd8b412d2d87e46933b695ce2f76303f7bac441ac72661331902f95561ac34",
+      "metadata_sha256": "55091670f63e93aaedb832a5fe80053a410163a7c0c476285f3b912931d43fc8",
+      "top_level_url": "https://x.com/thankUcrypto/status/1905942089226956919",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/1905942089226956919?ref_src=twsrc%5Etfw",
+          "text": "March 29, 2025"
+        }
+      ],
+      "inner_status_ids": [
+        "1905942089226956919"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2025-03-29T11:16:19.420Z",
+      "inner_id_times_utc": {
+        "1905942089226956919": "2025-03-29T11:16:19.420Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 130,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持TST上涨抬升BSC新MEME板块天花板，举6000万到7000万市值例。",
+      "specific_limitations": "只是作者板块解释，未独立核对市值或验证因果。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2051295448024088773",
+      "source_url": "https://x.com/thankUcrypto/status/2051295448024088773",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2051295448024088773&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2051295448024088773&omit_script=true&dnt=true",
+      "response_sha256": "745f5002f08ac5e52ad168501aefe4551e014110c10c7547bb8f4805e62e33ed",
+      "response_bytes": 809,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "56a782d31a182f90242bdd966083319b48b4b00a81b51a9bb39471549c6d8136",
+      "metadata_sha256": "5741e8dbfa8db26dcf1395d5a07785470f98cc7c95a64f6172c9aaa29631c4d4",
+      "top_level_url": "https://x.com/thankUcrypto/status/2051295448024088773",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2051295448024088773?ref_src=twsrc%5Etfw",
+          "text": "May 4, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2051295448024088773"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-05-04T13:38:40.692Z",
+      "inner_id_times_utc": {
+        "2051295448024088773": "2026-05-04T13:38:40.692Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 46,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持作者转做NVDA空单的自述。",
+      "specific_limitations": "这条不是空单止盈记录；未见交割单，图片未读取。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2051716545953575300",
+      "source_url": "https://x.com/thankUcrypto/status/2051716545953575300",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2051716545953575300&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2051716545953575300&omit_script=true&dnt=true",
+      "response_sha256": "d4fb4ae14e0aea5feb188c04f39a4855923f56969a46fa313ec4ae3eaca87961",
+      "response_bytes": 819,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "d65e0b370965c37648137fdeb70507924465f290d83be0f6043de69e97fb2fe8",
+      "metadata_sha256": "2a6eeaf0c352cc0156a30f6a458965369c057250fc07341bdd681a01cde91d82",
+      "top_level_url": "https://x.com/thankUcrypto/status/2051716545953575300",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2051716545953575300?ref_src=twsrc%5Etfw",
+          "text": "May 5, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2051716545953575300"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-05-05T17:31:58.262Z",
+      "inner_id_times_utc": {
+        "2051716545953575300": "2026-05-05T17:31:58.262Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 50,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持作者称已退出英伟达空单、账号收益率重回2300%。",
+      "specific_limitations": "收益为本人自述，无独立账本或交割单核验，图片未读。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2119551677149921371",
+      "source_url": "https://x.com/thankUcrypto/status/2119551677149921371",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119551677149921371&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119551677149921371&omit_script=true&dnt=true",
+      "response_sha256": "ec5273d2b309d1b4848cc2ebf012700c8ed5a904316e03c793740adb47bd82df",
+      "response_bytes": 994,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "a56fed7eda96282d203061dbad49fce8ae75dca6f0d8c79f88c170bdf52a34cc",
+      "metadata_sha256": "8ce43a73543e1942f212ff067cfee339f9e6c4d8aa5ce1ae9339afeaf0395802",
+      "top_level_url": "https://x.com/thankUcrypto/status/2119551677149921371",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2119551677149921371?ref_src=twsrc%5Etfw",
+          "text": "November 8, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2119551677149921371"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-08T22:04:33.855Z",
+      "inner_id_times_utc": {
+        "2119551677149921371": "2026-11-08T22:04:33.855Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 100,
+      "media_link_present": true,
+      "supported_scope": "可见段落支持作者把悲观情绪归因于英伟达人物事件并自述周末交易与带单盈利。",
+      "specific_limitations": "不证实人物事件或因果归因，也不证实1M盈利及820万账户金额，图片未读。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2119888081277124859",
+      "source_url": "https://x.com/thankUcrypto/status/2119888081277124859",
+      "kind": "related",
+      "verification_status": "unverified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119888081277124859&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119888081277124859&omit_script=true&dnt=true",
+      "response_sha256": "87550bbacadcae0ac623a39f18d946b82aa298c7ac84fd1d2ca83237c13d4f2a",
+      "response_bytes": 1053,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "5b2ebfa22a8609a8f966b5cbad6f15fb6dff603df41734b31b3198d049051e7b",
+      "metadata_sha256": "6840f5ecf4d3fa7970c986299a7f06bde1b8977ac406c90fdc58015f01fff324",
+      "top_level_url": "https://x.com/thankUcrypto/status/2119888081277124859",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2099801682448158847?ref_src=twsrc%5Etfw",
+          "text": "September 15, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2099801682448158847"
+      ],
+      "identity_consistent": false,
+      "requested_id_time_utc": "2026-11-09T20:21:18.849Z",
+      "inner_id_times_utc": {
+        "2099801682448158847": "2026-09-15T10:05:08.181Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": true,
+      "visible_character_count": 112,
+      "media_link_present": false,
+      "supported_scope": "可见返回文本讨论市场高位与看跌共识，但其来源身份冲突。",
+      "specific_limitations": "请求2119888081277124859，内层日期锚点为2099801682448158847（2026-09-15），两次重试相同。不能证明2026-11-09帖或高低位消息定价的完整摘要。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification",
+      "saved_conflict_retries": [
+        {
+          "post_id": "2119888081277124859",
+          "attempt": 1,
+          "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119888081277124859&omit_script=true&dnt=true&_verification=1-1798708020",
+          "fetched_at_utc": "2026-12-31T09:07:00+00:00",
+          "sha256": "87550bbacadcae0ac623a39f18d946b82aa298c7ac84fd1d2ca83237c13d4f2a",
+          "html_status_ids": [
+            "2099801682448158847"
+          ],
+          "bytes": 1053
+        },
+        {
+          "post_id": "2119888081277124859",
+          "attempt": 2,
+          "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2119888081277124859&omit_script=true&dnt=true&_verification=2-1798708020",
+          "fetched_at_utc": "2026-12-31T09:07:01+00:00",
+          "sha256": "87550bbacadcae0ac623a39f18d946b82aa298c7ac84fd1d2ca83237c13d4f2a",
+          "html_status_ids": [
+            "2099801682448158847"
+          ],
+          "bytes": 1053
+        }
+      ]
+    },
+    {
+      "record_id": null,
+      "post_id": "2120151172153778282",
+      "source_url": "https://x.com/thankUcrypto/status/2120151172153778282",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:00+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120151172153778282&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120151172153778282&omit_script=true&dnt=true",
+      "response_sha256": "a350eb42541de810e300c45109d78e9a27ca31e4c4328560a776505714d795df",
+      "response_bytes": 1076,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "4ee022e6a36bcda9224469bcc13a9d93222f3de33be64897b164cff3603f6aa9",
+      "metadata_sha256": "b2e953fa5fb5692c5afd5c11c65f74e8f74c907180430692b2168ee08ea1a1ca",
+      "top_level_url": "https://x.com/thankUcrypto/status/2120151172153778282",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2120151172153778282?ref_src=twsrc%5Etfw",
+          "text": "November 10, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2120151172153778282"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-10T13:46:44.602Z",
+      "inner_id_times_utc": {
+        "2120151172153778282": "2026-11-10T13:46:44.602Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 130,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持ANT估值改变后平英伟达多单以及CPI前本有平仓计划的自述。",
+      "specific_limitations": "未核验ANT估值、联储言论、CPI或加息判断，成交未独立核验。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2120720964174696753",
+      "source_url": "https://x.com/thankUcrypto/status/2120720964174696753",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:01+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120720964174696753&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2120720964174696753&omit_script=true&dnt=true",
+      "response_sha256": "5e04b7baffebb1c07b4dd1ece73a2f57f33efb49b28e3b4076a7ad61302f5949",
+      "response_bytes": 971,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "39fcfb0931bfe9bdcdd9198a96edb8e6271a8bc9e5a01e2fd7150c7771514218",
+      "metadata_sha256": "911e87d644bb4add32fe66b2f1aac29c0a10bb4d1b2d38f974fd44868839b858",
+      "top_level_url": "https://x.com/thankUcrypto/status/2120720964174696753",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2120720964174696753?ref_src=twsrc%5Etfw",
+          "text": "November 12, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2120720964174696753"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-12T03:30:53.606Z",
+      "inner_id_times_utc": {
+        "2120720964174696753": "2026-11-12T03:30:53.606Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 87,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持罢免概率及对英伟达、上下游和AMD影响的作者预测。",
+      "specific_limitations": "这是预测和作者消息判断，不能当作罢免已发生或影响已实现的证明。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    },
+    {
+      "record_id": null,
+      "post_id": "2121079891747860719",
+      "source_url": "https://x.com/thankUcrypto/status/2121079891747860719",
+      "kind": "related",
+      "verification_status": "verified",
+      "verification_scope": "related_claim_scope_only",
+      "observed_at_utc": "2026-12-31T09:06:01+00:00",
+      "http_status": 200,
+      "requested_endpoint": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121079891747860719&omit_script=true&dnt=true",
+      "response_url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FthankUcrypto%2Fstatus%2F2121079891747860719&omit_script=true&dnt=true",
+      "response_sha256": "ce3836bc89a1b31c48d748d788ac1200a4eadc29f24ce9b2a6c8924b687ef9c9",
+      "response_bytes": 931,
+      "capture_hash_and_length_match": true,
+      "visible_sha256": "1f76b281c89d8f2d101bd80940fae402d353046537c84cdd32a1c9fd805bbe9c",
+      "metadata_sha256": "21776e470dbf4f4857d6403d1f1c1ea338b91f3baaadfb979f78b0250fcf3cf1",
+      "top_level_url": "https://x.com/thankUcrypto/status/2121079891747860719",
+      "author_name": "allincrypto 熬鹰资本 🇨🇳",
+      "author_url": "https://x.com/thankUcrypto",
+      "date_status_anchors": [
+        {
+          "url": "https://x.com/thankUcrypto/status/2121079891747860719?ref_src=twsrc%5Etfw",
+          "text": "November 13, 2026"
+        }
+      ],
+      "inner_status_ids": [
+        "2121079891747860719"
+      ],
+      "identity_consistent": true,
+      "requested_id_time_utc": "2026-11-13T03:17:08.608Z",
+      "inner_id_times_utc": {
+        "2121079891747860719": "2026-11-13T03:17:08.608Z"
+      },
+      "inner_date_labels_match_inner_id_utc_date": true,
+      "ellipsis_present": false,
+      "visible_character_count": 81,
+      "media_link_present": false,
+      "supported_scope": "可见段落支持交易手法多样而周期仍构成约束的作者观点。",
+      "specific_limitations": "仅为观点来源核验，不是周期决定结果的实证验证。",
+      "trade_verification": "source_self_report_only; no independent order/fill/account verification"
+    }
+  ]
+}

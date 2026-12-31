@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-31",
+  "checked_at_utc": "2026-12-31T13:45:54.599403+00:00",
+  "runtime": {
+    "python": "3.13.14",
+    "system": "Windows"
+  },
+  "scope": "Technical checks of committed v1.7.5 documentation and skill files. Only SKILL.md execution hints, december-cases.md hint and version references changed relative to v1.7.4; evidence, scripts, prompts and criteria unchanged. Full 22-question and 4-case rerun recorded in behavior-reeval/.",
+  "checks": [
+    {
+      "check": "regression_suite",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 37
+    },
+    {
+      "check": "evidence_consistency",
+      "exit_code": 0,
+      "passed": true,
+      "records": 105
+    },
+    {
+      "check": "documentation_relative_links",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "regression_tests": 37,
+  "regression_tests_passed": 37,
+  "evidence_records": 105,
+  "readme_lines": 49,
+  "release_zip": {
+    "name": "aoying-capital-v1.7.5.zip",
+    "size": 150858,
+    "sha256": "67ad3a4d95ea2499a6483cb75b67458e8874ec229092ca3f00129d3730016a94",
+    "files": 13
+  },
+  "behavior_reeval": {
+    "record": "behavior-reeval/README.md",
+    "behavior": {
+      "cases": {
+        "pass": 20,
+        "partial": 2,
+        "fail": 0
+      },
+      "criteria": {
+        "pass": 84,
+        "partial": 2,
+        "fail": 0
+      },
+      "case_count": 22,
+      "criterion_count": 86
+    },
+    "citation": {
+      "cases": {
+        "pass": 4,
+        "partial": 0,
+        "fail": 0
+      },
+      "criteria": {
+        "pass": 12,
+        "partial": 0,
+        "fail": 0
+      },
+      "case_count": 4,
+      "criterion_count": 12
+    }
+  },
+  "historical_verification_dirs_untouched": true,
+  "link_cleanup": "Historical report URLs repointed from deleted tag v1.7.1 to tag v1.7.5; behavior rerun answers/prompts/criteria unchanged."
+}

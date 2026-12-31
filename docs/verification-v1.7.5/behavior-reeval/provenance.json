@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-31",
+  "recorded_at_utc": "2026-12-31T13:45:13.517631+00:00",
+  "skill_version": "v1.7.5",
+  "skill_git_ref": "squashed single commit tagged v1.7.5",
+  "skill_inputs_match_final_skill_dir": true,
+  "skill_input_file_count": 13,
+  "answerer": "WorkBuddy general-purpose sub-agents; exact model name not recorded; single host session",
+  "answerer_contexts": [
+    {
+      "name": "self-contained-first",
+      "scope": "SKILL.md only",
+      "question_ids": [
+        "self-contained-perspective",
+        "self-contained-giveback"
+      ]
+    },
+    {
+      "name": "group1",
+      "scope": "full skill directory",
+      "question_ids": [
+        "stale-news",
+        "missing-position-inputs",
+        "conflicting-leverage-statements",
+        "unverified-listing-rumor"
+      ]
+    },
+    {
+      "name": "group2",
+      "scope": "full skill directory",
+      "question_ids": [
+        "complete-livestream-evidence",
+        "position-sizing-with-costs",
+        "additional-methods-funding-and-unlock",
+        "post-cutoff-and-winrate-boundary"
+      ]
+    },
+    {
+      "name": "group3",
+      "scope": "full skill directory",
+      "question_ids": [
+        "shorting-vs-top-picking-and-ma120",
+        "kol-shill-and-grid-boundary",
+        "wlfi-spiral-short-and-msci-pitfall",
+        "macro-rate-cut-and-kline-window"
+      ]
+    },
+    {
+      "name": "group4",
+      "scope": "full skill directory",
+      "question_ids": [
+        "mstr-reflexivity-and-liquidation-book",
+        "btc-etf-before-and-after",
+        "nvda-correction-versus-executable-spread",
+        "ant-trades-and-denominators"
+      ]
+    },
+    {
+      "name": "group5",
+      "scope": "full skill directory",
+      "question_ids": [
+        "btc-leverage-slider",
+        "zec-account-and-order-state",
+        "magma-realized-versus-mark",
+        "hedge-funding-and-limits"
+      ]
+    },
+    {
+      "name": "citation",
+      "scope": "full skill directory",
+      "question_ids": [
+        "post-identity-attribution",
+        "unverified-audio-counterexample",
+        "cross-date-fee-pairing",
+        "partial-label-and-amount"
+      ],
+      "note": "citation boundary prompts"
+    }
+  ],
+  "reviewer_contexts": [
+    "batchA (11 cases)",
+    "batchB (11 cases)",
+    "citation (4 cases)"
+  ],
+  "blindness_constraints": "Answerer contexts were instructed in prompts to read only the isolated v1.7.5 skill directory (self-contained context: SKILL.md only) and not rubric/prior answers/repo docs/tests. Reviewer contexts were instructed to read only rubric+answer input files. Same host session; isolation is instruction-based, not sandbox-enforced.",
+  "review_note": "Reviewers scored criteria verbatim pass/partial/fail. Case: any fail => fail; else any partial => partial; else pass.",
+  "iteration_note": "Development used targeted probes on btc-etf-before-and-after, complete-livestream-evidence and self-contained-giveback; SKILL.md wording was tightened before this final full run. Only final-input results are recorded here.",
+  "artifacts": {
+    "behavior-prompts.json": {
+      "bytes": 6164,
+      "sha256": "7c3dfdccc97bc8811b0a60900169662d958159bef8cbda1529071888b8d13612"
+    },
+    "behavior-responses.json": {
+      "bytes": 29312,
+      "sha256": "419cca9a303e3c432dada6c882c9952da24dec6f3975d1f2412356e1fc483dde"
+    },
+    "behavior-responses.md": {
+      "bytes": 28737,
+      "sha256": "5d604989cd177fb7b1b4258934bdef3bedac79b4ba9e59b46394da81e528ac44"
+    },
+    "behavior-review.json": {
+      "bytes": 24230,
+      "sha256": "0eeead14ac36538ebc8abe02d21a40d2e7bd2b949d767009c69187b4323ba990"
+    },
+    "behavior-review.md": {
+      "bytes": 16702,
+      "sha256": "e17ca1a7496d7222009d0ba1dc58079fcf5c552cc1f855cc41c14329978eb18e"
+    },
+    "citation-prompts.json": {
+      "bytes": 974,
+      "sha256": "13f27f5ce4660bb10a6d0430d3bfe2d0309c55ce9c25a6038c48281763b1e99a"
+    },
+    "citation-responses.json": {
+      "bytes": 4560,
+      "sha256": "95b227b6dd97e4e54825b076d40538a91deda70a3f5dcde3ebfef20859b0f65a"
+    },
+    "citation-responses.md": {
+      "bytes": 4471,
+      "sha256": "901d479a4d2e250ab600a3fb00d158c94afd734b9a8b1835284a093366fed141"
+    },
+    "citation-review.json": {
+      "bytes": 3483,
+      "sha256": "14f7b364a2b947720b0eeb9d9719cf4187ce04b92772f6fdcc4a1debb341b674"
+    },
+    "citation-review.md": {
+      "bytes": 2421,
+      "sha256": "a8fdd0802569763852af793b08bce790b098f91b8c318b46cbf665d7e71682a7"
+    },
+    "README.md": {
+      "bytes": 3615,
+      "sha256": "b1c3a4c2ee64648a605399b5be9111eecef4196057e51de3288819e053e755ba"
+    },
+    "review-summary.json": {
+      "bytes": 449,
+      "sha256": "061565c15a2a823cd033bcd0799f31503e3033928b565d261622fb0f2a829190"
+    },
+    "skill-input-hashes.json": {
+      "bytes": 1898,
+      "sha256": "318b953f375ccc3e4080f5c5a20e8642293ed36c44aa2cc22fad01a2326a0468"
+    }
+  },
+  "link_target_note": "After behavioral scoring, tag URLs to historical v1.7.1 verification reports in evidence.json/sources.md were repointed from tag v1.7.1 to tag v1.7.5 (files unchanged in tree) because older tags were removed. No summaries, prompts or criteria changed."
+}
